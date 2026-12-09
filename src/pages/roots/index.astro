@@ -1,0 +1,663 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Todo from "../../components/Todo.astro";
+
+const repo = "https://github.com/apertrust/apertrust";
+
+const took = [
+  {
+    colour: "#D66A20",
+    rot: "1.2deg",
+    title: "The colour science.",
+    text: "How a raw becomes colour: the camera’s black and white levels, white balance and colour adaptation, highlight reconstruction, demosaicing, and the colour spaces and maths in between.",
+  },
+  {
+    colour: "#2F5D8A",
+    rot: "-1.2deg",
+    title: "The processing.",
+    text: "darktable’s current scene-referred processing, each part rewritten as a tool of Apertrust’s under darktable’s name, with its controls and defaults.",
+  },
+  {
+    colour: "#E8A13A",
+    rot: "0.8deg",
+    title: "Scene-referred editing.",
+    text: "darktable’s default way of working: the photo kept as light until a tone mapper fits it to the screen. Apertrust makes it its foundation.",
+    more: ["/scene-referred/", "how it works →"],
+  },
+  {
+    colour: "#3F7A4F",
+    rot: "-0.9deg",
+    title: "The order of the processing.",
+    text: "Each step’s place in darktable’s pipeline, kept as darktable has it, so a photo opens looking the way darktable would open it.",
+  },
+];
+
+const checks = [
+  ["Tool by tool", "Each tool’s processing against darktable’s on the same input, with a tolerance written down for each case and its reason."],
+  ["The whole processing", "Real raws from raw.pixls.us through every default step, against darktable’s render of the same files."],
+  ["The gradient check", "Each tool’s derivatives, how its output answers each slider, checked against a numerical estimate and in both directions."],
+  ["Invariant tests", "What each control does and leaves alone, a test for every row; a tool that is off leaves the render byte for byte."],
+];
+
+const differs = [
+  ["Where it runs", "On the processor, with OpenCL to use a graphics card where one is set up.", "On the graphics card throughout, every intermediate image kept there; on a software GPU, much more slowly, where there is none."],
+  ["The interface", "Its own, refined over many years, with many tools and many ways of working.", "A new one: one editing view, one tool for each job, each tool’s depth inside it."],
+  ["The tools", "Every one, legacy and display-referred ones included.", "darktable’s current scene-referred tools, without legacy or overlapping ones."],
+  ["Processing order", "Can be reordered.", "darktable’s order, kept fixed, so the order you work in never changes the result."],
+  ["The edit", "In darktable’s library and its .xmp sidecar.", "In its own .apxmp sidecar beside the photo, with the whole history; darktable’s files are never written."],
+];
+
+const choose = [
+  ["-0.8deg", "You need a tool Apertrust doesn’t have.", "darktable has every one of its tools today. Apertrust brings them over one at a time, each checked before it lands."],
+  ["0.6deg", "You script your workflow.", "darktable has Lua scripting and a collection of community scripts."],
+  ["-0.5deg", "You know its interface by heart.", "Years of muscle memory, its exact controls and shortcuts. Apertrust’s interface is its own and still changing."],
+  ["0.7deg", "You rely on its flexibility.", "Reordering the processing, several instances of a tool, display-referred and legacy tools: Apertrust leaves these out on purpose."],
+  ["-0.6deg", "You value a long-established community.", "A thorough user manual, many translations, packages in most Linux distributions, and years of answers on its forums."],
+  ["0.5deg", "You manage a large archive, or have no GPU.", "darktable’s lighttable, tagging, map, printing and tethering, and a long-proven processor path. Apertrust needs a graphics card for usable speed."],
+];
+
+const visit = [
+  ["https://www.darktable.org", "darktable →", "darktable.org", "Downloads, news and the project itself."],
+  ["https://docs.darktable.org", "The user manual →", "docs.darktable.org", "Every part of darktable explained, scene-referred editing included."],
+  ["https://github.com/darktable-org/darktable", "The source →", "github.com/darktable-org", "The code Apertrust’s tools are ported from."],
+  ["https://discuss.pixls.us", "pixls.us →", "discuss.pixls.us", "The forum where free photography software is discussed, Play Raw included."],
+];
+---
+
+<Layout
+  title="Our roots and how it's made"
+  description="Apertrust is built on darktable's colour science, rewritten for the GPU and checked against darktable's own render on every change. What we took, how quality is checked, when darktable is the better choice, and how Apertrust is made."
+  path="/roots/"
+  current="roots"
+>
+  <section id="top" class="sec top" style="padding-top: 56px; padding-bottom: 72px">
+    <div class="split hero" style="--cols: 1.35fr 1fr; --gap: 64px">
+      <div class="stack" style="--gap: 24px">
+        <p class="eyebrow">our roots and how it's made</p>
+        <h1 class="h1" style="font-size: 80px; line-height: 0.98">
+          Built on darktable. <i>Growing its own way.</i>
+        </h1>
+        <p class="lead">
+          Apertrust would not exist without darktable. Since 2009 its developers and community have
+          built one of the finest raw processors there is, free and open to everyone, and its
+          colour science is the ground Apertrust stands on.
+        </p>
+        <p style="font-size: 18px; color: var(--ink-mid)">
+          This page says what we took and how we credit it, how quality is checked, when darktable
+          is the better choice for you, and how Apertrust itself is made.
+        </p>
+      </div>
+      <div
+        class="cards2"
+        role="img"
+        aria-label="Two index cards joined by an arrow: darktable, since 2009, gives its colour science, its processing and the scene-referred workflow to Apertrust, which adds a GPU engine, a new interface and every change in words"
+      >
+        <div class="card c1" aria-hidden="true">
+          <span class="tape" style="left: 150px; margin-left: 0; transform: rotate(-3deg)"></span>
+          <span class="label">THE ROOT · SINCE 2009</span>
+          <span class="name">darktable</span>
+          <span class="small">colour science · processing · scene-referred workflow</span>
+        </div>
+        <svg class="arrow" width="120" height="110" viewBox="0 0 120 110" aria-hidden="true"><path d="M14 6 C10 46 40 80 96 92 M96 92 L80 80 M96 92 L80 104" fill="none" stroke="#D66A20" stroke-width="3.5" stroke-linecap="round"></path></svg>
+        <span class="hand arrow-note" aria-hidden="true">rewritten, measured, credited</span>
+        <div class="card c2 dashed" aria-hidden="true">
+          <span class="tape" style="left: 160px; margin-left: 0; transform: rotate(2deg)"></span>
+          <span class="label accent">GROWING FROM IT</span>
+          <span class="name">Apertrust</span>
+          <span class="small">a GPU engine · a new interface · every change in words</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="took" class="sec dash">
+    <div class="head">
+      <div class="stack" style="--gap: 14px">
+        <p class="eyebrow">what we took</p>
+        <h2 class="h2">The best of darktable, <i>rewritten for the GPU.</i></h2>
+      </div>
+      <p class="aside" style="max-width: 470px">
+        Each tool is written anew from darktable's source at its latest stable release, and nothing
+        of darktable is loaded or linked. What carries over is the knowledge in that source.
+      </p>
+    </div>
+    <div class="grid4">
+      {
+        took.map((c) => (
+          <article class="card flex took" style={`--rot: ${c.rot}`}>
+            <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" class="pin">
+              <circle cx="11" cy="11" r="9" fill={c.colour} />
+              <circle cx="8" cy="8" r="3" fill="#FFFFFF" opacity="0.5" />
+            </svg>
+            <h3>{c.title}</h3>
+            <p class="small" style="flex: 1">{c.text}</p>
+            {c.more && (
+              <a class="more" href={c.more[0]}>
+                {c.more[1]}
+              </a>
+            )}
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section id="quality" class="sec alt">
+    <div class="split" style="--cols: 1fr 1.25fr; --gap: 72px">
+      <div class="stack" style="--gap: 18px">
+        <p class="eyebrow">how quality is checked</p>
+        <h2 class="h2">Checked against <i>darktable's own render.</i></h2>
+        <p style="font-size: 18px">
+          Image quality is measured, never judged by eye. Each tool counts as ported only when its
+          output matches darktable's on real raws, within a tolerance written down for each case,
+          and the whole processing is held to the same bar on every change.
+        </p>
+        <p style="font-size: 18px">
+          Once every darktable tool of the first set is in, Apertrust's own renders become its
+          reference, and edits made before keep looking exactly as they did.
+        </p>
+        <div class="links">
+          <a class="more" href={`${repo}/blob/main/docs/engine.md#testing`}
+            >the results, in the repository →</a
+          >
+          <a class="more" href={`${repo}/tree/main/docs/ports`}>each tool's port spec →</a>
+        </div>
+      </div>
+      <div class="card mono labsheet" style="--rot: 0.6deg">
+        <span class="tape" style="left: 70px; margin-left: 0; transform: rotate(-2deg)"></span>
+        <span class="label" style="display: block; font-size: 13px; margin-bottom: 12px"
+          >LAB SHEET · THE WHOLE PROCESSING</span
+        >
+        <span class="lab"><span>reference</span><span>darktable’s own 16-bit render, at its latest stable release</span></span>
+        <span class="lab"><span>photos</span><span>real raws from many cameras, from raw.pixls.us</span></span>
+        <span class="lab"><span>measure</span><span>ΔE2000, a colour difference: 0 is identical, about 1 the smallest a trained eye can see side by side</span></span>
+        <span class="lab"><span>the bar</span><span>a mean of 0.01 at most, and at most 0.01% of pixels over 2.3</span></span>
+        <span class="lab"><span>when</span><span>on every change to the processing</span></span>
+      </div>
+    </div>
+    <div class="grid4" style="--gap: 32px">
+      {
+        checks.map(([title, text]) => (
+          <div class="col">
+            <b>{title}</b>
+            <span class="small">{text}</span>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section id="credit" class="sec">
+    <div class="stack" style="--gap: 14px; max-width: 900px">
+      <p class="eyebrow">credit and licence</p>
+      <h2 class="h2">Credit where it is due, <i>in every file.</i></h2>
+    </div>
+    <div class="split" style="--cols: 1fr 1fr; --gap: 56px">
+      <div class="stack" style="--gap: 18px">
+        <p style="font-size: 18px">
+          Apertrust is free software under the GNU General Public License, version 3 or later, the
+          licence darktable uses too. Anyone may use, study, change and share it, and what is built
+          from it stays free.
+        </p>
+        <p style="font-size: 18px">
+          Every file ported from darktable keeps darktable's copyright beside Apertrust's, with the
+          years and the source file it came from, and each tool records the darktable source and
+          release it was ported from.
+        </p>
+        <figure class="header-file">
+          <span class="mono" style="display: block; font-size: 11px; color: var(--ink-soft); margin-bottom: 8px"
+            >the top of a ported file</span
+          >
+          <span class="mono code-lines">// Apertrust, a free, non-destructive, cross-platform raw photo editor
+// Copyright (C) 2026  Apertrust developers
+<mark>// Copyright (C) 2009-2026  darktable developers (ported from src/iop/exposure.c)</mark></span>
+        </figure>
+        <p style="font-size: 18px">
+          Problems found in code Apertrust shares with others, such as the raw decoder, are reported
+          and fixed upstream, in the project they belong to.
+        </p>
+        <p class="note" style="color: var(--ink-mid)">
+          Apertrust is an independent project, not part of darktable. It writes its own sidecar
+          files and never overwrites darktable's.
+        </p>
+      </div>
+      <div class="thanks">
+        <span class="margin-line"></span>
+        <span class="tape" style="width: 110px; margin-left: -55px; transform: rotate(-2deg)"></span>
+        <p class="hand" style="margin: 0 0 6px; font-size: 40px; line-height: 1.1">Thank you.</p>
+        <p class="script">
+          To darktable's developers, past and present. To everyone who wrote its manual, translated
+          it, answered questions on its forums and filed careful bug reports. And to the pixls.us
+          community, whose raw samples test Apertrust every day.
+        </p>
+        <p class="script">
+          We hope Apertrust brings more photographers to free software, and to the work you
+          started.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="differs" class="sec dash">
+    <div class="head">
+      <div class="stack" style="--gap: 14px">
+        <p class="eyebrow">how Apertrust differs</p>
+        <h2 class="h2">Not a copy. <i>A new editor on the same ground.</i></h2>
+      </div>
+      <p class="aside" style="max-width: 470px">
+        Ported tools keep darktable's names and controls, so each one can be checked against
+        darktable. Around them, Apertrust is its own editor.
+      </p>
+    </div>
+    <div class="card diff" role="table" aria-label="How darktable and Apertrust differ">
+      <div role="row" class="drow dhead mono">
+        <span role="columnheader"></span>
+        <span role="columnheader" style="color: var(--ink-soft)">DARKTABLE</span>
+        <span role="columnheader" style="color: var(--amber-deep)">APERTRUST</span>
+      </div>
+      {
+        differs.map(([what, dt, ap]) => (
+          <div role="row" class="drow">
+            <span role="rowheader" class="what">{what}</span>
+            <span role="cell" class="dt">{dt}</span>
+            <span role="cell">{ap}</span>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section id="choose" class="sec alt">
+    <div class="head">
+      <div class="stack" style="--gap: 14px">
+        <p class="eyebrow">an honest answer</p>
+        <h2 class="h2">When darktable is <i>the better choice.</i></h2>
+      </div>
+      <p class="aside" style="max-width: 440px">
+        For many photographers, it is. If any of these sound like you, darktable will serve you
+        well, and we would rather say so.
+      </p>
+    </div>
+    <div class="grid3" style="--gap: 28px">
+      {
+        choose.map(([rot, title, text]) => (
+          <article class="card choose" style={`--rot: ${rot}`}>
+            <span class="tab" />
+            <h3>{title}</h3>
+            <p class="small">{text}</p>
+          </article>
+        ))
+      }
+    </div>
+    <div class="grid2" style="--gap: 56px">
+      <div class="stack either" style="--gap: 10px">
+        <h3 class="h3">Apertrust may suit you if…</h3>
+        <p class="small" style="font-size: 17px; line-height: 1.6">
+          you want one editing view and one tool for each job; every change written down in words
+          beside the photo; or every slider answering at the speed of your graphics card.
+        </p>
+      </div>
+      <div class="stack either" style="--gap: 10px">
+        <h3 class="h3">Or use both.</h3>
+        <p class="small" style="font-size: 17px; line-height: 1.6">
+          They keep out of each other's way. Your raws stay untouched by either, Apertrust writes
+          its own sidecar beside darktable's .xmp file, never over it, and it shows the ratings,
+          rejects and colour labels darktable wrote there.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="how-its-made" class="sec dash">
+    <div class="head">
+      <div class="stack" style="--gap: 14px">
+        <p class="eyebrow">how it's made</p>
+        <h2 class="h2">Built with AI assistance. <i>Answered for by a person.</i></h2>
+      </div>
+      <p class="aside" style="max-width: 440px">
+        Said plainly, first, and once. Then the checks every change has to pass, whoever or
+        whatever wrote it.
+      </p>
+    </div>
+    <div class="grid2" style="--gap: 56px; align-items: start">
+      <div class="card flex" style="--rot: -0.5deg; gap: 14px; padding: 30px 32px 28px">
+        <span class="tape"></span>
+        <Todo>(Andrii to write in his words)</Todo>
+        <p style="font-size: 19px; line-height: 1.5">
+          Apertrust is built with heavy AI assistance, its darktable ports above all. AI agents do
+          much of the writing: a port from its spec to passing checks, a feature with its tests.
+        </p>
+        <p style="font-size: 19px; line-height: 1.5">
+          The maintainer decides what is built and how, settles each design decision, reviews what
+          lands and signs off every commit. He answers for every line, as any contributor does.
+        </p>
+        <a class="more" href={`${repo}/blob/main/AI_POLICY.md`}>the AI policy →</a>
+      </div>
+      <div class="stack" style="--gap: 16px">
+        <h3 class="h3">The checks every change passes</h3>
+        <ul class="ticks">
+          <li><span><b>Compared with darktable</b> tool by tool and on whole raws, as above.</span></li>
+          <li><span><b>Invariant tests</b> for every control of every tool.</span></li>
+          <li><span><b>Automatic checks on every pull request,</b> for Linux, macOS and Windows: formatting, lints, the tests on software GPUs.</span></li>
+          <li><span><b>Review</b> of every change before it merges.</span></li>
+          <li><span><b>A person’s sign-off on every commit,</b> the Developer Certificate of Origin, never in an AI’s name.</span></li>
+          <li><span><b>Decisions written down,</b> each with its options and the reason for the choice, in the public repository.</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="grid3" style="--gap: 32px">
+      <div class="col">
+        <b>One maintainer, for now.</b>
+        <span class="small"
+          >Andrii Ryzhkov decides what is planned and merged. As people contribute, reviewers and
+          more maintainers can join, as the governance page sets out.</span
+        >
+        <a class="more" href={`${repo}/blob/main/GOVERNANCE.md`}>governance →</a>
+      </div>
+      <div class="col">
+        <b>If he stops.</b>
+        <span class="small"
+          >The code is GPL: anyone may carry it on. Your raws were never touched, and each edit is a
+          readable text file beside its photo, with its whole history.</span
+        >
+      </div>
+      <div class="col">
+        <b>Contributions welcome.</b>
+        <span class="small"
+          >Under the same rules for everyone, with or without AI tools: an issue first for anything
+          large, small changes, and the contributor accountable for every line.</span
+        >
+        <a class="more" href={`${repo}/blob/main/CONTRIBUTING.md`}>contributing →</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit" class="sec alt">
+    <div class="stack" style="--gap: 14px">
+      <p class="eyebrow">visit darktable</p>
+      <h2 class="h2">Go and see <i>where it started.</i></h2>
+    </div>
+    <div class="grid4">
+      {
+        visit.map(([href, title, domain, text]) => (
+          <a class="visit" href={href}>
+            <span class="vt">{title}</span>
+            <span class="mono vd">{domain}</span>
+            <span class="small">{text}</span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .cards2 {
+    position: relative;
+    height: 500px;
+  }
+  .cards2 .card {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 24px 26px;
+  }
+  .cards2 .c1 {
+    left: 0;
+    top: 30px;
+    width: min(400px, 100%);
+    transform: rotate(-1.5deg);
+  }
+  .cards2 .c2 {
+    left: 110px;
+    top: 316px;
+    width: min(420px, calc(100% - 110px));
+    transform: rotate(1.2deg);
+  }
+  .cards2 .name {
+    font-size: 34px;
+    font-weight: 500;
+    line-height: 1.1;
+  }
+  .cards2 .arrow {
+    position: absolute;
+    left: 180px;
+    top: 196px;
+  }
+  .arrow-note {
+    position: absolute;
+    left: 300px;
+    top: 210px;
+    width: 230px;
+    font-size: 28px;
+    line-height: 1.05;
+    color: var(--amber-deep);
+    transform: rotate(-3deg);
+  }
+  .took {
+    min-height: 330px;
+    padding: 28px 22px 22px;
+  }
+  .took h3,
+  .choose h3 {
+    margin: 0;
+    font-size: 25px;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+  .pin {
+    position: absolute;
+    left: 50%;
+    top: -8px;
+    margin-left: -11px;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+  }
+  .labsheet {
+    padding: 26px 30px 24px;
+    font-size: 14px;
+  }
+  .lab {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    padding: 9px 0;
+    border-top: 1px solid #dccfb6;
+    line-height: 1.5;
+  }
+  .lab span:first-child {
+    color: var(--ink-soft);
+  }
+  .header-file {
+    margin: 6px 0 0;
+    padding: 18px 20px;
+    background: #fff;
+    border: 1px solid #dccfb6;
+    box-shadow: 0 12px 24px rgba(60, 40, 20, 0.12);
+    transform: rotate(-0.6deg);
+    overflow-x: auto;
+  }
+  .code-lines {
+    display: block;
+    font-size: 12.5px;
+    line-height: 1.7;
+    white-space: pre;
+  }
+  .code-lines mark {
+    background: linear-gradient(transparent 12%, #f2c230 12%, #f2c230 88%, transparent 88%);
+    color: inherit;
+  }
+  .thanks {
+    position: relative;
+    padding: 30px 32px 30px 76px;
+    background: var(--card);
+    background-image: repeating-linear-gradient(transparent 0, transparent 43px, #d7e3ee 43px, #d7e3ee 44px);
+    background-position: 0 74px;
+    box-shadow: 0 16px 34px rgba(60, 40, 20, 0.16);
+    transform: rotate(1deg);
+  }
+  .thanks .margin-line {
+    position: absolute;
+    left: 56px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #ebb58f;
+  }
+  .thanks .script {
+    margin: 0;
+    font-family: var(--hand);
+    font-size: 27px;
+    font-weight: 500;
+    line-height: 44px;
+  }
+  .diff {
+    padding: 10px 32px 18px;
+  }
+  .drow {
+    display: grid;
+    grid-template-columns: 220px 1fr 1fr;
+    gap: 32px;
+    padding: 14px 0;
+    border-top: 1px solid #dccfb6;
+    align-items: start;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .drow.dhead {
+    border-top: 0;
+    padding: 14px 0 10px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+  }
+  .drow .what {
+    font-size: 19px;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+  .drow .dt {
+    color: var(--ink-mid);
+  }
+  .choose {
+    min-height: 200px;
+    padding: 24px 24px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .choose h3 {
+    font-size: 24px;
+  }
+  .either {
+    padding-top: 16px;
+    border-top: 1.5px dashed #b5a486;
+  }
+  .ticks b {
+    font-weight: 500;
+  }
+  .visit {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-top: 14px;
+    border-top: 1.5px dashed var(--line);
+    text-decoration: none;
+  }
+  .visit .vt {
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+  .visit .vd {
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+
+  @media (max-width: 1100px) {
+    .cards2 {
+      height: 460px;
+      max-width: 560px;
+    }
+    .drow {
+      grid-template-columns: 160px 1fr 1fr;
+      gap: 20px;
+    }
+  }
+  @media (max-width: 700px) {
+    .cards2 {
+      height: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .cards2 .card,
+    .cards2 .arrow,
+    .arrow-note {
+      position: static;
+    }
+    .cards2 .c1,
+    .cards2 .c2 {
+      width: 100%;
+    }
+    .cards2 .c2 {
+      margin-top: 8px;
+    }
+    .cards2 .arrow {
+      width: 60px;
+      height: auto;
+      margin-left: 30px;
+    }
+    .arrow-note {
+      width: auto;
+      margin-top: -50px;
+      margin-left: 100px;
+      font-size: 24px;
+    }
+    .took,
+    .choose {
+      min-height: 0;
+    }
+    .lab {
+      grid-template-columns: 90px 1fr;
+    }
+    .labsheet {
+      padding: 22px 18px 18px;
+      font-size: 13px;
+    }
+    .thanks {
+      padding: 24px 20px 24px 56px;
+    }
+    .thanks .margin-line {
+      left: 40px;
+    }
+    .thanks .script {
+      font-size: 24px;
+      line-height: 38px;
+    }
+    .diff {
+      padding: 6px 18px 12px;
+    }
+    .drow {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+    .drow.dhead {
+      display: none;
+    }
+    .drow .dt::before {
+      content: "darktable: ";
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-soft);
+    }
+    .drow span[role="cell"]:last-child::before {
+      content: "Apertrust: ";
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--amber-deep);
+    }
+  }
+</style>
