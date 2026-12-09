@@ -1,0 +1,695 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+const toc = [
+  ["two-ways", "1 · Two ways to hold a photo"],
+  ["past-white", "2 · The light runs past white"],
+  ["push", "3 · Push, then pull back"],
+  ["notice", "4 · What you will notice"],
+  ["where", "5 · Where each tool works"],
+  ["questions", "6 · Questions"],
+];
+
+const notice = [
+  ["-0.8deg", "Highlights hold.", "Push exposure as far as a photo needs: nothing turns flat white halfway through the edit. Bright clouds, skin in sunlight and lamps keep their shape until the fit."],
+  ["0.6deg", "Exposure works like your camera’s.", "Exposure is in stops. +1 EV doubles the light, as opening up a stop would, and the whole picture answers the way the scene would, highlights included."],
+  ["-0.4deg", "Colours stay natural when pushed.", "Colour is fitted to the screen together with the light, so a bright, saturated sky or a stage light stays a colour instead of a flat, clipped patch."],
+  ["0.7deg", "The order you work in doesn’t matter.", "Every tool has its own place in the processing, the same in every edit. Brighten first or grade first: the result is the same."],
+];
+
+const stages = [
+  { rot: "-0.6deg", k: "1 · THE RAW", title: "Recorded", text: "From the sensor’s data to colour, still as light.", tools: ["Raw black/white point", "White balance", "Highlight reconstruction", "Demosaic", "Input colour profile"] },
+  { rot: "0.5deg", k: "2 · THE LIGHT", title: "Edited", text: "Most of your editing, before anything is cut.", tools: ["Exposure", "Tones", "Tone equalizer", "Colour calibration", "Colour balance RGB", "Tone curve"] },
+  { rot: "-0.4deg", k: "3 · THE FIT", title: "Fitted", text: "One tone mapper per edit fits the light to your screen.", tools: [], fit: true },
+  { rot: "0.7deg", k: "4 · THE FINISH", title: "Finished", text: "Effects that shape the final look, on the picture you see.", tools: ["Vignetting", "Grain", "Soften", "Output colour profile"] },
+];
+
+const questions = [
+  ["Do I have to set anything up?", "No. Every photo opens scene-referred, with a tone mapper already fitting it to your screen, so you start from a good picture. You only meet the tone mapper when you want a different look from it."],
+  ["Is this something new?", "No. Film and cinema colour work have long kept the scene’s light until the end, and darktable made scene-referred editing the heart of its default workflow. Apertrust builds on that work."],
+  ["What about highlights my camera clipped?", "Light the sensor never recorded is gone. Highlight reconstruction rebuilds what it can, right at the start. From there on, the edit itself never cuts anything again."],
+  ["What does “no ceiling” mean?", "That a value has no upper limit. A glint on water can be a hundred times brighter than middle grey and still be a number Apertrust can work with, until the fit."],
+  ["Can I still make a bold, contrasty look?", "Yes. Contrast, curves, colour grading and the tone mapper’s own settings are all there for it. Scene-referred is about how the photo is held, not about a flat or neutral style."],
+  ["Why do grain and vignetting come after the fit?", "Because their job is how the final picture looks, not how the light behaved. They work on the picture you see, and the light underneath is untouched."],
+];
+
+const rows = [
+  {
+    label: "HELD AS A PICTURE",
+    lead: "the sky is gone for good",
+    accent: false,
+    shots: [
+      ["sunset-original.jpg", "A gorge at sunset, as Apertrust opens the raw: a warm sky over dark, autumn-coloured cliffs", "1 · the photo", "-0.8deg"],
+      ["sunset-clipped-up.jpg", "Two stops brighter and clipped at white: the cliffs open up, the sky burns to flat white", "2 · exposure +2 EV", "0.6deg"],
+      ["sunset-clipped-back.jpg", "The two stops taken back: the cliffs return, the sky is a flat grey with no colour or detail", "3 · exposure back, −2 EV", "-0.4deg"],
+    ],
+  },
+  {
+    label: "HELD AS LIGHT · APERTRUST",
+    lead: "the sky was there all along",
+    accent: true,
+    shots: [
+      ["sunset-original.jpg", "The same gorge at sunset, as Apertrust opens the raw", "1 · the photo", "0.5deg"],
+      ["sunset-edited.jpg", "Two stops brighter in Apertrust: the cliffs open up and the sky keeps its glow and gradation", "2 · exposure +2 EV", "-0.7deg"],
+      ["sunset-original.jpg", "The two stops taken back: the photo is exactly as it started, the sky’s colour and detail back", "3 · exposure back, −2 EV", "0.4deg"],
+    ],
+  },
+];
+---
+
+<Layout
+  title="Scene-referred editing"
+  description="Scene-referred editing, for photographers: Apertrust keeps your raw as light while you edit and fits it to your screen only at the very end, so highlights hold."
+  path="/scene-referred/"
+  photo
+  image="/images/sunset-clipped-back.jpg"
+  imageAlt="The same gorge at sunset, its sky held as light rather than clipped"
+>
+  <section id="top" class="sec top" style="padding-top: 64px; padding-bottom: 72px">
+    <div class="split" style="--cols: 1.5fr 1fr; --gap: 72px">
+      <div class="stack" style="--gap: 26px">
+        <p class="eyebrow">scene-referred editing · a guide for photographers</p>
+        <h1 class="h1" style="font-size: 84px; line-height: 0.98">
+          Edit the light. <i>Fit the screen last.</i>
+        </h1>
+        <p class="lead">
+          Scene-referred editing is a simple idea with big consequences. Your raw file is a record
+          of light: how much of it reached each part of the sensor. Apertrust keeps the photo that
+          way while you edit, as light, and turns it into a picture for your screen only at the very
+          end.
+        </p>
+        <p style="font-size: 18px; color: var(--ink-mid)">
+          There is nothing to learn before you start: every photo opens this way. This page is for
+          the day you wonder why the highlights behave so well.
+        </p>
+      </div>
+      <div class="tocwrap">
+        <nav aria-label="On this page" class="toc">
+          <span class="margin-line"></span>
+          <span class="hand toc-title">On this page</span>
+          {toc.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+        </nav>
+        <div class="hand sticky">No maths ahead. Just light.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="two-ways" class="sec dash">
+    <div class="head">
+      <div class="stack" style="--gap: 14px">
+        <p class="eyebrow">1 · two ways to hold a photo</p>
+        <h2 class="h2">A picture on a screen, <i>or the light itself.</i></h2>
+      </div>
+      <p class="aside">
+        An editor has to hold your photo as numbers. What those numbers mean decides what happens to
+        your highlights.
+      </p>
+    </div>
+    <div class="grid2" style="--gap: 48px">
+      <article class="card flex" style="--rot: -0.6deg; gap: 14px; padding: 30px 32px 28px">
+        <span class="tape" style="left: 40%; margin-left: 0; transform: rotate(-2deg)"></span>
+        <span class="label">DISPLAY-REFERRED</span>
+        <h3 style="margin: 0; font-size: 30px; font-weight: 500; line-height: 1.15">
+          The photo as a screen sees it.
+        </h3>
+        <div class="bar" role="img" aria-label="A bar from black to white that stops at a wall: light past white is cut off">
+          <div class="gradient" style="left: 0; width: 82%"></div>
+          <div class="wall" style="left: 82%"></div>
+          <svg class="cut" width="90" height="110" viewBox="0 0 90 110" aria-hidden="true" style="left: 82.6%"><path d="M6 38 L26 38 M6 52 L34 52 M6 66 L22 66" stroke="#D66A20" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 6"></path><path d="M40 44 L52 58 M52 44 L40 58" stroke="#A15717" stroke-width="3" stroke-linecap="round"></path></svg>
+          <span class="mono tick" style="left: 0; top: 82px">black</span>
+          <span class="mono tick" style="left: 82%; top: 82px; transform: translateX(-100%); white-space: nowrap">the screen's white</span>
+          <span class="hand cutnote" style="left: 64%">cut here →</span>
+        </div>
+        <p style="font-size: 17px; line-height: 1.5">
+          The numbers run from black to the screen's white, and stop there. Brighten a sky and
+          everything past white becomes the same flat white. Darken it again later and it comes back
+          as flat grey: the edit has already thrown the detail away.
+        </p>
+      </article>
+      <article class="card flex dashed" style="--rot: 0.6deg; gap: 14px; padding: 30px 32px 28px">
+        <span class="tape" style="left: 40%; margin-left: 0; transform: rotate(2deg)"></span>
+        <span class="label accent">SCENE-REFERRED · HOW APERTRUST WORKS</span>
+        <h3 style="margin: 0; font-size: 30px; font-weight: 500; line-height: 1.15">
+          The photo as light.
+        </h3>
+        <div class="bar" role="img" aria-label="A bar from black that passes the screen's white and keeps going">
+          <div class="gradient" style="left: 0; width: 58%; border-right: none"></div>
+          <div class="beyond" style="left: 58%; width: 40%"></div>
+          <span class="whiteline" style="left: 58%"></span>
+          <span class="mono tick" style="left: 0; top: 82px">black</span>
+          <span class="mono tick" style="left: 58%; top: 92px; transform: translateX(-50%); white-space: nowrap">the screen's white</span>
+          <span class="hand cutnote" style="left: 78%">keeps going →</span>
+        </div>
+        <p style="font-size: 17px; line-height: 1.5">
+          The numbers follow the light in the scene: twice the light, twice the number. There is no
+          white to run into. A sunlit cloud can be many times brighter than middle grey and still
+          keep every shade. White only appears at the end, when the light is fitted to a screen.
+        </p>
+      </article>
+    </div>
+    <p class="note" style="color: var(--ink-mid)">
+      In Apertrust every value is a 32-bit floating-point number, kept on your graphics card from
+      the raw to the export, so nothing is rounded off between steps.
+    </p>
+  </section>
+
+  <section id="past-white" class="sec alt">
+    <div class="head">
+      <div class="stack" style="--gap: 14px">
+        <p class="eyebrow">2 · the light runs past white</p>
+        <h2 class="h2">Everything the scene held, <i>fitted at the end.</i></h2>
+      </div>
+      <p class="aside">
+        A real scene holds far more light than any screen can show, from deep shadow to the sun.
+        Apertrust keeps all of it while you edit. One step at the end, the tone mapper, presses it
+        into your screen's range.
+      </p>
+    </div>
+    <figure class="card light" style="margin: 0">
+      <span class="tape" style="left: 120px; margin-left: 0; width: 110px; transform: rotate(-2deg)"></span>
+      <span class="tape" style="left: auto; right: 120px; margin-left: 0; width: 110px; transform: rotate(2deg)"></span>
+      <div class="scroller" tabindex="0" role="group" aria-label="The scale of light, scrollable on a narrow screen">
+        <div class="diagram">
+          <div class="mono label top-label">
+            <span>THE LIGHT · AS THE CAMERA RECORDED IT, AS YOU EDIT IT</span>
+            <span>NO CEILING →</span>
+          </div>
+          <div class="scale" role="img" aria-label="A scale of light from deep shadow to the sun. It runs on past the screen's white, and everything beyond white is kept.">
+            <span class="mono mark" style="left: 13.3%; top: -30px; transform: translateX(-50%)">deep shadow</span>
+            <span class="mono mark" style="left: 53.3%; top: -30px; transform: translateX(-50%)">middle grey</span>
+            <span class="mono mark" style="left: 72%; top: -54px; transform: translateX(-50%); font-weight: 500; color: var(--amber-deep)">the screen's white</span>
+            <span class="mono mark" style="left: 80%; top: -30px">a sunlit cloud</span>
+            <span class="mono mark" style="right: 0; top: -30px">the sun</span>
+            <div class="ramp"></div>
+            <div class="past"></div>
+            <span class="dashline"></span>
+            <span class="hand kept">kept, not cut</span>
+          </div>
+          <div class="curves">
+            <svg viewBox="0 0 1256 130" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M2.0 0 C2.0 71.5 200.0 58.5 200.0 130" stroke="#8C7B63" stroke-width="1.5"></path>
+          <path d="M85.5 0 C85.5 71.5 210.5 58.5 210.5 130" stroke="#8C7B63" stroke-width="1.5"></path>
+          <path d="M168.9 0 C168.9 71.5 226.6 58.5 226.6 130" stroke="#8C7B63" stroke-width="1.5"></path>
+          <path d="M252.4 0 C252.4 71.5 250.5 58.5 250.5 130" stroke="#8C7B63" stroke-width="1.5"></path>
+          <path d="M335.9 0 C335.9 71.5 285.3 58.5 285.3 130" stroke="#8C7B63" stroke-width="1.5"></path>
+          <path d="M419.3 0 C419.3 71.5 334.1 58.5 334.1 130" stroke="#8C7B63" stroke-width="1.5"></path>
+          <path d="M502.8 0 C502.8 71.5 399.1 58.5 399.1 130" stroke="#8C7B63" stroke-width="1.5"></path>
+          <path d="M586.3 0 C586.3 71.5 480.1 58.5 480.1 130" stroke="#8C7B63" stroke-width="1.5"></path>
+          <path d="M669.7 0 C669.7 71.5 572.8 58.5 572.8 130" stroke="#8C7B63" stroke-width="1.5"></path>
+          <path d="M753.2 0 C753.2 71.5 669.2 58.5 669.2 130" stroke="#8C7B63" stroke-width="1.5"></path>
+          <path d="M836.7 0 C836.7 71.5 760.1 58.5 760.1 130" stroke="#8C7B63" stroke-width="1.5"></path>
+          <path d="M920.1 0 C920.1 71.5 838.0 58.5 838.0 130" stroke="#D66A20" stroke-width="2.5"></path>
+          <path d="M1003.6 0 C1003.6 71.5 899.7 58.5 899.7 130" stroke="#D66A20" stroke-width="2.5"></path>
+          <path d="M1087.1 0 C1087.1 71.5 945.5 58.5 945.5 130" stroke="#D66A20" stroke-width="2.5"></path>
+          <path d="M1170.5 0 C1170.5 71.5 977.9 58.5 977.9 130" stroke="#D66A20" stroke-width="2.5"></path>
+          <path d="M1254.0 0 C1254.0 71.5 1000.0 58.5 1000.0 130" stroke="#D66A20" stroke-width="2.5"></path>
+            </svg>
+            <span class="hand fold">highlights folded in gently, not cut off</span>
+          </div>
+          <div class="screen" role="img" aria-label="Your screen's range, from black to white, narrower than the light's"></div>
+          <div class="mono label screen-label">
+            <span>YOUR SCREEN · FITTED LAST, BY THE TONE MAPPER</span>
+            <span>WHITE</span>
+          </div>
+        </div>
+      </div>
+      <figcaption class="mono" style="margin-top: 18px; font-size: 12px; color: var(--ink-soft)">
+        Illustration: stops of light, not to scale. AgX, the tone mapper a new photo starts with,
+        does the fitting.
+      </figcaption>
+    </figure>
+    <div class="grid3" style="--gap: 40px">
+      <div class="col" style="border-top-color: #b5a486">
+        <span class="handnote" style="font-size: 34px; line-height: 1">1 · recorded</span>
+        <span class="aside">The raw is the light the sensor caught. The first tools turn it into colour, white balance and highlight reconstruction among them, and it is still light.</span>
+      </div>
+      <div class="col" style="border-top-color: #b5a486">
+        <span class="handnote" style="font-size: 34px; line-height: 1">2 · edited</span>
+        <span class="aside">Exposure, colour, contrast and tone work on that light, before anything is cut. This is where most of your editing happens.</span>
+      </div>
+      <div class="col" style="border-top-color: #b5a486">
+        <span class="handnote" style="font-size: 34px; line-height: 1">3 · fitted</span>
+        <span class="aside">A tone mapper fits the light to the screen: midtones keep their place, highlights roll gently into white. An edit uses one tone mapper; a new photo starts with AgX.</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="push" class="sec">
+    <div class="head">
+      <div class="stack" style="--gap: 14px">
+        <p class="eyebrow">3 · push, then pull back</p>
+        <h2 class="h2">The same edit, <i>two different skies.</i></h2>
+      </div>
+      <p class="aside">
+        Brighten a photo by two stops, then take the two stops back. Held as a picture, the sky's
+        brightest light is cut at the first step and comes back flat grey. Held as light, it was
+        there all along.
+      </p>
+    </div>
+    <div class="stack" style="--gap: 30px">
+      {
+        rows.map((row) => (
+          <div class="shotrow">
+            <div class="stack rowlabel" style="--gap: 6px">
+              <span class={`label ${row.accent ? "accent" : ""}`}>{row.label}</span>
+              <span class="handnote" style={row.accent ? "" : "color: var(--ink-soft)"}>{row.lead}</span>
+            </div>
+            {row.shots.map(([file, alt, caption, rot]) => (
+              <figure class="shot" style={`transform: rotate(${rot})`}>
+                <img src={`/images/${file}`} alt={alt} width="720" height="540" loading="lazy" />
+                <figcaption class="mono">{caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+    <div class="credit stack" style="--gap: 4px; line-height: 1.6">
+      <p>
+        Simulated: the display-referred row is the same render clipped at white after each step, as
+        display-referred editing does. The scene-referred row is Apertrust's own.
+      </p>
+      <p>
+        Photo: jeremyrh, “<a href="https://discuss.pixls.us/t/sunset-problem-can-i-get-the-best-of-both-worlds/54944">Sunset problem – can I get the best of both worlds?</a>”, Play Raw on discuss.pixls.us · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+      </p>
+    </div>
+  </section>
+
+  <section id="notice" class="sec dash">
+    <div class="stack" style="--gap: 14px; max-width: 900px">
+      <p class="eyebrow">4 · what you will notice</p>
+      <h2 class="h2">You will not see the idea. <i>You will feel it.</i></h2>
+    </div>
+    <div class="grid4">
+      {
+        notice.map(([rot, title, text]) => (
+          <article class="card flex notice" style={`--rot: ${rot}`}>
+            <span class="tab" />
+            <h3>{title}</h3>
+            <p class="small">{text}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section id="where" class="sec alt">
+    <div class="head">
+      <div class="stack" style="--gap: 14px">
+        <p class="eyebrow">5 · where each tool works</p>
+        <h2 class="h2">Light first. <i>The look at the end.</i></h2>
+      </div>
+      <p class="aside">
+        Tools that model light work before the fit; effects that shape how the final picture looks
+        come after it, on the picture you see. You never arrange this: each tool has a fixed place,
+        the same in every edit.
+      </p>
+    </div>
+    <div class="grid4 stages" style="--gap: 40px">
+      {
+        stages.map((s, i) => (
+          <article class={`card flex stage ${s.fit ? "dashed" : ""}`} style={`--rot: ${s.rot}`}>
+            <span class="tape" style="width: 90px; margin-left: -45px; transform: rotate(-2deg)"></span>
+            <span class="label accent">{s.k}</span>
+            <h3 style="margin: 0; font-size: 28px; font-weight: 500; line-height: 1.1">{s.title}</h3>
+            <p class="small" style="margin: 0 0 8px; font-size: 15px">{s.text}</p>
+            {s.tools.map((t) => <span class="tool">{t}</span>)}
+            {s.fit && (
+              <span class="tool">
+                AgX<span class="mono" style="font-size: 11px; color: var(--ink-soft)">  the one a new photo starts with</span>
+              </span>
+            )}
+            {i < 3 && <span class="next" aria-hidden="true">→</span>}
+          </article>
+        ))
+      }
+    </div>
+    <p class="note" style="color: var(--ink-mid)">
+      A selection; every tool keeps its own place. The Tools panel's tabs group tools by job, not by
+      place, so you never need this map to edit.
+    </p>
+  </section>
+
+  <section id="questions" class="sec">
+    <div class="stack" style="--gap: 14px">
+      <p class="eyebrow">6 · questions</p>
+      <h2 class="h2">Fair questions.</h2>
+    </div>
+    <div class="grid2 qs" style="--gap: 32px 72px">
+      {
+        questions.map(([q, a]) => (
+          <div class="stack q" style="--gap: 6px">
+            <h3>{q}</h3>
+            <p class="aside" style="color: var(--ink-mid)">{a}</p>
+          </div>
+        ))
+      }
+    </div>
+    <div class="links">
+      <a class="more" href="/shows-its-work/">how Apertrust shows its work →</a>
+      <a class="more" href="/roots/">where it comes from, and who to thank →</a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .tocwrap {
+    position: relative;
+    min-height: 470px;
+  }
+  .toc {
+    position: absolute;
+    left: 0;
+    top: 30px;
+    width: min(440px, 100%);
+    padding: 24px 26px 22px 62px;
+    background: var(--card);
+    background-image: repeating-linear-gradient(transparent 0, transparent 41px, #d7e3ee 41px, #d7e3ee 42px);
+    background-position: 0 64px;
+    box-shadow: 0 14px 30px rgba(60, 40, 20, 0.14);
+    transform: rotate(1deg);
+    display: flex;
+    flex-direction: column;
+  }
+  .toc .margin-line {
+    position: absolute;
+    left: 44px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #ebb58f;
+  }
+  .toc-title {
+    font-size: 32px;
+    line-height: 1.3;
+    margin-bottom: 4px;
+  }
+  .toc a {
+    font-size: 17px;
+    line-height: 42px;
+    text-decoration: none;
+  }
+  .sticky {
+    position: absolute;
+    left: 380px;
+    top: 330px;
+    width: 170px;
+    height: 130px;
+    padding: 18px 16px;
+    background: var(--note);
+    transform: rotate(5deg);
+    box-shadow: 0 10px 20px rgba(60, 40, 20, 0.2);
+    font-size: 29px;
+    line-height: 1.05;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+  }
+
+  /* The bars of the two cards */
+  .bar {
+    position: relative;
+    height: 110px;
+    margin: 10px 0 4px;
+  }
+  .gradient {
+    position: absolute;
+    top: 30px;
+    height: 44px;
+    background: linear-gradient(90deg, #080706, #7d776f 55%, #fff);
+    border: 1.5px solid var(--ink);
+  }
+  .wall {
+    position: absolute;
+    top: 14px;
+    width: 8px;
+    height: 76px;
+    background: var(--ink);
+  }
+  .cut {
+    position: absolute;
+    top: 0;
+    max-width: 16%;
+  }
+  .beyond {
+    position: absolute;
+    top: 30px;
+    height: 44px;
+    background: repeating-linear-gradient(135deg, rgba(214, 106, 32, 0.3) 0, rgba(214, 106, 32, 0.3) 2px, transparent 2px, transparent 11px);
+    border-top: 1.5px solid var(--ink);
+    border-bottom: 1.5px solid var(--ink);
+    mask-image: linear-gradient(90deg, #000 60%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, #000 60%, transparent);
+  }
+  .whiteline {
+    position: absolute;
+    top: 18px;
+    height: 68px;
+    border-left: 2px dashed var(--amber-deep);
+  }
+  .tick {
+    position: absolute;
+    font-size: 12px;
+    color: var(--ink-mid);
+  }
+  .cutnote {
+    position: absolute;
+    top: -8px;
+    font-size: 26px;
+    color: var(--amber-deep);
+    transform: rotate(-3deg);
+    white-space: nowrap;
+  }
+
+  /* The scale of light */
+  .light {
+    padding: 28px 28px 22px;
+  }
+  .scroller {
+    overflow-x: auto;
+  }
+  .diagram {
+    min-width: 760px;
+  }
+  .top-label {
+    display: flex;
+    justify-content: space-between;
+    color: var(--ink-mid);
+    margin-bottom: 62px;
+  }
+  .scale {
+    position: relative;
+    height: 56px;
+  }
+  .scale .mark {
+    position: absolute;
+    font-size: 12px;
+    color: var(--ink-mid);
+    white-space: nowrap;
+  }
+  .ramp {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #080706 0%, #3a3631 25%, #7d776f 45%, #c9c4bc 60%, #fff 72%, #fff 100%);
+    border: 1.5px solid var(--ink);
+  }
+  .past {
+    position: absolute;
+    left: 72%;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(135deg, rgba(214, 106, 32, 0.3) 0, rgba(214, 106, 32, 0.3) 2px, transparent 2px, transparent 11px);
+    border: 1.5px solid var(--ink);
+    border-left: none;
+  }
+  .dashline {
+    position: absolute;
+    left: 72%;
+    top: -32px;
+    height: 88px;
+    border-left: 2px dashed var(--amber-deep);
+  }
+  .kept {
+    position: absolute;
+    left: 76.5%;
+    top: 12px;
+    font-size: 26px;
+    line-height: 1;
+    color: var(--amber-deep);
+    white-space: nowrap;
+    transform: rotate(-2deg);
+  }
+  .curves {
+    position: relative;
+    height: 130px;
+  }
+  .curves svg {
+    display: block;
+    width: 100%;
+    height: 130px;
+    overflow: visible;
+    fill: none;
+  }
+  .curves path {
+    vector-effect: non-scaling-stroke;
+  }
+  .fold {
+    position: absolute;
+    right: 0;
+    top: 96px;
+    width: 150px;
+    font-size: 26px;
+    line-height: 1.05;
+    color: var(--amber-deep);
+    transform: rotate(-3deg);
+  }
+  .screen {
+    margin-left: 15.9%;
+    width: 63.7%;
+    height: 40px;
+    background: linear-gradient(90deg, #000, #fff);
+    border: 1.5px solid var(--ink);
+  }
+  .screen-label {
+    margin-left: 15.9%;
+    width: 63.7%;
+    display: flex;
+    justify-content: space-between;
+    padding-top: 8px;
+    color: var(--ink-mid);
+  }
+
+  /* The push-and-pull rows */
+  .shotrow {
+    display: grid;
+    grid-template-columns: 200px repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    align-items: center;
+  }
+  .shot {
+    margin: 0;
+    padding: 12px 12px 10px;
+    background: #fff;
+    box-shadow: 0 12px 26px rgba(60, 40, 20, 0.16);
+  }
+  .shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+  .shot figcaption {
+    padding-top: 8px;
+    font-size: 12px;
+    color: var(--ink-mid);
+  }
+
+  .notice,
+  .stage {
+    padding: 26px 24px 22px;
+  }
+  .notice {
+    min-height: 300px;
+    gap: 8px;
+  }
+  .notice h3 {
+    margin: 0;
+    font-size: 25px;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+  .stage {
+    min-height: 400px;
+    gap: 8px;
+  }
+  .tool {
+    padding: 6px 0;
+    border-top: 1px solid #dccfb6;
+    font-size: 15px;
+    line-height: 1.3;
+  }
+  .next {
+    position: absolute;
+    right: -34px;
+    top: 36px;
+    width: 28px;
+    text-align: center;
+    font-size: 30px;
+    line-height: 1;
+    color: var(--amber);
+    font-family: var(--mono);
+  }
+  .q {
+    padding-top: 16px;
+    border-top: 1.5px dashed var(--line);
+  }
+  .q h3 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.25;
+  }
+
+  @media (max-width: 1100px) {
+    .tocwrap {
+      min-height: 0;
+    }
+    .toc {
+      position: relative;
+      top: 0;
+    }
+    .sticky {
+      position: relative;
+      left: 300px;
+      top: -20px;
+      margin-bottom: -20px;
+    }
+    .next {
+      display: none;
+    }
+    .shotrow {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .rowlabel {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 700px) {
+    .toc {
+      padding: 20px 16px 18px 56px;
+    }
+    .toc a {
+      line-height: 40px;
+      font-size: 16px;
+    }
+    .sticky {
+      left: 120px;
+      width: 150px;
+      height: 110px;
+      font-size: 25px;
+    }
+    .light {
+      padding: 22px 16px 18px;
+    }
+    .shotrow {
+      gap: 10px;
+    }
+    .shot {
+      padding: 6px 6px 6px;
+    }
+    .shot figcaption {
+      font-size: 10px;
+      padding-top: 4px;
+    }
+    .notice,
+    .stage {
+      min-height: 0;
+    }
+    .cutnote {
+      font-size: 22px;
+    }
+  }
+</style>
