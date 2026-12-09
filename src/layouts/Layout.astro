@@ -1,0 +1,176 @@
+---
+import "@fontsource-variable/fraunces/full.css";
+import "@fontsource-variable/fraunces/full-italic.css";
+import "@fontsource/dm-mono/400.css";
+import "@fontsource/dm-mono/500.css";
+import "@fontsource/caveat/500.css";
+import "@fontsource/caveat/700.css";
+import "../styles/site.css";
+import Logo from "../components/Logo.astro";
+import Todo from "../components/Todo.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  /** The page's path, with its slashes: "/download/". */
+  path: string;
+  /** Which main-navigation entry to mark as the current page, if any. */
+  current?: "download" | "shows" | "roots" | "faq";
+  /** The page shows the sunset photo, so the footer credits it. */
+  photo?: boolean;
+  /** An image for link previews, under public/. */
+  image?: string;
+  imageAlt?: string;
+}
+
+const {
+  title,
+  description,
+  path,
+  current,
+  photo = false,
+  image = "/images/sunset-edited.jpg",
+  imageAlt = "A gorge at sunset, edited in Apertrust",
+} = Astro.props;
+
+const url = new URL(path, Astro.site).href;
+const imageUrl = new URL(image, Astro.site).href;
+const fullTitle = path === "/" ? title : `${title} · Apertrust`;
+
+const nav = [
+  { key: "download", href: "/download/", label: "download" },
+  { key: "shows", href: "/shows-its-work/", label: "shows its work" },
+  { key: "roots", href: "/roots/", label: "our roots" },
+  { key: "faq", href: "/faq/", label: "faq" },
+  { key: "guide", href: "https://guide.apertrust.org", label: "guide" },
+];
+const releases = "https://github.com/apertrust/apertrust/releases";
+const repo = "https://github.com/apertrust/apertrust";
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#F4EEE2" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={url} />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <meta property="og:site_name" content="Apertrust" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+    <slot name="head" />
+  </head>
+  <body style="display: flex; flex-direction: column; min-height: 100vh">
+    <a class="skip" href="#main">Skip to the content</a>
+    <header class="site-header">
+      <a class="logo" href="/" aria-label="Apertrust, home"><Logo /></a>
+      <nav class="nav" aria-label="Main">
+        {
+          nav.map((n) => (
+            <a href={n.href} aria-current={n.key === current ? "page" : undefined}>
+              {n.label}
+            </a>
+          ))
+        }
+      </nav>
+      <a class="gh" href={repo}>GitHub</a>
+      <details class="menu">
+        <summary aria-label="Menu: download, shows its work, our roots, faq, guide, GitHub"
+          >menu</summary
+        >
+        <nav aria-label="Main, menu">
+          {
+            nav.map((n) => (
+              <a href={n.href} aria-current={n.key === current ? "page" : undefined}>
+                {n.label}
+              </a>
+            ))
+          }
+          <a href={repo}>GitHub</a>
+        </nav>
+      </details>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="strip" aria-hidden="true">
+        <span>APERTRUST  1</span><span>▸ 2A</span><span>APERTRUST  3</span><span>▸ 4A</span><span
+          >APERTRUST  5</span
+        ><span>▸ 6A</span><span>APERTRUST  7</span><span>▸ 8A</span><span>APERTRUST  9</span><span
+          >▸ 10A</span
+        ><span>APERTRUST  11</span><span>▸ 12A</span>
+      </div>
+      <div class="cols">
+        <div class="about">
+          <span role="img" aria-label="Apertrust" style="display: flex; align-items: baseline"
+            ><Logo size="footer" light /></span
+          >
+          <span
+            >Free software under GPL-3.0-or-later. Built on darktable's colour science, with thanks
+            to darktable's developers: <a href="/roots/">our roots</a>.</span
+          >
+        </div>
+        <nav aria-label="Project">
+          <span class="foot-title">project</span>
+          <a href="/download/">download</a>
+          <a href="/shows-its-work/">shows its work</a>
+          <a href="/roots/">our roots</a>
+          <a href="/scene-referred/">scene-referred editing</a>
+          <a href="/faq/">faq</a>
+          <a href="https://guide.apertrust.org">the Apertrust Guide</a>
+          <a href={releases}>release notes</a>
+          <a href={repo}>GitHub</a>
+        </nav>
+        <nav aria-label="Community">
+          <span class="foot-title">community</span>
+          <a href="https://discuss.pixls.us/">the pixls.us thread</a>
+          <a href="https://github.com/apertrust/apertrust/discussions">GitHub Discussions</a>
+          <span class="todo-link">Mastodon <Todo>(address to add)</Todo></span>
+        </nav>
+        <nav aria-label="Contributing">
+          <span class="foot-title">contributing</span>
+          <a href="https://github.com/apertrust/apertrust/blob/main/CONTRIBUTING.md"
+            >how to contribute</a
+          >
+          <a href="https://github.com/apertrust/apertrust/blob/main/AI_POLICY.md">the AI policy</a>
+          <a href="https://github.com/apertrust/apertrust/blob/main/CODE_OF_CONDUCT.md"
+            >code of conduct</a
+          >
+        </nav>
+      </div>
+      <div class="legal">
+        {
+          photo && (
+            <span>
+              Photo: jeremyrh, “
+              <a href="https://discuss.pixls.us/t/sunset-problem-can-i-get-the-best-of-both-worlds/54944">
+                Sunset problem – can I get the best of both worlds?
+              </a>
+              ”, Play Raw on discuss.pixls.us,{" "}
+              <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+            </span>
+          )
+        }
+        <span>apertrust.org · site text and images CC BY-SA 4.0</span>
+      </div>
+    </footer>
+  </body>
+</html>

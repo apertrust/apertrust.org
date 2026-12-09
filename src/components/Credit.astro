@@ -1,0 +1,14 @@
+---
+// The sunset photo's credit, as its licence asks: author, source and licence.
+interface Props {
+  rendered?: boolean;
+}
+const { rendered = false } = Astro.props;
+---
+
+Photo: jeremyrh, “<a
+  href="https://discuss.pixls.us/t/sunset-problem-can-i-get-the-best-of-both-worlds/54944"
+  >Sunset problem – can I get the best of both worlds?</a
+>”, Play Raw on discuss.pixls.us · <a href="https://creativecommons.org/licenses/by-sa/4.0/"
+  >CC BY-SA 4.0</a
+>{rendered && " · rendered with Apertrust"}
