@@ -1,0 +1,573 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+const latest = "https://github.com/apertrust/apertrust/releases/latest";
+const releases = "https://github.com/apertrust/apertrust/releases";
+
+// The files of each system. Names are generic: the release's own page holds the exact ones.
+const rows = [
+  { os: "windows", system: "Windows", file: "setup .exe, x64", what: "Installer, no administrator needed" },
+  { os: "windows", system: "Windows", file: "portable .zip, x64", what: "A folder to run from anywhere" },
+  { os: "windows", system: "Windows on Arm", file: "setup .exe · portable .zip, arm64", what: "The same two, for Arm" },
+  { os: "linux", system: "Linux", file: ".AppImage, x86_64 · aarch64", what: "Runs on any distribution" },
+  { os: "linux", system: "Linux", file: ".deb, amd64 · arm64", what: "Debian, Ubuntu and their derivatives" },
+  { os: "linux", system: "Linux", file: ".rpm, x86_64 · aarch64", what: "Fedora, RHEL 10 and openSUSE" },
+  { os: "linux", system: "Linux", file: ".tar.gz, x86_64 · aarch64", what: "A prefix to copy into ~/.local or /usr/local" },
+  { os: "android", system: "Android", file: ".apk, arm64 · experimental", what: "For tablets with Android 11 or later" },
+  { os: "macos", system: "macOS", file: ".dmg, Apple silicon · Intel", what: "A disk image" },
+];
+---
+
+<Layout
+  title="Download"
+  description="Download Apertrust for macOS, Windows and Linux: free, no account. Every package is on GitHub beside its checksums."
+  path="/download/"
+  current="download"
+>
+  <section id="get" class="sec top">
+    <div class="split" style="--cols: 1.4fr 1fr; --gap: 56px; --align: end">
+      <div class="stack" style="--gap: 20px">
+        <p class="eyebrow">free, no account, for macOS, Windows and Linux</p>
+        <h1 class="h1">Download <i>Apertrust.</i></h1>
+      </div>
+      <p class="lead">
+        Every package is on GitHub, beside its checksums. The button suggests the file for your
+        system; every button opens the latest release.
+      </p>
+    </div>
+
+    <div class="suggest">
+      <!-- One card for each system; with JavaScript, only the detected system's stays. -->
+      <article class="card os-card flex" data-os="macos" style="--rot: -0.4deg; gap: 18px">
+        <span class="tape"></span>
+        <p class="eyebrow suggested">suggested for your system</p>
+        <h2 class="osname">Apertrust for <i>macOS</i></h2>
+        <a class="btn big-btn" href={latest}>Download for macOS</a>
+        <p class="note">
+          apertrust-…-macos-arm64.dmg · a disk image for Apple silicon · macOS 11 or later
+        </p>
+        <a class="more" href={latest}>Intel Mac? Get the .dmg for Intel →</a>
+        <div class="dash card-foot">
+          <p class="small">macOS, Windows, Linux · free, no account</p>
+          <a class="more" href="#other-platforms">Not your system? Other platforms ↓</a>
+          <a class="more" href={latest}>release notes and known issues →</a>
+        </div>
+      </article>
+      <article class="card os-card flex" data-os="windows" style="--rot: 0.4deg; gap: 18px">
+        <span class="tape"></span>
+        <p class="eyebrow suggested">suggested for your system</p>
+        <h2 class="osname">Apertrust for <i>Windows</i></h2>
+        <a class="btn big-btn" href={latest}>Download for Windows</a>
+        <p class="note">
+          apertrust-…-windows-x64-setup.exe · installer, no administrator needed
+        </p>
+        <a class="more" href={latest}>Portable .zip, or Windows on Arm? →</a>
+        <div class="dash card-foot">
+          <p class="small">macOS, Windows, Linux · free, no account</p>
+          <a class="more" href="#other-platforms">Not your system? Other platforms ↓</a>
+          <a class="more" href={latest}>release notes and known issues →</a>
+        </div>
+      </article>
+      <article class="card os-card flex" data-os="linux" style="--rot: -0.3deg; gap: 18px">
+        <span class="tape"></span>
+        <p class="eyebrow suggested">suggested for your system</p>
+        <h2 class="osname">Apertrust for <i>Linux</i></h2>
+        <a class="btn big-btn" href={latest}>Download for Linux</a>
+        <p class="note">apertrust-…-linux-x86_64.AppImage · runs on any distribution</p>
+        <a class="more" href={latest}>.deb, .rpm, .tar.gz, or Arm (aarch64)? →</a>
+        <div class="dash card-foot">
+          <p class="small">macOS, Windows, Linux · free, no account</p>
+          <a class="more" href="#other-platforms">Not your system? Other platforms ↓</a>
+          <a class="more" href={latest}>release notes and known issues →</a>
+        </div>
+      </article>
+      <p class="hand unknown-hint">
+        We couldn't tell your system, so every platform is listed below.
+      </p>
+    </div>
+  </section>
+
+  <section id="other-platforms" class="sec alt" style="gap: 24px; padding-top: 48px; padding-bottom: 56px">
+    <div class="head">
+      <h2 class="h2 md">Other platforms, <i>all their files.</i></h2>
+      <p class="note">
+        The files for your system are suggested above; with no system detected, or with scripts
+        off, every row is here.
+      </p>
+    </div>
+    <div class="table" role="table" aria-label="Files for each system">
+      <div class="orow headrow" role="row">
+        <span role="columnheader" class="k">system</span><span role="columnheader" class="k"
+          >file</span
+        ><span role="columnheader" class="k">what it is</span><span role="columnheader" class="k"
+        ></span>
+      </div>
+      {
+        rows.map((r) => (
+          <div class="orow os-row" role="row" data-os={r.os}>
+            <span role="cell">{r.system}</span>
+            <span role="cell" class="mono file">{r.file}</span>
+            <span role="cell">{r.what}</span>
+            <span role="cell">
+              <a class="more" href={latest} aria-label={`Get ${r.system}, ${r.file}`}>
+                get →
+              </a>
+            </span>
+          </div>
+        ))
+      }
+    </div>
+    <div class="links">
+      <a class="more" href={latest}>release notes and known issues →</a>
+      <a class="more" href={releases}>every release →</a>
+      <a class="more" href="https://github.com/apertrust/apertrust/blob/main/RELEASE_NOTES.md"
+        >what's coming in the next one →</a
+      >
+    </div>
+  </section>
+
+  <section id="first-open" class="sec dash">
+    <div class="split" style="--cols: 1fr 1fr; --gap: 72px; --align: end">
+      <h2 class="h2">Not signed yet, <i>so your system warns once.</i></h2>
+      <p class="body">
+        The packages aren't signed with a developer's certificate yet, so macOS and Windows question
+        them the first time. The download is the same either way: check it against SHA256SUMS
+        (below) if you like, then do this once.
+      </p>
+    </div>
+    <p class="hand steps-hint">your system's steps first; the others fold underneath</p>
+    <div class="stepsets">
+      <details class="steps-os" data-os="macos" open>
+        <summary class="h3">macOS</summary>
+        <div class="steps-body split" style="--cols: 420px 1fr; --gap: 48px">
+          <div class="stack" style="--gap: 14px">
+            <p class="small">
+              It says the app is from an unidentified developer, or "is damaged and can't be
+              opened".
+            </p>
+            <p class="small">
+              Without Terminal: open it once, then choose Open Anyway in System Settings › Privacy
+              &amp; Security. On macOS 14 and earlier, Control-click it and choose Open.
+            </p>
+          </div>
+          <ol class="steps">
+            <li>
+              Before opening the disk image, run this in Terminal:<span class="code"
+                >xattr -d com.apple.quarantine ~/Downloads/apertrust*.dmg</span
+              >
+            </li>
+            <li>Open it and drag Apertrust into Applications.</li>
+            <li>
+              Still refused? Clear the app too:<span class="code"
+                >xattr -dr com.apple.quarantine /Applications/Apertrust*.app</span
+              >
+            </li>
+          </ol>
+        </div>
+      </details>
+      <details class="steps-os" data-os="windows" open>
+        <summary class="h3">Windows</summary>
+        <div class="steps-body stack" style="--gap: 10px">
+          <p class="small">SmartScreen says "Windows protected your PC".</p>
+          <ol class="steps">
+            <li>
+              <b>The installer:</b> choose More info, then Run anyway.
+            </li>
+            <li>
+              <b>The portable zip:</b> unblock it before extracting, or each program in it warns
+              again: right-click › Properties › Unblock.
+            </li>
+          </ol>
+          <p class="small">
+            Smart App Control, where Windows 11 has it on, blocks unsigned apps and offers no Run
+            anyway.
+          </p>
+        </div>
+      </details>
+      <details class="steps-os" data-os="linux" open>
+        <summary class="h3">Linux</summary>
+        <div class="steps-body stack" style="--gap: 10px">
+          <p class="small">No warning to pass. Install the package as usual:</p>
+          <ol class="steps" style="list-style: none; padding-left: 0">
+            <li>
+              <b>.deb</b><span class="code">sudo apt install ~/Downloads/apertrust*.deb</span>
+            </li>
+            <li>
+              <b>.rpm</b><span class="code">sudo dnf install ~/Downloads/apertrust*.rpm</span>
+            </li>
+            <li>
+              <b>AppImage:</b> make it executable and run it<span class="code"
+                >chmod +x ~/Downloads/apertrust*.AppImage</span
+              >
+            </li>
+          </ol>
+          <p class="small">
+            On openSUSE, zypper needs --allow-unsigned-rpm. If the AppImage names FUSE as it fails,
+            install libfuse2.
+          </p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section id="script" class="sec alt">
+    <div class="split" style="--cols: 1fr 1.5fr; --gap: 72px">
+      <div class="stack" style="--gap: 18px">
+        <h2 class="h2">Or one command, <i>checked.</i></h2>
+        <p class="body">
+          On a Mac or a Linux computer, the install script finds the latest release's package for
+          your system, checks it against SHA256SUMS, and installs or updates it, the steps above
+          done for you.
+        </p>
+      </div>
+      <div class="stack" style="--gap: 22px">
+        <div>
+          <p class="note">macOS or Linux, in Terminal</p>
+          <span class="code big-code"
+            >curl -fsSL https://raw.githubusercontent.com/apertrust/apertrust/main/tools/install.sh | bash</span
+          >
+        </div>
+        <div>
+          <p class="note">checking a download yourself, in its folder beside SHA256SUMS</p>
+          <span class="code big-code"
+            >shasum -a 256 -c --ignore-missing SHA256SUMS      # macOS
+sha256sum -c --ignore-missing SHA256SUMS          # Linux</span
+          >
+        </div>
+        <a
+          class="more"
+          href="https://github.com/apertrust/apertrust/blob/main/docs/packaging.md#installing-with-the-script"
+          >what the script does, step by step →</a
+        >
+      </div>
+    </div>
+  </section>
+
+  <section id="requirements" class="sec dash">
+    <div class="split" style="--cols: 1fr 400px; --gap: 64px">
+      <div class="stack" style="--gap: 28px">
+        <h2 class="h2">What it <i>needs.</i></h2>
+        <div class="table" role="table" aria-label="What each system needs">
+          <div class="req headrow" role="row">
+            <span role="columnheader" class="k">system</span><span role="columnheader" class="k"
+              >version</span
+            ><span role="columnheader" class="k">graphics</span>
+          </div>
+          <div class="req" role="row">
+            <span role="cell">macOS</span><span role="cell"
+              >11 or later, on Apple silicon or Intel</span
+            ><span role="cell">Metal</span>
+          </div>
+          <div class="req" role="row">
+            <span role="cell">Windows</span><span role="cell">64-bit, on x64 or Arm</span><span
+              role="cell">Direct3D 12, or Vulkan</span
+            >
+          </div>
+          <div class="req" role="row">
+            <span role="cell">Linux</span><span role="cell"
+              >x86_64 or aarch64, glibc 2.35 or later: Ubuntu 22.04, Debian 12, Fedora, openSUSE,
+              RHEL 10 and later</span
+            ><span role="cell">Vulkan</span>
+          </div>
+        </div>
+      </div>
+      <aside class="card flex" style="--rot: 0.5deg; margin-top: 20px; padding: 30px 28px 26px">
+        <span class="tape"></span>
+        <h3 class="h3">A graphics card does the work</h3>
+        <p class="small">
+          Every tool runs on the GPU. Without one, Apertrust runs on a software GPU, WARP on Windows
+          or Mesa's lavapipe on Linux: it works, much more slowly. A Mac needs its graphics card.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="other" class="sec dash" style="gap: 28px">
+    <h2 class="h2">Other builds, <i>and before you rely on it.</i></h2>
+    <div class="grid3" style="--gap: 48px; align-items: start">
+      <div class="stack" style="--gap: 6px">
+        <h3 class="h3" style="font-size: 22px">Apertrust Nightly</h3>
+        <p class="small">
+          Each night's development build, untested; it installs beside Apertrust with its own
+          settings, so neither replaces the other.
+        </p>
+        <a class="more" href="https://github.com/apertrust/apertrust/releases/tag/nightly"
+          >nightly builds →</a
+        >
+      </div>
+      <div class="stack" style="--gap: 6px">
+        <h3 class="h3" style="font-size: 22px">Android tablets</h3>
+        <p class="small">An experiment: an APK for arm64 tablets with Android 11 or later.</p>
+        <a class="more" href={latest}>in the release's files →</a>
+      </div>
+      <div class="stack" style="--gap: 6px">
+        <h3 class="h3" style="font-size: 22px">Before you rely on it</h3>
+        <p class="small">
+          Each release's notes say what it reads, what it can't do yet and its known issues. Keep
+          your usual editor for work that matters until Apertrust does what you need.
+        </p>
+        <a class="more" href={latest}>release notes →</a>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    // Suggest the visitor's system: the browser's platform, else its user agent. A Mac can't be
+    // told as Apple silicon or Intel, and Linux can't be told by distribution, so the one card
+    // names the file that fits every case and links the rest. A phone or tablet, or a system
+    // not recognised, gets no suggestion and every platform stays listed.
+    (function () {
+      var uad = navigator.userAgentData && navigator.userAgentData.platform;
+      var src = uad || navigator.userAgent || "";
+      var os = null;
+      if (/android|iphone|ipad|ipod|cros|chrome os/i.test(src)) os = null;
+      else if (/windows|win32|win64/i.test(src)) os = "windows";
+      else if (/mac/i.test(src)) os = navigator.maxTouchPoints > 1 ? null : "macos";
+      else if (/linux|x11|bsd/i.test(src)) os = "linux";
+      var root = document.documentElement;
+      if (!os) {
+        root.classList.add("os-unknown");
+        return;
+      }
+      root.classList.add("os-known");
+      document.querySelectorAll("[data-os]").forEach(function (el) {
+        if (el.getAttribute("data-os") === os) el.classList.add("is-mine");
+      });
+      // The detected system's steps stay open and come first; the others fold.
+      document.querySelectorAll("details.steps-os").forEach(function (d) {
+        d.open = d.getAttribute("data-os") === os;
+      });
+    })();
+  </script>
+</Layout>
+
+<style>
+  .suggest {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 36px;
+    align-items: start;
+  }
+  .osname {
+    margin: 0;
+    font-size: 40px;
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+  }
+  .osname i {
+    color: var(--amber);
+  }
+  .os-card {
+    padding: 40px 36px 28px;
+  }
+  .big-btn {
+    align-self: flex-start;
+    height: 72px;
+    padding: 0 40px;
+    border-radius: 36px;
+    font-size: 20px;
+  }
+  .note {
+    font-size: 14px;
+  }
+  .card-foot {
+    margin-top: 6px;
+    padding-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .card-foot .more {
+    font-size: 15px;
+  }
+  .suggested {
+    display: none;
+  }
+  .unknown-hint {
+    display: none;
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: 24px;
+    line-height: 1.2;
+    color: var(--amber-deep);
+  }
+
+  /* With a system detected, its card alone, and larger */
+  :global(.os-known) .suggest {
+    grid-template-columns: minmax(0, 800px);
+  }
+  :global(.os-known) .os-card:not(.is-mine) {
+    display: none;
+  }
+  :global(.os-known) .suggested {
+    display: block;
+  }
+  :global(.os-known) .os-row.is-mine {
+    display: none;
+  }
+  :global(.os-unknown) .unknown-hint {
+    display: block;
+  }
+
+  .table {
+    display: flex;
+    flex-direction: column;
+  }
+  .orow {
+    display: grid;
+    grid-template-columns: 150px 330px minmax(0, 1fr) 90px;
+    gap: 24px;
+    padding: 9px 0;
+    border-top: 1px solid var(--line);
+    font-size: 16px;
+    line-height: 1.4;
+    align-items: baseline;
+  }
+  .orow .file {
+    font-size: 14px;
+  }
+  .orow .more {
+    min-height: 44px;
+  }
+  .headrow {
+    border-top: 0;
+    padding: 8px 0;
+  }
+  .k {
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 36px;
+  }
+  .req {
+    display: grid;
+    grid-template-columns: 170px minmax(0, 1fr) 220px;
+    gap: 24px;
+    padding: 16px 0;
+    border-top: 1px solid var(--line);
+    font-size: 17px;
+    line-height: 1.4;
+    align-items: baseline;
+  }
+  .req.headrow {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .steps-hint {
+    display: none;
+    margin: -12px 0 0;
+    font-size: 24px;
+    color: var(--amber-deep);
+  }
+  :global(.os-known) .steps-hint {
+    display: block;
+  }
+  .stepsets {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .steps-os {
+    border-top: 1.5px dashed var(--line);
+    padding: 12px 0;
+  }
+  .steps-os:last-child {
+    border-bottom: 1.5px dashed var(--line);
+  }
+  .steps-os summary {
+    cursor: pointer;
+    font-size: 22px;
+    padding: 6px 0;
+  }
+  .steps-body {
+    padding: 14px 0 6px;
+  }
+  .steps-os b {
+    font-weight: 600;
+  }
+  :global(.os-known) .steps-os.is-mine {
+    order: -1;
+    position: relative;
+    background: var(--card);
+    box-shadow: 0 14px 30px rgba(60, 40, 20, 0.14);
+    padding: 22px 36px 22px;
+    border-top: 0;
+    margin-bottom: 12px;
+  }
+  .big-code {
+    font-size: 15px;
+    padding: 14px 16px;
+  }
+
+  @media (max-width: 1100px) {
+    .suggest {
+      grid-template-columns: 1fr;
+    }
+    .orow {
+      grid-template-columns: 130px minmax(0, 1fr) 90px;
+    }
+    .orow > :nth-child(3) {
+      grid-column: 1 / 3;
+      grid-row: 2;
+    }
+    .orow > :nth-child(4) {
+      grid-column: 3;
+      grid-row: 1 / 3;
+    }
+    .headrow {
+      display: none;
+    }
+  }
+  @media (max-width: 700px) {
+    .os-card {
+      padding: 32px 22px 20px;
+    }
+    .osname {
+      font-size: 30px;
+    }
+    .big-btn {
+      align-self: stretch;
+      height: 64px;
+      padding: 0 24px;
+      font-size: 18px;
+    }
+    .req {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+    .req.headrow {
+      display: none;
+    }
+    .orow {
+      grid-template-columns: 1fr 70px;
+      gap: 2px 12px;
+    }
+    .orow > :nth-child(1) {
+      grid-column: 1;
+      font-weight: 500;
+    }
+    .orow > :nth-child(2) {
+      grid-column: 1;
+      grid-row: 2;
+    }
+    .orow > :nth-child(3) {
+      grid-column: 1;
+      grid-row: 3;
+    }
+    .orow > :nth-child(4) {
+      grid-column: 2;
+      grid-row: 1 / 4;
+      align-self: center;
+    }
+    :global(.os-known) .steps-os.is-mine {
+      padding: 16px 20px;
+    }
+  }
+</style>
