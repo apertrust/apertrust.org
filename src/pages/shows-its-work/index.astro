@@ -1,0 +1,386 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Credit from "../../components/Credit.astro";
+---
+
+<Layout
+  title="Shows its work"
+  description="Nothing about your photo is hidden from you: every change written down in words, help that moves ordinary sliders, and promises the code keeps and tests on every change."
+  path="/shows-its-work/"
+  current="shows"
+  photo
+  image="/images/sunset-original.jpg"
+  imageAlt="A gorge at sunset as the raw opens, before any edit"
+>
+  <section id="top" class="sec top" style="padding-top: 56px; padding-bottom: 72px">
+    <div class="split" style="--cols: 1.15fr 1fr; --gap: 56px">
+      <div class="stack" style="--gap: 24px">
+        <p class="eyebrow">shows its work</p>
+        <h1 class="h1" style="line-height: 0.98">
+          Nothing about your photo <i>is hidden from you.</i>
+        </h1>
+        <p class="lead">
+          Apertrust explains itself in a photographer's words. Every change is written down as a
+          line you can read, help moves the same sliders you would and says what it did, and a tool
+          that is off leaves your photo alone. This page shows how.
+        </p>
+      </div>
+      <div class="stack boxes" style="--gap: 22px; padding-top: 6px">
+        <div class="card box" style="--rot: -0.8deg">
+          <svg width="96" height="80" viewBox="0 0 96 80" aria-hidden="true"><path d="M18 26 L48 12 L78 26 L78 62 L48 76 L18 62 Z" fill="#3F3830"></path><path d="M18 26 L48 40 L78 26 M48 40 V76" fill="none" stroke="#1E1A16" stroke-width="2"></path><path d="M28 50 H40 M28 56 H38" stroke="#B5A486" stroke-width="2.5"></path></svg>
+          <div>
+            <span class="t">A closed box</span><span class="small"
+              >Friendly sliders over hidden workings. Easy to start; hard to know why a photo looks
+              the way it does.</span
+            >
+          </div>
+        </div>
+        <div class="card box" style="--rot: 0.6deg">
+          <svg width="96" height="80" viewBox="0 0 96 80" aria-hidden="true"><path d="M18 26 L48 12 L78 26 L78 62 L48 76 L18 62 Z" fill="none" stroke="#1E1A16" stroke-width="2"></path><path d="M18 26 L48 40 L78 26 M48 40 V76" fill="none" stroke="#1E1A16" stroke-width="2"></path><circle cx="33" cy="48" r="7" fill="none" stroke="#3F3830" stroke-width="2"></circle><circle cx="63" cy="46" r="5" fill="none" stroke="#3F3830" stroke-width="2"></circle><path d="M33 41 V36 M33 55 V60 M26 48 H21 M40 48 H44 M63 41 V36 M63 51 V56" stroke="#3F3830" stroke-width="2"></path></svg>
+          <div>
+            <span class="t">An open engine room</span><span class="small"
+              >Everything shown, in the engineers' words. Powerful, once you have learned the
+              machinery.</span
+            >
+          </div>
+        </div>
+        <div class="card box dashed" style="--rot: -0.4deg">
+          <svg width="96" height="80" viewBox="0 0 96 80" aria-hidden="true"><path d="M18 26 L48 12 L78 26 L78 62 L48 76 L18 62 Z" fill="#DCE8EE" fill-opacity="0.7" stroke="#1E1A16" stroke-width="2"></path><path d="M18 26 L48 40 L78 26 M48 40 V76" fill="none" stroke="#1E1A16" stroke-width="1.2" stroke-dasharray="3 3"></path><circle cx="48" cy="44" r="9" fill="#D66A20"></circle><path d="M28 30 L36 26" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"></path></svg>
+          <div>
+            <span class="t">A glass box: Apertrust</span><span class="small"
+              >Everything shown, in a photographer's words, and only when you ask.</span
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="history" class="sec alt">
+    <div class="head">
+      <div class="stack" style="--gap: 14px">
+        <p class="eyebrow">the edit's story</p>
+        <h2 class="h2">Every edit <i>says what it changed.</i></h2>
+      </div>
+      <p class="aside">
+        The History tab keeps every change as a line in words: the tool, what moved and which way,
+        who made it and when. Click any line and the photo goes back to how it was at that step.
+      </p>
+    </div>
+    <div class="split" style="--cols: 1fr 380px; --gap: 56px">
+      <figure style="margin: 0">
+        <div class="print photo-print" style="--rot: -0.6deg">
+          <div
+            class="photo"
+            role="img"
+            aria-label="A gorge at sunset as the raw opens, before any edit: the photo shown after clicking the Original step in History"
+          >
+            <img src="/images/sunset-original.jpg" alt="" width="720" height="540" />
+            <span class="mono tag">step 0 · Original</span>
+          </div>
+          <figcaption class="credit"><Credit rendered /></figcaption>
+        </div>
+      </figure>
+      <div class="stack" style="--gap: 22px">
+        <div style="position: relative; transform: rotate(0.8deg)">
+          <div
+            class="win"
+            role="img"
+            aria-label="The History tab in the app's dark theme: steps 14 to 10, Tones, Colour balance RGB, Crop, Rotate and perspective and Exposure, then the defaults and the Original, which is selected"
+          >
+            <div class="hh" aria-hidden="true">History</div>
+            <div class="day" aria-hidden="true">Today</div>
+            <div aria-hidden="true">
+              <div class="r after"><span class="d"></span><span class="n">14</span><span>Tones <span class="c">Shadows ↑</span></span><span class="t">you · 17:58</span></div>
+              <div class="r after"><span class="d"></span><span class="n">13</span><span>Colour balance RGB <span class="c">Vibrance ↑</span></span><span class="t">17:56</span></div>
+              <div class="r after"><span class="d"></span><span class="n">12</span><span>Crop <span class="c">3:2</span></span><span class="t">17:55</span></div>
+              <div class="r after"><span class="d"></span><span class="n">11</span><span>Rotate and perspective <span class="c">Rotation</span></span><span class="t">17:54</span></div>
+              <div class="r after"><span class="d"></span><span class="n">10</span><span>Exposure <span class="c">↑</span></span><span class="t">17:52</span></div>
+              <div class="r after"><span class="d"></span><span class="n">1–9</span><span>Defaults <span class="c">the tools every photo runs</span></span><span class="t"></span></div>
+              <div class="r on"><span class="d"></span><span class="n">0</span><span>Original</span><span class="t"></span></div>
+            </div>
+          </div>
+          <span class="handnote clicked">clicked: the photo as it opened</span>
+        </div>
+        <ul class="ticks" style="margin-top: 26px">
+          <li><span>One line for each change, in words, with before and after in its tooltip.</span></li>
+          <li><span>Who made it: you, Auto or a preset.</span></li>
+          <li><span>Click a step to see the photo as it was; Shift-click to open its tool.</span></li>
+          <li><span>The eye on a step turns its tool off and on, keeping its values.</span></li>
+          <li>
+            <span
+              >Saved beside the photo, so Undo and Redo still work when you open it again next
+              week.</span
+            >
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="help" class="sec">
+    <div class="head">
+      <div class="stack" style="--gap: 14px">
+        <p class="eyebrow">help that shows its work</p>
+        <h2 class="h2">Help moves ordinary sliders, <i>and says what it did.</i></h2>
+      </div>
+      <p class="aside">
+        When Apertrust helps, it sets the same sliders you would, writes a line in History, and goes
+        away with one Undo. You stay the editor.
+      </p>
+    </div>
+    <div class="split" style="--cols: 1.1fr 1fr; --gap: 56px">
+      <figure style="margin: 0">
+        <div class="print photo-print" style="--rot: 0.6deg">
+          <div
+            class="photo"
+            role="img"
+            aria-label="The gorge at sunset with a picker's box drawn on the rock face"
+          >
+            <img src="/images/sunset-edited.jpg" alt="" width="720" height="540" />
+            <span class="pick" aria-hidden="true"></span>
+            <span class="mono tag pick-tag">Exposure · the area picked</span>
+          </div>
+          <figcaption class="credit"><Credit rendered /></figcaption>
+        </div>
+      </figure>
+      <div class="stack" style="--gap: 20px">
+        <div
+          class="app dark-app"
+          style="transform: rotate(-0.5deg)"
+          role="img"
+          aria-label="Exposure's page after a pick: the Exposure slider at plus 0.55 EV, and Last pick reading L 41 percent to L 50 percent, plus 0.55 EV"
+        >
+          <div class="ah" aria-hidden="true">Exposure</div>
+          <div class="row" aria-hidden="true">
+            <span>Exposure</span><svg width="100%" height="12" viewBox="0 0 120 12" preserveAspectRatio="none"><path d="M0 6 H120" stroke="#5A5A55" stroke-width="2"></path><path d="M60 6 H73" stroke="#E4E4E0" stroke-width="3"></path><path d="M69 1 L77 1 L73 7 Z" fill="#E4E4E0"></path></svg><span style="text-align: right">+0.55 EV</span>
+          </div>
+          <div class="row" aria-hidden="true">
+            <span style="color: #a6a6a0">Last pick</span><span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; background: #5e534a"></span>L 41 % → <span style="width: 12px; height: 12px; background: #7c7066"></span>L 50 %</span><span style="text-align: right; color: #a6a6a0">+0.55 EV</span>
+          </div>
+        </div>
+        <p class="aside">
+          <b style="font-weight: 500">Exposure's picker.</b> Draw a box on something that should be
+          middle grey, or a lightness you choose, or match it to a reference kept from another
+          photo, and the Exposure slider moves to match. Last pick shows the area before and after,
+          and warns when pixels are clipped.
+        </p>
+        <p class="aside">
+          <b style="font-weight: 500">It is the ordinary slider.</b> Keep going from where the pick left
+          it, or take it back with one Undo. White balance, Colour calibration, Colour balance RGB and
+          AgX pick from the photo the same way.
+        </p>
+        <p class="note">The readout as the app draws it; the values are an example.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="true" class="sec alt">
+    <div class="head">
+      <div class="stack" style="--gap: 14px">
+        <p class="eyebrow">what you see is true</p>
+        <h2 class="h2">No hidden steps, <i>no surprises at export.</i></h2>
+      </div>
+      <p class="aside">
+        Each of these is a promise the code keeps, and each is checked by a written test on every
+        change.
+      </p>
+    </div>
+    <div class="grid4">
+      <article class="card flex" style="--rot: -0.5deg; padding: 30px 24px 22px">
+        <span class="tape"></span>
+        <h3 class="h3" style="font-size: 24px">Off is off.</h3>
+        <p class="small">
+          A tool that is off leaves the photo exactly as it was, whatever its sliders hold. Turn it
+          back on and its values are still there.
+        </p>
+        <span class="proof">tested: the render is unchanged, byte for byte</span>
+      </article>
+      <article class="card flex" style="--rot: 0.5deg; padding: 30px 24px 22px">
+        <span class="tape"></span>
+        <h3 class="h3" style="font-size: 24px">The screen is the export.</h3>
+        <p class="small">
+          One engine draws the screen and writes the file, so at 100% what you see is the picture
+          you get.
+        </p>
+        <span class="proof">tested: the view against the export</span>
+      </article>
+      <article class="card flex" style="--rot: -0.4deg; padding: 30px 24px 22px">
+        <span class="tape"></span>
+        <h3 class="h3" style="font-size: 24px">Each slider does what it says.</h3>
+        <p class="small">
+          What each control changes, what it leaves alone and what zero means are written down for
+          every tool.
+        </p>
+        <span class="proof">tested: every row of each tool's table</span>
+      </article>
+      <article class="card flex" style="--rot: 0.4deg; padding: 30px 24px 22px">
+        <span class="tape"></span>
+        <h3 class="h3" style="font-size: 24px">Your raw is never touched.</h3>
+        <p class="small">
+          The edit is a small, readable file beside the photo. No account, no cloud, no telemetry.
+        </p>
+        <span class="proof">the edit: IMG.ARW.apxmp, beside IMG.ARW</span>
+      </article>
+    </div>
+  </section>
+
+  <section id="next" class="sec">
+    <div class="split" style="--cols: 1fr 1.6fr; --gap: 72px">
+      <h2 class="h2">The same rule <i>for everything new.</i></h2>
+      <div class="stack" style="--gap: 16px; max-width: 720px">
+        <p class="body">
+          Every feature Apertrust adds follows it: it shows what it did, in words, and one Undo
+          takes it back. How close the processing is to its reference is measured on every change,
+          and the method is open.
+        </p>
+        <div class="btn-row">
+          <a class="btn" href="/download/">Download</a>
+          <a class="btn2" href="/scene-referred/">how scene-referred editing works</a>
+        </div>
+        <a class="more" href="/roots/#quality">how quality is checked →</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .box {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 18px;
+    align-items: center;
+    padding: 18px 22px;
+  }
+  .box.dashed {
+    outline-offset: 6px;
+  }
+  .box .t {
+    display: block;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+  .box .small {
+    display: block;
+    font-size: 15px;
+  }
+  .photo-print {
+    padding: 16px;
+  }
+  .photo {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+  }
+  .photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .photo .tag {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    padding: 2px 8px;
+    background: rgba(251, 248, 241, 0.92);
+    font-size: 12px;
+    color: var(--ink);
+  }
+  .photo-print figcaption {
+    padding-top: 10px;
+  }
+  .clicked {
+    position: absolute;
+    right: -6px;
+    bottom: -40px;
+    font-size: 26px;
+    transform: rotate(-3deg);
+  }
+  .pick {
+    position: absolute;
+    left: 26%;
+    top: 61.7%;
+    width: 13%;
+    height: 11.9%;
+    border: 2px solid #fff;
+    outline: 1.5px solid var(--ink);
+    box-shadow: inset 0 0 0 1.5px var(--ink);
+  }
+  .pick-tag {
+    left: 26%;
+    top: 75%;
+    bottom: auto;
+    padding: 1px 6px;
+  }
+  .dark-app {
+    background: #232322;
+    color: #e4e4e0;
+    border-radius: 6px;
+    box-shadow: 0 14px 30px rgba(60, 40, 20, 0.18);
+    padding: 8px 0 10px;
+  }
+  .dark-app .ah {
+    height: 34px;
+    display: flex;
+    align-items: center;
+    padding: 0 14px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #f2f2ee;
+    border-bottom: 1px solid #111110;
+  }
+  .dark-app .row {
+    display: grid;
+    grid-template-columns: 120px 1fr 78px;
+    gap: 12px;
+    align-items: center;
+    min-height: 32px;
+    padding: 0 14px;
+    font-size: 13px;
+  }
+  .proof {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid #dccfb6;
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  @media (max-width: 1100px) {
+    .clicked {
+      right: 0;
+    }
+  }
+  @media (max-width: 700px) {
+    .box {
+      grid-template-columns: 64px minmax(0, 1fr);
+      gap: 14px;
+    }
+    .box svg {
+      width: 64px;
+      height: auto;
+    }
+    .photo-print {
+      padding: 10px;
+    }
+    .photo-print figcaption {
+      font-size: 10.5px;
+    }
+    .dark-app .row {
+      grid-template-columns: 76px 1fr 66px;
+      gap: 8px;
+    }
+    .clicked {
+      position: static;
+      display: block;
+      margin-top: 10px;
+    }
+    .ticks {
+      margin-top: 8px !important;
+    }
+  }
+</style>
