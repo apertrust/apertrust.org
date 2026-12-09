@@ -1,152 +1,596 @@
 ---
-import "@fontsource-variable/fraunces/full.css";
-import "@fontsource-variable/fraunces/full-italic.css";
-import "@fontsource/dm-mono/400.css";
-import "@fontsource/caveat/700.css";
+import Layout from "../layouts/Layout.astro";
+import Credit from "../components/Credit.astro";
+import Todo from "../components/Todo.astro";
 
-const description = "A free, non-destructive, cross-platform raw photo editor.";
+const releases = "https://github.com/apertrust/apertrust/releases";
 ---
 
-<html lang="en-GB">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description} />
-    <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content="#F4EEE2" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <title>Apertrust</title>
-  </head>
-  <body>
-    <main>
-      <h1><img src="/logo.svg" alt="Apertrust" width="298" height="70" /></h1>
-      <p class="soon">See you soon</p>
-      <p class="what">{description}</p>
-      <div class="open">
-        <span class="note">being built in the open <span aria-hidden="true">↓</span></span>
-        <a href="https://github.com/apertrust/apertrust">
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-            ><path
-              d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"
-            ></path></svg
-          >
-          github.com/apertrust
-        </a>
+<Layout
+  title="Apertrust, a free raw photo editor that shows its work"
+  description="A free, open-source raw photo editor, built on darktable's colour science and measured against it on every change. Every change is written down in words, beside the photo."
+  path="/"
+  photo
+>
+  <section id="top" class="sec top">
+    <div class="split hero" style="--cols: 1.45fr 1fr; --gap: 56px; --align: end">
+      <div class="stack" style="--gap: 20px">
+        <p class="eyebrow">a free, open-source raw photo editor</p>
+        <h1 class="h1">A free raw photo editor <i>that shows its work.</i></h1>
       </div>
-    </main>
-  </body>
-</html>
+      <div class="stack" style="--gap: 18px">
+        <p class="lead">
+          Built on darktable's colour science, and measured against it on every change.
+        </p>
+        <div class="btn-row">
+          <a class="btn" href="/download/">Download</a>
+          <a class="btn2" href={releases}>What's new: release notes →</a>
+        </div>
+        <p class="note">macOS, Windows, Linux · free, no account</p>
+      </div>
+    </div>
+
+    <figure class="shot">
+      <div class="shot-label">
+        <span class="pill">placeholder</span>
+        <span class="mono"
+          >real screenshot here: History tab open on the Play Raw sunset (the app's default dark
+          theme)</span
+        >
+      </div>
+      <div class="frame">
+        <div
+          class="win stand-in"
+          role="img"
+          aria-label="Stand-in for a screenshot of Apertrust: the sunset photo in the Viewer, and the Tools panel's History tab listing the edit's steps in words"
+        >
+          <div class="tb" aria-hidden="true">
+            <span style="color: #f2f2ee; font-weight: 500">Apertrust</span><span>Browser</span><span
+              >Import…</span
+            ><span>Export…</span><span class="push">Undo</span><span>Redo</span><span>Guides</span
+            ><span>Clipping</span>
+          </div>
+          <div class="body-grid">
+            <div class="viewer">
+              <img
+                src="/images/sunset-edited.jpg"
+                alt=""
+                width="720"
+                height="540"
+                loading="eager"
+              />
+              <span class="mono fit">Fit</span>
+            </div>
+            <div class="panel" aria-hidden="true">
+              <div class="tabs">
+                <span>Photos</span><span>Adjust</span><span>Detail</span><span>Geometry</span><span
+                  >Effects</span
+                ><span>Raw</span><span class="on">History</span>
+              </div>
+              <div class="ph">History</div>
+              <div class="day">Today</div>
+              <div class="r end"><span class="d"></span><span class="n">14</span><span>Tones <span class="c">Shadows ↑</span></span><span class="t">you · 17:58</span></div>
+              <div class="r"><span class="d"></span><span class="n">13</span><span>Colour balance RGB <span class="c">Vibrance ↑</span></span><span class="t">17:56</span></div>
+              <div class="r"><span class="d"></span><span class="n">12</span><span>Crop <span class="c">3:2</span></span><span class="t">17:55</span></div>
+              <div class="r"><span class="d"></span><span class="n">11</span><span>Rotate and perspective <span class="c">Rotation</span></span><span class="t">17:54</span></div>
+              <div class="r"><span class="d"></span><span class="n">10</span><span>Exposure <span class="c">↑</span></span><span class="t">17:52</span></div>
+              <div class="r"><span class="d"></span><span class="n">1–9</span><span>Defaults <span class="c">the tools every photo runs</span></span><span class="t"></span></div>
+              <div class="r"><span class="d"></span><span class="n">0</span><span>Original</span><span class="t"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="credit"><Credit rendered /></figcaption>
+    </figure>
+  </section>
+
+  <section id="shows" class="sec alt">
+    <div class="split" style="--cols: 1fr 1.25fr; --align: center">
+      <div class="stack" style="--gap: 18px">
+        <p class="eyebrow">shows its work</p>
+        <h2 class="h2 md">
+          Every tool says what it is for. <i>Every edit says what it changed.</i>
+        </h2>
+        <p class="body">
+          Rest the pointer on a tool to read what it is for. Open History to read what each change
+          did, in words, saved with the photo.
+        </p>
+        <a class="more" href="/shows-its-work/">how it shows its work →</a>
+      </div>
+      <div class="pair">
+        <div class="stack" style="--gap: 22px; padding-top: 20px">
+          <div class="rel" style="--rot: -1.6deg; transform: rotate(var(--rot))">
+            <span class="tape" style="left: 130px; margin-left: 0; z-index: 2"></span>
+            <div
+              class="app hist"
+              role="img"
+              aria-label="The History tab: 10 Exposure ↑ you · 17:52; 1–9 Defaults, the tools every photo runs; 0 Original"
+            >
+              <div class="hh" aria-hidden="true">History</div>
+              <div style="position: relative" aria-hidden="true">
+                <span class="rail"></span>
+                <div class="day">Today</div>
+                <div class="r end"><span class="d"></span><span class="n">10</span><span>Exposure <span class="c">↑</span></span><span class="t">you · 17:52</span></div>
+                <div class="r"><span class="d"></span><span class="n">1–9</span><span>Defaults <span class="c">the tools every photo runs</span></span><span class="t"></span></div>
+                <div class="r"><span class="d"></span><span class="n">0</span><span>Original</span><span class="t"></span></div>
+              </div>
+            </div>
+          </div>
+          <span class="handnote" style="transform: rotate(-2deg)"
+            >every change, in words, saved with the photo</span
+          >
+        </div>
+        <div class="stack" style="--gap: 22px">
+          <div class="rel" style="transform: rotate(1.4deg)">
+            <span class="tape" style="left: 110px; margin-left: 0; z-index: 2"></span>
+            <div
+              class="app tip"
+              role="img"
+              aria-label="Exposure's description: brightens or darkens the photo as if you had exposed it differently in the camera, keeping its colours; Kind, fixes a problem and shapes the look; Works on, the light as captured; Input, process and output linear RGB, scene-referred"
+            >
+              <p>
+                Brightens or darkens the photo as if you had exposed it differently in the camera,
+                keeping its colours. Usually the first tool to reach for.
+              </p>
+              <div class="g">
+                <span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2.5h4.6l5.4 5.4-4.1 4.1-5.4-5.4z" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"></path><circle cx="4.6" cy="5" r="0.9" fill="currentColor"></circle></svg></span><span class="l">Kind</span><span>Fixes a problem and shapes the look</span>
+                <span><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="2.4" fill="none" stroke="currentColor" stroke-width="1.25"></circle><path d="M7 1v1.6M7 11.4V13M1 7h1.6M11.4 7H13M2.8 2.8l1.1 1.1M10.1 10.1l1.1 1.1M2.8 11.2l1.1-1.1M10.1 3.9l1.1-1.1" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"></path></svg></span><span class="l">Works on</span><span>The light as captured</span>
+                <span class="q" style="margin-top: 5px"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1.5 7h7.5M6.5 4.5 9 7l-2.5 2.5M12 3v8" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="q" style="margin-top: 5px">Input</span><span class="q" style="margin-top: 5px">linear, RGB, scene-referred</span>
+                <span class="q"><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.25"></circle><circle cx="7" cy="7" r="1.3" fill="currentColor"></circle></svg></span><span class="q">Process</span><span class="q">linear, RGB</span>
+                <span class="q"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 4v6M2.5 7H11M8.5 4.5 11 7l-2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="q">Output</span><span class="q">linear, RGB, scene-referred</span>
+              </div>
+            </div>
+          </div>
+          <span class="handnote" style="transform: rotate(2deg)"
+            >what a tool is for, before you touch it</span
+          >
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="proof" class="sec dash">
+    <div class="grid3" style="--gap: 36px">
+      <article class="card flex" style="--rot: -0.5deg">
+        <span class="tape"></span>
+        <h2 class="h3">Shows its work</h2>
+        <p class="small">
+          Every change is written down in words and saved beside the photo, so Undo still works next
+          week.
+        </p>
+        <a class="more end" href="/shows-its-work/">how it shows its work →</a>
+      </article>
+      <article class="card flex" style="--rot: 0.5deg">
+        <span class="tape"></span>
+        <h2 class="h3">Measured against darktable</h2>
+        <p class="small">
+          Each tool is compared with darktable's own render on real raws, on every change, and has
+          to match it within a tolerance written down for each case.
+        </p>
+        <a class="more end" href="/roots/#quality">how quality is checked →</a>
+      </article>
+      <article class="card flex" style="--rot: -0.4deg">
+        <span class="tape"></span>
+        <h2 class="h3">Your files, your computer</h2>
+        <p class="small">
+          Edits live in a small sidecar file beside each raw. No account, no telemetry, and it works
+          beside darktable.
+        </p>
+        <a class="more end" href="/roots/">our roots →</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="grows" class="sec alt">
+    <div class="head">
+      <div class="stack" style="--gap: 14px">
+        <p class="eyebrow">grows with you</p>
+        <h2 class="h2 md">A good start on day one. <i>More to find every time you come back.</i></h2>
+      </div>
+      <p class="body" style="font-size: 17px">
+        Because Apertrust shows its work, it teaches as you go: you learn what your edits did from
+        the edits themselves.
+      </p>
+    </div>
+    <div class="grid3">
+      <article class="card flex" style="--rot: -0.5deg; gap: 14px">
+        <span class="tape"></span>
+        <div class="step"><span class="hand n">1</span><h3 class="h3">Day one</h3></div>
+        <div class="demo">
+          <div class="card mini" style="left: 0; top: 6px; transform: rotate(-2deg)">
+            <span class="tape" style="left: 70px; margin-left: 0; top: -12px; width: 90px"></span>
+            <span class="k">BASE</span><span class="t">Exposure</span><span class="s"
+              >Brightens or darkens the photo as if you had exposed it differently.</span
+            >
+          </div>
+          <div class="card mini second" style="transform: rotate(1.6deg)">
+            <span class="tape" style="left: 70px; margin-left: 0; top: -12px; width: 90px"></span>
+            <span class="k">BASE</span><span class="t">White balance</span><span class="s"
+              >Makes greys neutral, starting from the camera's own setting.</span
+            >
+          </div>
+        </div>
+        <p class="small">
+          A raw opens as a good, natural picture, so editing is refining, not rescuing. A few clear
+          tools, each saying what it is for.
+        </p>
+      </article>
+      <article class="card flex" style="--rot: 0.4deg; gap: 14px">
+        <span class="tape"></span>
+        <div class="step"><span class="hand n">2</span><h3 class="h3">As you learn</h3></div>
+        <div class="demo">
+          <div class="print" style="position: absolute; left: 0; top: 4px; width: 230px; padding: 8px; --rot: 0.8deg">
+            <img
+              src="/images/sunset-edited.jpg"
+              alt=""
+              width="720"
+              height="540"
+              loading="lazy"
+              style="display: block; width: 214px; height: 160px"
+            />
+          </div>
+          <div class="card mono edit-words" style="transform: rotate(-1.4deg)">
+            <span class="label" style="display: block; margin-bottom: 4px">THE EDIT, IN WORDS</span>
+            <span style="display: block">Exposure ↑</span>
+            <span style="display: block">Colour balance RGB · Vibrance ↑</span>
+            <span style="display: block">Tones · Shadows ↑</span>
+          </div>
+        </div>
+        <p class="small">
+          Your history says what each change did, in words. Click any step to see the photo as it
+          was then.
+        </p>
+      </article>
+      <article class="card flex" style="--rot: -0.3deg; gap: 14px">
+        <span class="tape"></span>
+        <div class="step"><span class="hand n">3</span><h3 class="h3">When you're ready</h3></div>
+        <div class="demo">
+          <div
+            class="card drawing"
+            style="transform: rotate(-0.8deg)"
+            role="img"
+            aria-label="Drawing of the Colour balance RGB tool: its Master, 4 ways and Masks tabs, and its sliders"
+          >
+            <div style="display: flex; justify-content: space-between; align-items: baseline">
+              <span style="font-size: 22px; font-weight: 500">Colour balance RGB</span><span
+                class="mono"
+                style="font-size: 12px; color: var(--ink-mid)">ON</span
+              >
+            </div>
+            <div class="mono" style="display: flex; border-bottom: 1.5px solid var(--ink); font-size: 13px">
+              <span style="padding: 5px 12px">Master</span><span
+                style="padding: 5px 12px; background: var(--ink); color: var(--card)">4 ways</span
+              ><span style="padding: 5px 12px">Masks</span>
+            </div>
+            <div class="sliders">
+              <span>Shadows lift</span><svg width="100%" height="12" viewBox="0 0 160 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 H160" stroke="#B5A486" stroke-width="1.5"></path><path d="M80 6 H104" stroke="#1E1A16" stroke-width="2.5"></path><rect x="100" y="2" width="8" height="8" fill="#1E1A16"></rect></svg><span class="mono val">+6.00 %</span>
+              <span>Highlights gain</span><svg width="100%" height="12" viewBox="0 0 160 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 H160" stroke="#B5A486" stroke-width="1.5"></path><path d="M66 6 H80" stroke="#1E1A16" stroke-width="2.5"></path><rect x="62" y="2" width="8" height="8" fill="#1E1A16"></rect></svg><span class="mono val">−3.00 %</span>
+              <span>Power</span><svg width="100%" height="12" viewBox="0 0 160 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 H160" stroke="#B5A486" stroke-width="1.5"></path><rect x="76" y="2" width="8" height="8" fill="#1E1A16"></rect></svg><span class="mono val">0.00 %</span>
+            </div>
+          </div>
+          <div class="card sticky hand" style="transform: rotate(2deg)">
+            Nothing taken away to keep it simple.
+          </div>
+        </div>
+        <p class="small">
+          The full toolset, built on darktable's, in the same place: each tool keeps its depth in
+          its own tabs, and nothing is taken away.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section id="why" class="sec dash">
+    <div class="split" style="--cols: 1fr 1.6fr; --gap: 72px">
+      <h2 class="h2">Why another <i>editor?</i></h2>
+      <div class="stack" style="--gap: 14px; max-width: 720px">
+        <p class="body">
+          darktable has some of the best colour science in any raw editor, and Apertrust is built on
+          it: each of its tools is rewritten for the graphics card and checked against darktable's
+          own render on every change. What changes is how you work: one editing view, one tool for
+          each job, and every change written down in words beside the photo. If darktable suits you,
+          keep it; Apertrust never touches darktable's files, so you can use both.
+        </p>
+        <a class="more" href="/roots/#choose">When darktable is the better choice →</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="whats-in" class="sec alt">
+    <h2 class="h2 md" style="max-width: 1100px">
+      An early release: <i>keep your usual editor for work that matters.</i>
+    </h2>
+    <div class="grid2">
+      <div class="card flex" style="--rot: -0.4deg; padding: 26px 28px 24px">
+        <p class="body">
+          Apertrust grows tool by tool, and each release's notes say what it does, what it doesn't
+          do yet and its known issues.
+        </p>
+        <a class="more end" href={releases}>what it does and doesn't do yet →</a>
+      </div>
+      <div class="card flex" style="--rot: 0.4deg; padding: 26px 28px 24px">
+        <p style="font-size: 17px; line-height: 1.45">
+          Built with heavy AI assistance, reviewed and tested by a person.
+        </p>
+        <a class="more" href="/roots/#how-its-made">how it's made →</a>
+        <Todo>(Andrii to write in his words)</Todo>
+      </div>
+    </div>
+    <span class="mono" style="font-size: 13px; color: var(--ink-mid)"
+      >try it on your own raws and tell us what works and what doesn't</span
+    >
+  </section>
+</Layout>
 
 <style>
-  /* The website's colours and type: paper, ink, the slider marker's amber; Fraunces, DM Mono
-     and Caveat, self-hosted. */
-  :root {
-    --paper: #f4eee2;
-    --ink: #1e1a16;
-    --ink-soft: #5c5348;
-    --amber: #d66a20;
-    --amber-deep: #a15717;
-  }
-
-  html,
-  body {
-    margin: 0;
-    height: 100%;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: "Fraunces Variable", Georgia, serif;
-    font-variation-settings: "SOFT" 50;
-  }
-
-  main {
-    min-height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: clamp(1.6rem, 4vw, 2.1rem);
-    padding: 3rem 16px;
-    box-sizing: border-box;
-    text-align: center;
-  }
-
-  h1 {
-    margin: 0;
-    line-height: 0;
-  }
-
-  h1 img {
-    width: min(440px, 82vw);
-    height: auto;
-  }
-
-  .soon {
-    margin: 0;
-    font-size: clamp(2.25rem, 6vw, 4rem);
-    font-weight: 300;
-    font-style: italic;
-    letter-spacing: -0.02em;
-    line-height: 1.05;
-    font-variation-settings:
-      "SOFT" 100,
-      "WONK" 1;
-  }
-
-  .what {
-    margin: 0;
-    max-width: 34ch;
-    font-family: "DM Mono", ui-monospace, monospace;
-    font-size: clamp(0.875rem, 1.6vw, 1.0625rem);
-    line-height: 1.5;
-    color: var(--ink-soft);
-  }
-
-  .open {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .note {
-    font-family: "Caveat", cursive;
-    font-size: clamp(1.625rem, 3vw, 2.125rem);
-    font-weight: 700;
-    line-height: 1;
-    color: var(--amber-deep);
-    transform: rotate(-3deg);
-  }
-
-  a {
+  .pill {
     display: inline-flex;
     align-items: center;
+    align-self: flex-start;
+    height: 20px;
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 0 9px;
+    border-radius: 10px;
+    white-space: nowrap;
+    border: 1.5px dashed #8c7f6c;
+    color: #4a4238;
+  }
+  .shot {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
     gap: 10px;
-    min-height: 46px;
-    box-sizing: border-box;
-    padding: 0 22px;
-    border-radius: 23px;
-    background: var(--ink);
-    color: var(--paper);
-    font-family: "DM Mono", ui-monospace, monospace;
-    font-size: 0.9375rem;
-    text-decoration: none;
+  }
+  .shot-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 14px;
+    color: var(--ink-mid);
+  }
+  .frame {
+    border: 2px dashed #8c7f6c;
+    padding: 10px;
+    background: var(--card);
+  }
+  .stand-in {
+    display: flex;
+    flex-direction: column;
+    background: #1c1c1b;
+    box-shadow: 0 18px 40px rgba(60, 40, 20, 0.22);
+  }
+  .tb {
+    height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 0 16px;
+    background: #262625;
+    border-bottom: 1px solid #111110;
+    font-size: 12px;
+    color: #b4b4ae;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .tb .push {
+    margin-left: auto;
+  }
+  .body-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+  }
+  .viewer {
+    position: relative;
+    background: #2c2c2b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+  }
+  .viewer img {
+    display: block;
+    width: 100%;
+    max-width: 800px;
+    height: auto;
+  }
+  .viewer .fit {
+    position: absolute;
+    left: 14px;
+    bottom: 10px;
+    font-size: 11px;
+    color: #9a9a94;
+  }
+  .panel {
+    background: #232322;
+    border-left: 1px solid #111110;
+    display: flex;
+    flex-direction: column;
+  }
+  .tabs {
+    display: flex;
+    gap: 2px;
+    padding: 8px 10px 0;
+    border-bottom: 1px solid #3a3a38;
+    font-size: 12px;
+    color: #a6a6a0;
+    overflow: hidden;
+  }
+  .tabs span {
+    padding: 6px 8px;
+  }
+  .tabs .on {
+    color: #f2f2ee;
+    border-bottom: 2px solid #d98a3d;
+  }
+  .ph {
+    height: 32px;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #f2f2ee;
+  }
+  .panel .day {
+    height: 22px;
+    padding-left: 56px;
+  }
+  .rel {
+    position: relative;
+  }
+  .pair {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+  .pair > * {
+    min-width: 0;
+  }
+  .step {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .step .n {
+    font-size: 36px;
+    line-height: 1;
+    color: var(--amber);
+  }
+  .demo {
+    position: relative;
+    height: 200px;
+  }
+  .mini {
+    position: absolute;
+    width: 230px;
+    padding: 12px 14px;
+  }
+  .mini.second {
+    right: 0;
+    top: 94px;
+  }
+  .mini .k {
+    display: block;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--ink-soft);
+  }
+  .mini .t {
+    display: block;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+  .mini .s {
+    display: block;
+    font-size: 13px;
+    line-height: 1.35;
+    color: var(--ink-mid);
+  }
+  .edit-words {
+    position: absolute;
+    right: 0;
+    top: 92px;
+    width: 250px;
+    padding: 12px 14px;
+    font-size: 12px;
+    line-height: 1.75;
+  }
+  .drawing {
+    position: absolute;
+    left: 0;
+    top: 6px;
+    width: 100%;
+    max-width: 357px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .sliders {
+    display: grid;
+    grid-template-columns: 116px 1fr 64px;
+    gap: 10px;
+    align-items: center;
+    font-size: 14px;
+  }
+  .val {
+    font-size: 12px;
+    text-align: right;
+  }
+  .sticky {
+    position: absolute;
+    right: 0;
+    top: 120px;
+    width: 170px;
+    padding: 12px 14px;
+    background: var(--note);
+    box-shadow: 0 10px 20px rgba(60, 40, 20, 0.2);
+    font-size: 24px;
+    line-height: 1.05;
   }
 
-  a:hover {
-    background: var(--amber-deep);
+  @media (max-width: 1100px) {
+    .body-grid {
+      grid-template-columns: minmax(0, 1fr) 300px;
+    }
+    .pair {
+      gap: 28px;
+    }
   }
 
-  a:focus-visible {
-    outline: 3px solid var(--amber);
-    outline-offset: 3px;
+  @media (max-width: 700px) {
+    .frame {
+      padding: 8px;
+    }
+    .tb {
+      display: none;
+    }
+    .body-grid {
+      grid-template-columns: 1fr;
+    }
+    .panel {
+      border-left: 0;
+      border-top: 1px solid #111110;
+    }
+    .tabs {
+      display: none;
+    }
+    .pair {
+      grid-template-columns: 1fr;
+    }
+    .demo {
+      height: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .demo > * {
+      position: static !important;
+    }
+    .mini,
+    .edit-words,
+    .sticky,
+    .drawing {
+      width: 100%;
+      max-width: 260px;
+    }
+    .demo .print {
+      max-width: 236px;
+    }
+    .demo .print img {
+      width: 100% !important;
+      height: auto !important;
+    }
+    .mini.second {
+      margin-left: 14px;
+    }
+    .drawing {
+      max-width: none;
+    }
   }
 </style>
