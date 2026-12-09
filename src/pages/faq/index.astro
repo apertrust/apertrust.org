@@ -1,0 +1,242 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Todo from "../../components/Todo.astro";
+
+const latest = "https://github.com/apertrust/apertrust/releases/latest";
+const repo = "https://github.com/apertrust/apertrust";
+
+const index = [
+  ["ai", "Is it AI-written?"],
+  ["safe", "Is it safe for my photos?"],
+  ["gpu", "Why the GPU?"],
+  ["darktable-edits", "Does it read my darktable edits?"],
+  ["unsigned", "Why is it unsigned?"],
+  ["phone-home", "Does it phone home?"],
+  ["abandoned", "Will it be abandoned?"],
+  ["cameras", "Which cameras?"],
+  ["darktable", "How is it different from darktable?"],
+];
+---
+
+<Layout
+  title="Questions"
+  description="Questions people ask first about Apertrust, answered plainly: AI, safety of your photos, the GPU, darktable, signing, privacy, cameras."
+  path="/faq/"
+  current="faq"
+>
+  <section id="top" class="sec top">
+    <div class="split" style="--cols: 1.4fr 1fr; --gap: 56px; --align: end">
+      <div class="stack" style="--gap: 20px">
+        <p class="eyebrow">questions people ask first</p>
+        <h1 class="h1">Questions, <i>answered plainly.</i></h1>
+      </div>
+      <p class="lead">
+        What a release has and lacks changes; these answers don't. For the details of each release,
+        its notes are on GitHub.
+      </p>
+    </div>
+    <nav aria-label="Questions" class="idx">
+      {index.map(([id, q]) => <a href={`#${id}`}>{q} →</a>)}
+    </nav>
+  </section>
+
+  <section id="answers" class="wrap answers">
+    <article id="ai" class="qa">
+      <h2 class="h3">Is it AI-written?</h2>
+      <div class="a">
+        <Todo>(Andrii to write in his words)</Todo>
+        <p class="body">
+          Apertrust is built with heavy AI assistance, its darktable ports above all. A person is
+          accountable for every line: every change is checked against darktable's own render and
+          against tested rules for every control, every decision is recorded with its reasons, and
+          every commit is signed off by a person. The app itself has no AI features.
+        </p>
+        <a class="more" href={`${repo}/blob/main/AI_POLICY.md`}>the AI policy →</a>
+      </div>
+    </article>
+
+    <article id="safe" class="qa">
+      <h2 class="h3">Is it safe for my photos?</h2>
+      <div class="a">
+        <p class="body">
+          The original file is never touched. Your edit, with its whole history, is a small readable
+          .apxmp file beside the photo, and nothing is written there until something about the photo
+          changes. darktable's own files are never touched either. Apertrust is young, so keep
+          backups as you always would, and keep your usual editor for work that matters until it
+          does what you need.
+        </p>
+        <a class="more" href={latest}>known issues, in the release notes →</a>
+      </div>
+    </article>
+
+    <article id="gpu" class="qa">
+      <h2 class="h3">Why the GPU?</h2>
+      <div class="a">
+        <p class="body">
+          Speed you can feel while you drag a slider, on large raws too. The photo is uploaded to
+          the graphics card once and every tool runs there, with no trip back between them. Without
+          a graphics card it still runs, on a software one (WARP on Windows, Mesa's lavapipe on
+          Linux), much more slowly. A Mac needs its graphics card.
+        </p>
+        <a class="more" href="/download/#requirements">what it needs →</a>
+      </div>
+    </article>
+
+    <article id="darktable-edits" class="qa">
+      <h2 class="h3">Does it read my darktable edits?</h2>
+      <div class="a">
+        <p class="body">
+          It reads the ratings, rejects and colour labels in darktable's .xmp files. Reading
+          darktable's edits themselves is the goal, once every tool they use is in Apertrust; each
+          release's notes say how far it goes. Apertrust keeps its edits in its own file beside
+          darktable's, so you can use both on the same folder.
+        </p>
+        <a class="more" href={latest}>what this release reads →</a>
+      </div>
+    </article>
+
+    <article id="unsigned" class="qa">
+      <h2 class="h3">Why is it unsigned?</h2>
+      <div class="a">
+        <p class="body">
+          Signing for macOS and Windows needs a paid developer certificate from Apple and one from
+          Microsoft, and the packages aren't signed with them yet. Signing is planned, with no date.
+          Until then each package's checksum is published in SHA256SUMS beside it, and the download
+          page shows the one-time steps past the warning.
+        </p>
+        <a class="more" href="/download/#first-open">the first-open steps →</a>
+      </div>
+    </article>
+
+    <article id="phone-home" class="qa">
+      <h2 class="h3">Does it phone home?</h2>
+      <div class="a">
+        <p class="body">
+          No. There is no account, no cloud and no telemetry; your photos never leave your
+          computer. It goes online only when you ask it to download something, such as the sample
+          photos from Help › Get Sample Photos….
+        </p>
+      </div>
+    </article>
+
+    <article id="abandoned" class="qa">
+      <h2 class="h3">Will it be abandoned?</h2>
+      <div class="a">
+        <p class="body">
+          It has one maintainer today, and roles grow as people contribute. Waiting before you rely
+          on a young editor is fair. What protects your work either way: the original is never
+          touched, your edits are readable files beside your photos, the code is GPL-3.0-or-later,
+          and the processing is darktable's.
+        </p>
+        <Todo>(Andrii: how the project is funded, in a line)</Todo>
+        <a class="more" href={`${repo}/blob/main/GOVERNANCE.md`}>how the project is run →</a>
+      </div>
+    </article>
+
+    <article id="cameras" class="qa">
+      <h2 class="h3">Which cameras?</h2>
+      <div class="a">
+        <p class="body">
+          Raws from most cameras, read by rawler, a raw decoder written in Rust, and tested against
+          the raw.pixls.us samples. Each release's notes list the formats it doesn't read yet. If
+          your camera's raws fail, open an issue with the camera's model and, if you can, a sample
+          raw.
+        </p>
+        <div class="links">
+          <a class="more" href={latest}>what this release reads →</a>
+          <a class="more" href={`${repo}/issues`}>report a camera →</a>
+        </div>
+      </div>
+    </article>
+
+    <article id="darktable" class="qa">
+      <h2 class="h3">How is it different from darktable?</h2>
+      <div class="a">
+        <p class="body">
+          Its processing is darktable's: each tool is rewritten for the graphics card and checked
+          against darktable's own render, on real raws, on every change. What changes is how you
+          work: one editing view, one tool for each job, and every change written down in words
+          beside the photo. Apertrust is an independent project, not part of darktable. If
+          darktable suits you, keep it, or use both.
+        </p>
+        <a class="more" href="/roots/#choose">when darktable is the better choice →</a>
+      </div>
+    </article>
+  </section>
+
+  <section id="ask" class="sec alt">
+    <div class="split" style="--cols: 1.2fr 1fr; --gap: 72px; --align: center">
+      <h2 class="h2">Still a question? <i>Ask it in the open.</i></h2>
+      <div class="btn-row">
+        <a class="btn" href={`${repo}/discussions`}>GitHub Discussions</a>
+        <a class="btn2" href="https://discuss.pixls.us/">the pixls.us thread</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .idx {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 36px;
+    font-family: var(--mono);
+    font-size: 14px;
+  }
+  .idx a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    color: var(--amber-deep);
+    text-decoration: none;
+    border-bottom: 1px solid var(--line);
+  }
+  .answers {
+    padding-bottom: 72px;
+  }
+  .qa {
+    display: grid;
+    grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+    gap: 72px;
+    padding: 40px 0;
+    border-top: 1.5px dashed var(--line);
+    align-items: start;
+    scroll-margin-top: 16px;
+  }
+  .qa .h3 {
+    font-size: 30px;
+    line-height: 1.15;
+  }
+  .qa .a {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 780px;
+  }
+  .links {
+    display: flex;
+    gap: 8px 36px;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 1100px) {
+    .idx {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .qa {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+  }
+  @media (max-width: 700px) {
+    .idx {
+      grid-template-columns: 1fr;
+    }
+    .qa {
+      padding: 28px 0;
+    }
+    .qa .h3 {
+      font-size: 24px;
+    }
+  }
+</style>
