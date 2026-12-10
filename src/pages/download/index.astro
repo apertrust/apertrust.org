@@ -41,6 +41,7 @@ const rows = [
       <article class="card os-card flex" data-os="macos" style="--rot: -0.4deg; gap: 18px">
         <span class="tape"></span>
         <p class="eyebrow suggested">suggested for your system</p>
+        <p class="eyebrow also">or for another system</p>
         <h2 class="osname">Apertrust for <i>macOS</i></h2>
         <a class="btn big-btn" href={latest}>Download for macOS</a>
         <p class="note">
@@ -56,6 +57,7 @@ const rows = [
       <article class="card os-card flex" data-os="windows" style="--rot: 0.4deg; gap: 18px">
         <span class="tape"></span>
         <p class="eyebrow suggested">suggested for your system</p>
+        <p class="eyebrow also">or for another system</p>
         <h2 class="osname">Apertrust for <i>Windows</i></h2>
         <a class="btn big-btn" href={latest}>Download for Windows</a>
         <p class="note">
@@ -71,6 +73,7 @@ const rows = [
       <article class="card os-card flex" data-os="linux" style="--rot: -0.3deg; gap: 18px">
         <span class="tape"></span>
         <p class="eyebrow suggested">suggested for your system</p>
+        <p class="eyebrow also">or for another system</p>
         <h2 class="osname">Apertrust for <i>Linux</i></h2>
         <a class="btn big-btn" href={latest}>Download for Linux</a>
         <p class="note">apertrust-…-linux-x86_64.AppImage · runs on any distribution</p>
@@ -393,13 +396,7 @@ sha256sum -c --ignore-missing SHA256SUMS          # Linux</span
     color: var(--amber-deep);
   }
 
-  /* With a system detected, its card alone, and larger */
-  :global(.os-known) .suggest {
-    grid-template-columns: minmax(0, 800px);
-  }
-  :global(.os-known) .os-card:not(.is-mine) {
-    display: none;
-  }
+  /* With a system detected, its card first and larger */
   :global(.os-known) .suggested {
     display: block;
   }
@@ -408,6 +405,40 @@ sha256sum -c --ignore-missing SHA256SUMS          # Linux</span
   }
   :global(.os-unknown) .unknown-hint {
     display: block;
+  }
+  .also {
+    display: none;
+  }
+
+  /* Beside it, in the heading's right column, the other two, smaller */
+  :global(.os-known) .suggest {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 28px 56px;
+  }
+  :global(.os-known) .os-card.is-mine {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+  :global(.os-known) .os-card:not(.is-mine) {
+    display: flex;
+    grid-column: 2;
+    gap: 14px;
+    padding: 28px 30px 26px;
+  }
+  :global(.os-known) .os-card:not(.is-mine) .also {
+    display: block;
+  }
+  :global(.os-known) .os-card:not(.is-mine) :is(.tape, .note, .card-foot) {
+    display: none;
+  }
+  :global(.os-known) .os-card:not(.is-mine) .osname {
+    font-size: 28px;
+  }
+  :global(.os-known) .os-card:not(.is-mine) .big-btn {
+    height: 52px;
+    padding: 0 28px;
+    border-radius: 26px;
+    font-size: 17px;
   }
 
   .table {
@@ -507,8 +538,17 @@ sha256sum -c --ignore-missing SHA256SUMS          # Linux</span
   }
 
   @media (max-width: 1100px) {
-    .suggest {
+    .suggest,
+    :global(.os-known) .suggest {
       grid-template-columns: 1fr;
+    }
+    :global(.os-known) .os-card.is-mine,
+    :global(.os-known) .os-card:not(.is-mine) {
+      grid-column: 1;
+      grid-row: auto;
+    }
+    :global(.os-known) .os-card.is-mine {
+      order: -1;
     }
     .orow {
       grid-template-columns: 130px minmax(0, 1fr) 90px;
