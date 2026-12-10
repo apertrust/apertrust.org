@@ -16,7 +16,7 @@ interface Props {
   /** The page's path, with its slashes: "/download/". */
   path: string;
   /** Which main-navigation entry to mark as the current page, if any. */
-  current?: "download" | "shows" | "roots" | "faq" | "changelog";
+  current?: "features" | "download" | "shows" | "roots" | "faq" | "changelog";
   /** The page shows the sunset photo, so the footer credits it. */
   photo?: boolean;
   /** An image for link previews, under public/. */
@@ -39,6 +39,7 @@ const imageUrl = new URL(image, Astro.site).href;
 const fullTitle = path === "/" ? title : `${title} · Apertrust`;
 
 const nav = [
+  { key: "features", href: "/features/", label: "features" },
   { key: "download", href: "/download/", label: "download" },
   { key: "shows", href: "/shows-its-work/", label: "shows its work" },
   { key: "roots", href: "/roots/", label: "our roots" },

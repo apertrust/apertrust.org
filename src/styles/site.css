@@ -822,6 +822,9 @@ p {
 }
 
 @media (max-width: 1100px) {
+  .nav {
+    gap: 20px;
+  }
   :root {
     --pad: 40px;
   }
