@@ -1,11 +1,19 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import Credit from "../../components/Credit.astro";
+import Icon from "../../components/Icon.astro";
+
+// What the page shows, each card a section below.
+const proofs = [
+  ["#history", "rotate-ccw-clock", "-0.8deg", "Every edit says what it changed", "The tool, the control and which way it moved, who made it and when."],
+  ["#help", "sliders-horizontal", "0.6deg", "Help leaves ordinary values", "A picker sets the same sliders you would, and one Undo takes it back."],
+  ["#true", "power", "-0.4deg", "Off is off", "A tool that is off leaves your photo exactly as it was, tested on every change."],
+];
 ---
 
 <Layout
   title="Shows its work"
-  description="Nothing about your photo is hidden from you: every change written down in words, help that moves ordinary sliders, and promises the code keeps and tests on every change."
+  description="Nothing about your photo is hidden from you: every change has its line in History, help moves ordinary sliders, and the code keeps its promises, tested on every change."
   path="/shows-its-work/"
   current="shows"
   photo
@@ -20,38 +28,23 @@ import Credit from "../../components/Credit.astro";
           Nothing about your photo <i>is hidden from you</i>
         </h1>
         <p class="lead">
-          Apertrust explains itself in a photographer's words. Every change is written down as a
-          line you can read, help moves the same sliders you would and says what it did, and a tool
-          that is off leaves your photo alone. This page shows how.
+          Apertrust tells you what happened to your photo. Every change has its line in History,
+          help moves the same sliders you would and says so, and a tool that is off leaves your
+          photo alone. This page shows how.
         </p>
       </div>
       <div class="stack boxes" style="--gap: 22px; padding-top: 6px">
-        <div class="card box" style="--rot: -0.8deg">
-          <svg width="96" height="80" viewBox="0 0 96 80" aria-hidden="true"><path d="M18 26 L48 12 L78 26 L78 62 L48 76 L18 62 Z" fill="#3F3830"></path><path d="M18 26 L48 40 L78 26 M48 40 V76" fill="none" stroke="#1E1A16" stroke-width="2"></path><path d="M28 50 H40 M28 56 H38" stroke="#B5A486" stroke-width="2.5"></path></svg>
-          <div>
-            <span class="t">A closed box</span><span class="small"
-              >Friendly sliders over hidden workings. Easy to start; hard to know why a photo looks
-              the way it does.</span
-            >
-          </div>
-        </div>
-        <div class="card box" style="--rot: 0.6deg">
-          <svg width="96" height="80" viewBox="0 0 96 80" aria-hidden="true"><path d="M18 26 L48 12 L78 26 L78 62 L48 76 L18 62 Z" fill="none" stroke="#1E1A16" stroke-width="2"></path><path d="M18 26 L48 40 L78 26 M48 40 V76" fill="none" stroke="#1E1A16" stroke-width="2"></path><circle cx="33" cy="48" r="7" fill="none" stroke="#3F3830" stroke-width="2"></circle><circle cx="63" cy="46" r="5" fill="none" stroke="#3F3830" stroke-width="2"></circle><path d="M33 41 V36 M33 55 V60 M26 48 H21 M40 48 H44 M63 41 V36 M63 51 V56" stroke="#3F3830" stroke-width="2"></path></svg>
-          <div>
-            <span class="t">An open engine room</span><span class="small"
-              >Everything shown, in the engineers' words. Powerful, once you have learned the
-              machinery.</span
-            >
-          </div>
-        </div>
-        <div class="card box dashed" style="--rot: -0.4deg">
-          <svg width="96" height="80" viewBox="0 0 96 80" aria-hidden="true"><path d="M18 26 L48 12 L78 26 L78 62 L48 76 L18 62 Z" fill="#DCE8EE" fill-opacity="0.7" stroke="#1E1A16" stroke-width="2"></path><path d="M18 26 L48 40 L78 26 M48 40 V76" fill="none" stroke="#1E1A16" stroke-width="1.2" stroke-dasharray="3 3"></path><circle cx="48" cy="44" r="9" fill="#D66A20"></circle><path d="M28 30 L36 26" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"></path></svg>
-          <div>
-            <span class="t">A glass box: Apertrust</span><span class="small"
-              >Everything shown, in a photographer's words, and only when you ask.</span
-            >
-          </div>
-        </div>
+        {
+          proofs.map(([href, icon, rot, title, text]) => (
+            <a class="card box" href={href} style={`--rot: ${rot}`}>
+              <Icon name={icon} size={40} />
+              <div>
+                <span class="t">{title}</span>
+                <span class="small">{text}</span>
+              </div>
+            </a>
+          ))
+        }
       </div>
     </div>
   </section>
@@ -247,13 +240,18 @@ import Credit from "../../components/Credit.astro";
 <style>
   .box {
     display: grid;
-    grid-template-columns: 96px minmax(0, 1fr);
+    grid-template-columns: 40px minmax(0, 1fr);
+    color: var(--ink);
+    text-decoration: none;
     gap: 18px;
     align-items: center;
     padding: 18px 22px;
   }
-  .box.dashed {
-    outline-offset: 6px;
+  .box :global(svg) {
+    color: var(--amber-deep);
+  }
+  .box:hover .t {
+    color: var(--amber-deep);
   }
   .box .t {
     display: block;
@@ -357,12 +355,7 @@ import Credit from "../../components/Credit.astro";
   }
   @media (max-width: 700px) {
     .box {
-      grid-template-columns: 64px minmax(0, 1fr);
       gap: 14px;
-    }
-    .box svg {
-      width: 64px;
-      height: auto;
     }
     .photo-print {
       padding: 10px;
