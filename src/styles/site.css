@@ -429,20 +429,32 @@ p {
 }
 .copy {
   position: absolute;
-  top: 5px;
-  right: 5px;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
   padding: 0;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--paper);
-  color: var(--ink);
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--ink-soft);
   cursor: pointer;
   opacity: 0;
   transition: opacity 0.12s;
+}
+.copy:hover {
+  background: rgba(30, 26, 22, 0.08);
+  color: var(--ink);
+}
+.notes pre .copy {
+  color: #c9c4bb;
+}
+.notes pre .copy:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
 }
 .has-copy:hover .copy,
 .copy:focus-visible {
