@@ -693,11 +693,15 @@ p {
   height: 46px;
   padding: 0 22px;
   border-radius: 23px;
+  gap: 8px;
   background: var(--ink);
   color: var(--paper);
   text-decoration: none;
   font-family: var(--mono);
   font-size: 14px;
+}
+.gh svg {
+  flex: none;
 }
 .gh:hover {
   background: var(--amber-deep);
@@ -863,7 +867,8 @@ p {
   }
 }
 
-@media (max-width: 900px) {
+/* The header's links and button need about 1,200px; narrower, they fold into the menu. */
+@media (max-width: 1200px) {
   .site-header .nav,
   .site-header > .gh {
     display: none;
@@ -873,6 +878,11 @@ p {
   }
   .site-header {
     position: relative;
+  }
+}
+
+@media (max-width: 900px) {
+  .site-header {
     min-height: 64px;
     padding: 0 16px 0 24px;
   }

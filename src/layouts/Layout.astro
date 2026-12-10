@@ -49,6 +49,7 @@ const nav = [
 ];
 const releases = "https://github.com/apertrust/apertrust/releases";
 const repo = "https://github.com/apertrust/apertrust";
+import Icon from "../components/Icon.astro";
 ---
 
 <!doctype html>
@@ -91,9 +92,9 @@ const repo = "https://github.com/apertrust/apertrust";
           ))
         }
       </nav>
-      <a class="gh" href={repo}>GitHub</a>
+      <a class="gh" href={repo}><Icon name="code" size={16} />source code</a>
       <details class="menu">
-        <summary aria-label="Menu: download, shows its work, our roots, faq, guide, GitHub"
+        <summary aria-label={`Menu: ${nav.map((n) => n.label).join(", ")}, source code`}
           >menu</summary
         >
         <nav aria-label="Main, menu">
@@ -104,7 +105,7 @@ const repo = "https://github.com/apertrust/apertrust";
               </a>
             ))
           }
-          <a href={repo}>GitHub</a>
+          <a href={repo}>source code</a>
         </nav>
       </details>
     </header>
@@ -140,7 +141,7 @@ const repo = "https://github.com/apertrust/apertrust";
           <a href="/community/">help and community</a>
           <a href="https://guide.apertrust.org">the Apertrust Guide</a>
           <a href="/changelog/">changelog</a>
-          <a href={repo}>GitHub</a>
+          <a href={repo}>source code</a>
         </nav>
         <nav aria-label="Community">
           <span class="foot-title">community</span>
