@@ -1,0 +1,25 @@
+---
+// The changelog's front page: the newest release's notes.
+import Layout from "../../layouts/Layout.astro";
+import Changelog from "../../components/Changelog.astro";
+import { releases } from "../../changelog";
+
+const all = await releases();
+---
+
+<Layout
+  title="Changelog"
+  description="What changed in each release of Apertrust, newest first."
+  path="/changelog/"
+>
+  {
+    all[0] ? (
+      <Changelog shown={all[0]} all={all} />
+    ) : (
+      <section class="sec top">
+        <h1 class="h1">Changelog</h1>
+        <p class="lead">No release yet.</p>
+      </section>
+    )
+  }
+</Layout>

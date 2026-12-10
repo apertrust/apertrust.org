@@ -1,0 +1,21 @@
+---
+// One release's notes, at /changelog/<version>/.
+import Layout from "../../layouts/Layout.astro";
+import Changelog from "../../components/Changelog.astro";
+import { releases, type Release } from "../../changelog";
+
+export async function getStaticPaths() {
+  const all = await releases();
+  return all.map((shown) => ({ params: { version: shown.version }, props: { shown, all } }));
+}
+
+const { shown, all } = Astro.props as { shown: Release; all: Release[] };
+---
+
+<Layout
+  title={`Apertrust ${shown.version}`}
+  description={`What changed in Apertrust ${shown.version}.`}
+  path={`/changelog/${shown.version}/`}
+>
+  <Changelog shown={shown} all={all} />
+</Layout>

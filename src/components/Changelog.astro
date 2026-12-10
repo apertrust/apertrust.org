@@ -1,0 +1,139 @@
+---
+// One release's notes, rendered from its file as it is, beside the list of every release.
+import { render } from "astro:content";
+import type { Release } from "../changelog";
+
+interface Props {
+  shown: Release;
+  all: Release[];
+}
+const { shown, all } = Astro.props;
+const { Content } = await render(shown.entry);
+const latest = all[0]?.version;
+---
+
+<section class="sec top changelog">
+  <nav class="releases" aria-label="Releases">
+    <p class="eyebrow">changelog</p>
+    <ul>
+      {
+        all.map((r) => (
+          <li>
+            <a
+              href={`/changelog/${r.version}/`}
+              aria-current={r.version === shown.version ? "page" : undefined}
+            >
+              {r.version}
+              {r.version === latest && <span class="tag">latest</span>}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <a class="more" href="https://github.com/apertrust/apertrust/releases">every download →</a>
+  </nav>
+  <article class="notes">
+    <Content />
+  </article>
+</section>
+
+<style>
+  .changelog {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 760px);
+    gap: 72px;
+    align-items: start;
+  }
+  .releases {
+    position: sticky;
+    top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .releases ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-family: var(--mono);
+    font-size: 16px;
+  }
+  .releases li a {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 6px 0;
+    color: var(--ink-soft);
+    text-decoration: none;
+  }
+  .releases li a:hover {
+    color: var(--ink);
+  }
+  .releases li a[aria-current="page"] {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--amber);
+    text-underline-offset: 6px;
+  }
+  .tag {
+    font-size: 12px;
+    color: var(--amber-deep);
+  }
+  .notes {
+    font-size: 18px;
+    line-height: 1.6;
+  }
+  .notes :global(h1) {
+    margin: 0 0 24px;
+    font-size: 56px;
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+  .notes :global(h2) {
+    margin: 48px 0 12px;
+    font-size: 30px;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+  .notes :global(h3) {
+    margin: 32px 0 8px;
+    font-size: 22px;
+    font-weight: 500;
+  }
+  .notes :global(ul) {
+    margin: 0;
+    padding-left: 22px;
+  }
+  .notes :global(li) {
+    margin: 6px 0;
+  }
+  .notes :global(code) {
+    font-family: var(--mono);
+    font-size: 0.85em;
+  }
+  .notes :global(a) {
+    color: var(--amber-deep);
+  }
+
+  @media (max-width: 900px) {
+    .changelog {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+    .releases {
+      position: static;
+    }
+    .releases ul {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 4px 20px;
+    }
+    .notes :global(h1) {
+      font-size: 40px;
+    }
+  }
+</style>
