@@ -32,8 +32,8 @@ const groups = features.filter((f) => f.id !== "folders");
           <a class="btn" href="/download/">Download</a>
           {
             release ? (
-              <a class="btn2" href={`/changelog/${release.version}/`}>
-                <span class="ver">{release.version}</span> What's new →
+              <a class="btn2 whats-new" href={`/changelog/${release.version}/`}>
+                <span class="ver">{release.version}</span>What's new →
               </a>
             ) : (
               <a class="btn2" href="/changelog/">What's new →</a>
@@ -359,12 +359,21 @@ const groups = features.filter((f) => f.id !== "folders");
 </Layout>
 
 <style>
+  /* The version as a pill inside the button's left end, as far from its edge as from its
+     top and bottom. */
+  .whats-new {
+    gap: 12px;
+    padding-left: 10px;
+  }
   .ver {
-    margin-right: 0.7em;
-    padding: 2px 9px;
+    display: inline-flex;
+    align-items: center;
+    height: 32px;
+    padding: 0 12px;
     border: 1.5px solid var(--amber-deep);
-    border-radius: 13px;
+    border-radius: 16px;
     color: var(--amber-deep);
+    font-size: 15px;
     font-weight: 500;
   }
   .feature {
