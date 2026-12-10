@@ -4,6 +4,9 @@ import Shot from "../components/Shot.astro";
 import { features } from "../features";
 import Credit from "../components/Credit.astro";
 import Todo from "../components/Todo.astro";
+import { latest } from "../changelog";
+
+const release = await latest();
 
 // The groups of tools but the last, folders and history, which the section's text says.
 const groups = features.filter((f) => f.id !== "folders");
@@ -27,7 +30,15 @@ const groups = features.filter((f) => f.id !== "folders");
         </p>
         <div class="btn-row">
           <a class="btn" href="/download/">Download</a>
-          <a class="btn2" href="/changelog/">What's new: release notes →</a>
+          {
+            release ? (
+              <a class="btn2 whats-new" href={`/changelog/${release.version}/`}>
+                <span class="ver">{release.version}</span> What's new →
+              </a>
+            ) : (
+              <a class="btn2" href="/changelog/">What's new →</a>
+            )
+          }
         </div>
         <p class="note">macOS, Windows, Linux · free, no account</p>
       </div>
@@ -348,6 +359,20 @@ const groups = features.filter((f) => f.id !== "folders");
 </Layout>
 
 <style>
+  .whats-new {
+    gap: 12px;
+    padding-left: 10px;
+  }
+  .ver {
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 18px;
+    background: var(--amber-deep);
+    color: #fff;
+    font-weight: 500;
+  }
   .feature {
     gap: 10px;
     padding: 16px 16px 20px;

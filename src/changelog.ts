@@ -23,3 +23,9 @@ export async function releases(): Promise<Release[]> {
     .map((entry) => ({ version: version(entry.id), entry }))
     .sort((a, b) => newer(a.version, b.version));
 }
+
+/** The newest release, for the home page's link: a sample note (`sample: true` in its front
+ * matter, there only to show the changelog's layout) never counts. */
+export async function latest(): Promise<Release | undefined> {
+  return (await releases()).find((r) => !r.entry.data.sample);
+}
