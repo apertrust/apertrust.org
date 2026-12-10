@@ -15,7 +15,7 @@ const took = [
     colour: "#2F5D8A",
     rot: "-1.2deg",
     title: "The processing",
-    text: "darktable’s current scene-referred processing, each part rewritten as a tool of Apertrust’s under darktable’s name, with its controls and defaults.",
+    text: "darktable’s scene-referred tools, each written anew for the graphics card, keeping darktable’s names, controls and defaults so each can be checked against darktable.",
   },
   {
     colour: "#E8A13A",
@@ -28,7 +28,7 @@ const took = [
     colour: "#3F7A4F",
     rot: "-0.9deg",
     title: "The order of the processing",
-    text: "Each step’s place in darktable’s pipeline, kept as darktable has it, so a photo opens looking the way darktable would open it.",
+    text: "Each step’s place in darktable’s pipeline, so a photo starts from the same look as in darktable.",
   },
 ];
 
@@ -42,7 +42,7 @@ const checks = [
 const differs = [
   ["Where it runs", "On the processor, with OpenCL to use a graphics card where one is set up.", "On the graphics card throughout, every intermediate image kept there; on a software GPU, much more slowly, where there is none."],
   ["The interface", "Its own, refined over many years, with many tools and many ways of working.", "A new one: one editing view, one tool for each job, each tool’s depth inside it."],
-  ["The tools", "Every one, legacy and display-referred ones included.", "darktable’s current scene-referred tools, without legacy or overlapping ones."],
+  ["The tools", "Every one, legacy and display-referred ones included.", "darktable’s current scene-referred tools, without legacy or overlapping ones, and tools of Apertrust’s own design beside them."],
   ["Processing order", "Can be reordered.", "darktable’s order, kept fixed, so the order you work in never changes the result."],
   ["The edit", "In darktable’s library and its .xmp sidecar.", "In its own .apxmp sidecar beside the photo, with the whole history; darktable’s files are never written."],
 ];
@@ -56,17 +56,26 @@ const choose = [
   ["0.5deg", "You manage a large archive, or have no GPU", "darktable’s lighttable, tagging, map, printing and tethering, and a long-proven processor path. Apertrust needs a graphics card for usable speed."],
 ];
 
+// What Apertrust names on this site, with where to find it.
+const references = [
+  ["darktable", "a free, open-source raw processor, GPL-3.0-or-later.", "https://www.darktable.org", "darktable.org"],
+  ["darktable 5.6.2", "the release Apertrust's tools are ported from and compared with.", "https://github.com/darktable-org/darktable/releases/tag/release-5.6.2", "its release notes"],
+  ["darktable user manual", "how each of darktable's tools works.", "https://docs.darktable.org/usermanual/stable/en/", "docs.darktable.org"],
+  ["raw.pixls.us", "raw samples from many cameras, shared by the pixls.us community, used in Apertrust's tests.", "https://raw.pixls.us", "raw.pixls.us"],
+  ["rawler", "the raw decoder Apertrust reads raws with, part of dnglab, LGPL-2.1.", "https://github.com/dnglab/dnglab", "github.com/dnglab/dnglab"],
+];
+
 const visit = [
   ["https://www.darktable.org", "darktable →", "darktable.org", "Downloads, news and the project itself."],
   ["https://docs.darktable.org", "The user manual →", "docs.darktable.org", "Every part of darktable explained, scene-referred editing included."],
-  ["https://github.com/darktable-org/darktable", "The source →", "github.com/darktable-org", "The code Apertrust’s tools are ported from."],
+  ["https://github.com/darktable-org/darktable", "The source →", "github.com/darktable-org", "Its code, under GPL-3.0-or-later, developed in the open."],
   ["https://discuss.pixls.us", "pixls.us →", "discuss.pixls.us", "The forum where free photography software is discussed, Play Raw included."],
 ];
 ---
 
 <Layout
   title="Our roots and how it's made"
-  description="Apertrust is built on darktable's colour science, rewritten for the GPU and checked against darktable's own render on every change. What we took, how quality is checked, when darktable is the better choice, and how Apertrust is made."
+  description="Where Apertrust comes from: the colour science it builds on from darktable, how its quality is checked, when darktable suits you better, and how Apertrust is made."
   path="/roots/"
   current="roots"
 >
@@ -79,11 +88,12 @@ const visit = [
         </h1>
         <p class="lead">
           Apertrust would not exist without darktable. Since 2009 its developers and community have
-          built one of the finest raw processors there is, free and open to everyone, and its
-          colour science is the ground Apertrust stands on.
+            built one of the finest raw processors there is, free and open to everyone, and they
+            keep improving it with every release. Its colour science is the ground Apertrust stands
+            on.
         </p>
         <p style="font-size: 18px; color: var(--ink-mid)">
-          This page says what we took and how we credit it, how quality is checked, when darktable
+          This page says what Apertrust builds on and how it credits it, how quality is checked, when darktable
           is the better choice for you, and how Apertrust itself is made.
         </p>
       </div>
@@ -113,8 +123,8 @@ const visit = [
   <section id="took" class="sec dash">
     <div class="head">
       <div class="stack" style="--gap: 14px">
-        <p class="eyebrow">what we took</p>
-        <h2 class="h2">darktable's tools, <i>rewritten for the GPU</i></h2>
+        <p class="eyebrow">what Apertrust builds on</p>
+        <h2 class="h2">darktable's colour science, <i>written anew for the GPU</i></h2>
       </div>
       <p class="aside" style="max-width: 470px">
         Each tool is written anew from darktable's source at its latest stable release, and nothing
@@ -232,7 +242,7 @@ const visit = [
         </p>
         <p class="script">
           We hope Apertrust brings more photographers to free software, and to the work you
-          started.
+              keep doing.
         </p>
       </div>
     </div>
@@ -375,7 +385,7 @@ const visit = [
   <section id="visit" class="sec alt">
     <div class="stack" style="--gap: 14px">
       <p class="eyebrow">visit darktable</p>
-      <h2 class="h2">Go and see <i>where it started</i></h2>
+      <h2 class="h2">Go and see <i>darktable today</i></h2>
     </div>
     <div class="grid4">
       {
@@ -387,6 +397,18 @@ const visit = [
           </a>
         ))
       }
+    </div>
+    <div class="stack refs" style="--gap: 10px">
+      <h3 class="h3">References</h3>
+      <ul>
+        {
+          references.map(([name, what, href, where]) => (
+            <li>
+              <b>{name}</b>, {what} <a href={href}>{where}</a>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </section>
 </Layout>
@@ -557,6 +579,17 @@ const visit = [
   }
   .ticks b {
     font-weight: 500;
+  }
+  .refs ul {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--ink-mid);
+  }
+  .refs b {
+    color: var(--ink);
+    font-weight: 600;
   }
   .visit {
     display: flex;

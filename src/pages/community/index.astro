@@ -98,9 +98,8 @@ const index = [
       <div class="a">
         <Todo>(Andrii to write in his words)</Todo>
         <p class="body">
-          Apertrust is built with heavy AI assistance, its darktable ports above all. A person is
-          accountable for every line: every change is checked against darktable's own render and
-          against tested rules for every control, every decision is recorded with its reasons, and
+          Apertrust is built with heavy AI assistance. A person is accountable for every line:
+          every change is measured against reference renders and tested rules for every control, every decision is recorded with its reasons, and
           every commit is signed off by a person. The app itself has no AI features.
         </p>
         <a class="more" href={`${repo}/blob/main/AI_POLICY.md`}>the AI policy →</a>
@@ -113,7 +112,7 @@ const index = [
         <p class="body">
           The original file is never touched. Your edit, with its whole history, is a small readable
           .apxmp file beside the photo, and nothing is written there until something about the photo
-          changes. darktable's own files are never touched either. Apertrust is young, so keep
+          changes. Other editors' files are never touched either. Apertrust is young, so keep
           backups as you always would, and keep your usual editor for work that matters until it
           does what you need.
         </p>
@@ -178,7 +177,7 @@ const index = [
           It has one maintainer today, and roles grow as people contribute. Waiting before you rely
           on a young editor is fair. What protects your work either way: the original is never
           touched, your edits are readable files beside your photos, the code is GPL-3.0-or-later,
-          and the processing is darktable's.
+          and each tool's design is written down in the public repository.
         </p>
         <Todo>(Andrii: how the project is funded, in a line)</Todo>
         <a class="more" href={`${repo}/blob/main/GOVERNANCE.md`}>how the project is run →</a>
@@ -205,13 +204,13 @@ const index = [
       <h2 class="h3">How is it different from darktable?</h2>
       <div class="a">
         <p class="body">
-          Its processing is darktable's: each tool is rewritten for the graphics card and checked
-          against darktable's own render, on real raws, on every change. What changes is how you
-          work: one editing view, one tool for each job, and every change written down in words
-          beside the photo. Apertrust is an independent project, not part of darktable. If
-          darktable suits you, keep it, or use both.
+          Apertrust is an editor of its own, with its own interface and engine: one editing view,
+          one tool for each job, processing on the graphics card, and every change written down in
+          words beside the photo. Its colour science comes from darktable, and each tool built on
+          it is checked against darktable's own render on every change. If darktable suits you,
+          keep it, or use both.
         </p>
-        <a class="more" href="/roots/#choose">when darktable is the better choice →</a>
+        <a class="more" href="/roots/#choose">when darktable suits you better →</a>
       </div>
     </article>
   </section>
