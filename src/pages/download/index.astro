@@ -5,6 +5,12 @@ const latest = "https://github.com/apertrust/apertrust/releases/latest";
 const releases = "https://github.com/apertrust/apertrust/releases";
 
 // The files of each system. Names are generic: the release's own page holds the exact ones.
+const platforms = [
+  { os: "macos", name: "macOS", files: [".dmg, Apple silicon", ".dmg, Intel"] },
+  { os: "windows", name: "Windows", files: ["installer .exe", "portable .zip", "on Arm"] },
+  { os: "linux", name: "Linux", files: [".AppImage", ".deb", ".rpm", ".tar.gz"] },
+  { os: "android", name: "Android", files: [".apk, experimental"] },
+];
 const rows = [
   { os: "windows", system: "Windows", file: "setup .exe, x64", what: "Installer, no administrator needed" },
   { os: "windows", system: "Windows", file: "portable .zip, x64", what: "A folder to run from anywhere" },
@@ -41,7 +47,6 @@ const rows = [
       <article class="card os-card flex" data-os="macos" style="--rot: -0.4deg; gap: 18px">
         <span class="tape"></span>
         <p class="eyebrow suggested">suggested for your system</p>
-        <p class="eyebrow also">or for another system</p>
         <h2 class="osname">Apertrust for <i>macOS</i></h2>
         <a class="btn big-btn" href={latest}>Download for macOS</a>
         <p class="note">
@@ -57,7 +62,6 @@ const rows = [
       <article class="card os-card flex" data-os="windows" style="--rot: 0.4deg; gap: 18px">
         <span class="tape"></span>
         <p class="eyebrow suggested">suggested for your system</p>
-        <p class="eyebrow also">or for another system</p>
         <h2 class="osname">Apertrust for <i>Windows</i></h2>
         <a class="btn big-btn" href={latest}>Download for Windows</a>
         <p class="note">
@@ -73,7 +77,6 @@ const rows = [
       <article class="card os-card flex" data-os="linux" style="--rot: -0.3deg; gap: 18px">
         <span class="tape"></span>
         <p class="eyebrow suggested">suggested for your system</p>
-        <p class="eyebrow also">or for another system</p>
         <h2 class="osname">Apertrust for <i>Linux</i></h2>
         <a class="btn big-btn" href={latest}>Download for Linux</a>
         <p class="note">apertrust-…-linux-x86_64.AppImage · runs on any distribution</p>
@@ -84,6 +87,25 @@ const rows = [
           <a class="more" href={latest}>release notes and known issues →</a>
         </div>
       </article>
+      <aside class="all-list" aria-label="Every platform">
+        <p class="eyebrow">every platform</p>
+        {
+          platforms.map((p) => (
+            <div class="plat" data-os={p.os}>
+              <p class="plat-name">{p.name}</p>
+              <p class="plat-files">
+                {p.files.map((f, i) => (
+                  <>
+                    {i > 0 && <span class="sep"> · </span>}
+                    <a href={latest}>{f}</a>
+                  </>
+                ))}
+              </p>
+            </div>
+          ))
+        }
+        <a class="more" href="#other-platforms">every file, and what it is ↓</a>
+      </aside>
       <p class="hand unknown-hint">
         We couldn't tell your system, so every platform is listed below.
       </p>
@@ -406,39 +428,39 @@ sha256sum -c --ignore-missing SHA256SUMS          # Linux</span
   :global(.os-unknown) .unknown-hint {
     display: block;
   }
-  .also {
+  .all-list {
     display: none;
   }
 
-  /* Beside it, in the heading's right column, the other two, smaller */
+  /* Beside it, in the heading's right column, every platform as a plain list */
   :global(.os-known) .suggest {
     grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
     gap: 28px 56px;
   }
-  :global(.os-known) .os-card.is-mine {
-    grid-column: 1;
-    grid-row: 1 / span 2;
-  }
   :global(.os-known) .os-card:not(.is-mine) {
-    display: flex;
-    grid-column: 2;
-    gap: 14px;
-    padding: 28px 30px 26px;
-  }
-  :global(.os-known) .os-card:not(.is-mine) .also {
-    display: block;
-  }
-  :global(.os-known) .os-card:not(.is-mine) :is(.tape, .note, .card-foot) {
     display: none;
   }
-  :global(.os-known) .os-card:not(.is-mine) .osname {
-    font-size: 28px;
+  :global(.os-known) .all-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding-top: 40px;
   }
-  :global(.os-known) .os-card:not(.is-mine) .big-btn {
-    height: 52px;
-    padding: 0 28px;
-    border-radius: 26px;
-    font-size: 17px;
+  .plat-name {
+    margin: 0 0 2px;
+    font-size: 20px;
+    font-weight: 500;
+  }
+  .plat-files {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .plat-files a {
+    color: var(--amber-deep);
+  }
+  .sep {
+    opacity: 0.5;
   }
 
   .table {
@@ -542,13 +564,8 @@ sha256sum -c --ignore-missing SHA256SUMS          # Linux</span
     :global(.os-known) .suggest {
       grid-template-columns: 1fr;
     }
-    :global(.os-known) .os-card.is-mine,
-    :global(.os-known) .os-card:not(.is-mine) {
-      grid-column: 1;
-      grid-row: auto;
-    }
-    :global(.os-known) .os-card.is-mine {
-      order: -1;
+    :global(.os-known) .all-list {
+      padding-top: 0;
     }
     .orow {
       grid-template-columns: 130px minmax(0, 1fr) 90px;
