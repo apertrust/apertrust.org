@@ -115,6 +115,14 @@ const latest = all[0]?.version;
     font-family: var(--mono);
     font-size: 0.85em;
   }
+  /* A long command wraps rather than scrolling out of sight. */
+  .notes :global(pre) {
+    margin: 16px 0;
+    padding: 14px 18px;
+    border-radius: 6px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
   .notes :global(a) {
     color: var(--amber-deep);
   }
