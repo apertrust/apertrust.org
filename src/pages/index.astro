@@ -32,7 +32,7 @@ const groups = features.filter((f) => f.id !== "folders");
           <a class="btn" href="/download/">Download</a>
           {
             release ? (
-              <a class="btn2 whats-new" href={`/changelog/${release.version}/`}>
+              <a class="btn2" href={`/changelog/${release.version}/`}>
                 <span class="ver">{release.version}</span> What's new →
               </a>
             ) : (
@@ -359,18 +359,9 @@ const groups = features.filter((f) => f.id !== "folders");
 </Layout>
 
 <style>
-  .whats-new {
-    gap: 12px;
-    padding-left: 10px;
-  }
   .ver {
-    display: inline-flex;
-    align-items: center;
-    height: 36px;
-    padding: 0 14px;
-    border-radius: 18px;
-    background: var(--amber-deep);
-    color: #fff;
+    margin-right: 0.6em;
+    color: var(--amber-deep);
     font-weight: 500;
   }
   .feature {
