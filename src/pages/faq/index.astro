@@ -1,6 +1,7 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import Todo from "../../components/Todo.astro";
+import { discord } from "../../links";
 
 const latest = "https://github.com/apertrust/apertrust/releases/latest";
 const repo = "https://github.com/apertrust/apertrust";
@@ -168,7 +169,16 @@ const index = [
     <div class="split" style="--cols: 1.2fr 1fr; --gap: 72px; --align: center">
       <h2 class="h2">Still a question? <i>Ask it in the open.</i></h2>
       <div class="btn-row">
-        <a class="btn" href={`${repo}/discussions`}>GitHub Discussions</a>
+        {
+          discord ? (
+            <a class="btn" href={discord}>Discord</a>
+          ) : (
+            <span class="todo-link">
+              Discord <Todo>(invite link to add)</Todo>
+            </span>
+          )
+        }
+        <a class="btn2" href={`${repo}/discussions`}>GitHub Discussions</a>
         <a class="btn2" href="https://discuss.pixls.us/">the pixls.us thread</a>
       </div>
     </div>

@@ -8,6 +8,7 @@ import "@fontsource/caveat/700.css";
 import "../styles/site.css";
 import Logo from "../components/Logo.astro";
 import Todo from "../components/Todo.astro";
+import { discord } from "../links";
 
 interface Props {
   title: string;
@@ -141,9 +142,17 @@ const repo = "https://github.com/apertrust/apertrust";
         </nav>
         <nav aria-label="Community">
           <span class="foot-title">community</span>
-          <a href="https://discuss.pixls.us/">the pixls.us thread</a>
+          {
+            discord ? (
+              <a href={discord}>Discord</a>
+            ) : (
+              <span class="todo-link">
+                Discord <Todo>(invite link to add)</Todo>
+              </span>
+            )
+          }
           <a href="https://github.com/apertrust/apertrust/discussions">GitHub Discussions</a>
-          <span class="todo-link">Mastodon <Todo>(address to add)</Todo></span>
+          <a href="https://discuss.pixls.us/">the pixls.us thread</a>
         </nav>
         <nav aria-label="Contributing">
           <span class="foot-title">contributing</span>
