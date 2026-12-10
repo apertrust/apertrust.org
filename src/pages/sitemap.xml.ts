@@ -3,7 +3,7 @@ import { releases } from "../changelog";
 
 // The site's pages, listed by hand: Astro's sitemap integration is a dependency of its own.
 // The changelog's are its releases'.
-const pages = ["/", "/download/", "/shows-its-work/", "/roots/", "/scene-referred/", "/faq/", "/changelog/"];
+const pages = ["/", "/features/", "/download/", "/shows-its-work/", "/roots/", "/scene-referred/", "/faq/", "/changelog/"];
 
 export const GET: APIRoute = async ({ site }) => {
   const changelog = (await releases()).map((r) => `/changelog/${r.version}/`);

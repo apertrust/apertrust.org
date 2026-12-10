@@ -1,25 +1,12 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import Shot from "../components/Shot.astro";
+import { features } from "../features";
 import Credit from "../components/Credit.astro";
 import Todo from "../components/Todo.astro";
 
-
-// The tools by the job they do, for the home page's features: names only, no counts or
-// versions, so the list stays true as tools are added; the changelog says what each release
-// brings, the guide what each tool does.
-const features = [
-  [
-    "Light and tone",
-    "Exposure, with an automatic mode that reads each photo's exposure from its raw; Tones for highlights, shadows, whites and blacks; Tone equalizer; Tone curve; AgX, fitting the light to your screen.",
-  ],
-  [
-    "Colour",
-    "White balance from the camera or an area of the photo; Colour calibration for the light it was taken in; Colour balance RGB and its wheels; Colour equalizer, by hue.",
-  ],
-  ["Framing", "Crop and straighten on the photo; Rotate and perspective, with lens shift and shear; Orientation."],
-  ["Detail and finish", "Highlight reconstruction, Haze removal, Soften, Grain and Vignetting."],
-];
-const toolsGuide = "https://guide.apertrust.org/development/en/tools/processing/";
+// The groups of tools but the last, folders and history, which the section's text says.
+const groups = features.filter((f) => f.id !== "folders");
 ---
 
 <Layout
@@ -207,15 +194,16 @@ const toolsGuide = "https://guide.apertrust.org/development/en/tools/processing/
     </div>
     <div class="grid4">
       {
-        features.map(([title, text]) => (
-          <article class="card flex feature">
-            <h3 class="h3">{title}</h3>
-            <p class="small">{text}</p>
-          </article>
+        groups.map((f) => (
+          <a class="card flex feature" href={`/features/#${f.id}`}>
+            <Shot label={f.shot} src={f.src} small />
+            <h3 class="h3">{f.title}</h3>
+            <p class="small">{f.tools.join(", ")}</p>
+          </a>
         ))
       }
     </div>
-    <a class="more" href={toolsGuide}>every tool, explained in the guide →</a>
+    <a class="more" href="/features/">everything it does →</a>
   </section>
 
   <section id="grows" class="sec alt">
@@ -362,7 +350,9 @@ const toolsGuide = "https://guide.apertrust.org/development/en/tools/processing/
 <style>
   .feature {
     gap: 10px;
-    padding: 24px 24px 22px;
+    padding: 16px 16px 20px;
+    color: inherit;
+    text-decoration: none;
   }
   .feature .h3 {
     margin: 0;

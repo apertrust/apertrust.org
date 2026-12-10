@@ -1,0 +1,86 @@
+---
+// What Apertrust does: each group of tools with a screenshot of it at work.
+import Layout from "../../layouts/Layout.astro";
+import Shot from "../../components/Shot.astro";
+import { features } from "../../features";
+
+const toolsGuide = "https://guide.apertrust.org/development/en/tools/processing/";
+---
+
+<Layout
+  title="What it does"
+  description="What you can do with a raw in Apertrust: light and tone, colour, framing, detail and finish, in your own folders with every edit's history beside the photo."
+  path="/features/"
+>
+  <section class="sec top">
+    <div class="split" style="--cols: 1.4fr 1fr; --gap: 56px; --align: end">
+      <div class="stack" style="--gap: 20px">
+        <p class="eyebrow">what it does</p>
+        <h1 class="h1">What you can do <i>with a raw</i></h1>
+      </div>
+      <p class="lead">
+        One editing view, one tool for each job, each tool's depth inside it.
+      </p>
+    </div>
+  </section>
+
+  {
+    features.map((f, i) => (
+      <section id={f.id} class:list={["sec", i % 2 ? "alt" : "dash"]}>
+        <div class:list={["block", { flip: i % 2 }]}>
+          <div class="stack" style="--gap: 16px">
+            <h2 class="h2 md">{f.title}</h2>
+            <p class="body">{f.text}</p>
+            <ul class="tools">
+              {f.tools.map((t) => (
+                <li>{t}</li>
+              ))}
+            </ul>
+          </div>
+          <Shot label={f.shot} src={f.src} />
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="sec dash">
+    <a class="more" href={toolsGuide}>every tool, explained in the guide →</a>
+  </section>
+</Layout>
+
+<style>
+  .block {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    gap: 64px;
+    align-items: center;
+  }
+  .block.flip > :first-child {
+    order: 2;
+  }
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--mono);
+    font-size: 14px;
+  }
+  .tools li {
+    padding: 4px 10px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+
+  @media (max-width: 900px) {
+    .block {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    .block.flip > :first-child {
+      order: 0;
+    }
+  }
+</style>

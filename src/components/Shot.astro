@@ -1,0 +1,63 @@
+---
+// A screenshot of the app, or, until one is given, a placeholder saying what it will show.
+// Give `src` (a file under public/) once the shot exists; `label` then becomes its alt text.
+interface Props {
+  /** What the shot shows, in a sentence: the placeholder's text, the image's alt. */
+  label: string;
+  /** The screenshot, a path under public/, as "/images/features/tones.png". */
+  src?: string;
+  /** A small one, as on the home page's cards. */
+  small?: boolean;
+}
+const { label, src, small = false } = Astro.props;
+---
+
+{
+  src ? (
+    <img class:list={["shot", { small }]} src={src} alt={label} loading="lazy" />
+  ) : (
+    <div class:list={["shot", "placeholder", { small }]} role="img" aria-label={`Screenshot to come: ${label}`}>
+      <span class="pill">screenshot</span>
+      {!small && <span class="what">{label}</span>}
+    </div>
+  )
+}
+
+<style>
+  .shot {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: 8px;
+    box-shadow: 0 14px 30px rgba(60, 40, 20, 0.14);
+  }
+  .placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 24px;
+    background: #2b2926;
+    border: 1.5px dashed #8c7f6c;
+    box-shadow: none;
+    color: #cfc6b8;
+    text-align: center;
+  }
+  .placeholder.small {
+    aspect-ratio: 16 / 9;
+    border-radius: 6px;
+  }
+  .pill {
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 2px 10px;
+    border-radius: 10px;
+    border: 1.5px dashed #8c7f6c;
+  }
+  .what {
+    max-width: 36ch;
+    font-size: 16px;
+    line-height: 1.45;
+  }
+</style>
