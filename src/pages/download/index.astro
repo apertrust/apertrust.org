@@ -202,7 +202,7 @@ const platforms = [
         <div>
           <p class="note">macOS or Linux, in Terminal</p>
           <span class="code big-code"
-            >curl -fsSL https://raw.githubusercontent.com/apertrust/apertrust/main/tools/install.sh | bash</span
+            >curl -q --proto '=https' --proto-redir '=https' -fsSL https://raw.githubusercontent.com/apertrust/apertrust/main/tools/install.sh | bash</span
           >
         </div>
         <div>
@@ -490,7 +490,7 @@ sha256sum -c --ignore-missing SHA256SUMS          # Linux</span
   }
   .big-code {
     font-size: 15px;
-    padding: 14px 16px;
+    padding: 14px 48px 14px 16px;
   }
 
   @media (max-width: 1100px) {
