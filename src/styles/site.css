@@ -240,6 +240,11 @@ p {
   gap: 12px;
   align-items: center;
 }
+/* Buttons of one width: side by side they share the row equally, stacked each fills it. */
+.btn-row.even > * {
+  flex: 1 1 0;
+  white-space: nowrap;
+}
 
 /* Sections */
 .wrap {

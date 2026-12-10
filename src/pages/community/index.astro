@@ -1,7 +1,7 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import Todo from "../../components/Todo.astro";
-import { discord } from "../../links";
+import DiscordButton from "../../components/DiscordButton.astro";
 
 const repo = "https://github.com/apertrust/apertrust";
 
@@ -38,16 +38,8 @@ const index = [
         <p class="small">
           Questions, first impressions, photos you edited: the community chats on Discord.
         </p>
-        <div class="btn-row">
-          {
-            discord ? (
-              <a class="btn" href={discord}>Join the Discord</a>
-            ) : (
-              <span class="todo-link">
-                Join the Discord <Todo>(invite link to add)</Todo>
-              </span>
-            )
-          }
+        <div class="btn-row even">
+          <DiscordButton />
           <a class="btn2" href={`${repo}/discussions`}>GitHub Discussions</a>
         </div>
       </article>
