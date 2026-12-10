@@ -3,7 +3,23 @@ import Layout from "../layouts/Layout.astro";
 import Credit from "../components/Credit.astro";
 import Todo from "../components/Todo.astro";
 
-const releases = "https://github.com/apertrust/apertrust/releases";
+
+// The tools by the job they do, for the home page's features: names only, no counts or
+// versions, so the list stays true as tools are added; the changelog says what each release
+// brings, the guide what each tool does.
+const features = [
+  [
+    "Light and tone",
+    "Exposure, with an automatic mode that reads each photo's exposure from its raw; Tones for highlights, shadows, whites and blacks; Tone equalizer; Tone curve; AgX, fitting the light to your screen.",
+  ],
+  [
+    "Colour",
+    "White balance from the camera or an area of the photo; Colour calibration for the light it was taken in; Colour balance RGB and its wheels; Colour equalizer, by hue.",
+  ],
+  ["Framing", "Crop and straighten on the photo; Rotate and perspective, with lens shift and shear; Orientation."],
+  ["Detail and finish", "Highlight reconstruction, Haze removal, Soften, Grain and Vignetting."],
+];
+const toolsGuide = "https://guide.apertrust.org/development/en/tools/processing/";
 ---
 
 <Layout
@@ -181,6 +197,27 @@ const releases = "https://github.com/apertrust/apertrust/releases";
     </div>
   </section>
 
+  <section id="features" class="sec dash">
+    <div class="split" style="--cols: 1.2fr 1fr; --gap: 72px; --align: end">
+      <h2 class="h2">What you can do <i>with a raw</i></h2>
+      <p class="body">
+        Open a folder and start editing, with nothing to import first. Each photo's edit and its
+        whole history sit in a small .apxmp file beside it.
+      </p>
+    </div>
+    <div class="grid4">
+      {
+        features.map(([title, text]) => (
+          <article class="card flex feature">
+            <h3 class="h3">{title}</h3>
+            <p class="small">{text}</p>
+          </article>
+        ))
+      }
+    </div>
+    <a class="more" href={toolsGuide}>every tool, explained in the guide →</a>
+  </section>
+
   <section id="grows" class="sec alt">
     <div class="head">
       <div class="stack" style="--gap: 14px">
@@ -306,7 +343,7 @@ const releases = "https://github.com/apertrust/apertrust/releases";
           Apertrust grows tool by tool, and each release's notes say what it does, what it doesn't
           do yet and its known issues.
         </p>
-        <a class="more end" href={releases}>what it does and doesn't do yet →</a>
+        <a class="more end" href="/changelog/">what it does and doesn't do yet →</a>
       </div>
       <div class="card flex" style="--rot: 0.4deg; padding: 26px 28px 24px">
         <p style="font-size: 17px; line-height: 1.45">
@@ -323,6 +360,14 @@ const releases = "https://github.com/apertrust/apertrust/releases";
 </Layout>
 
 <style>
+  .feature {
+    gap: 10px;
+    padding: 24px 24px 22px;
+  }
+  .feature .h3 {
+    margin: 0;
+    font-size: 22px;
+  }
   .pill {
     display: inline-flex;
     align-items: center;
