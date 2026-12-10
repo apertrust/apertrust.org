@@ -29,3 +29,7 @@ export async function releases(): Promise<Release[]> {
 export async function latest(): Promise<Release | undefined> {
   return (await releases()).find((r) => !r.entry.data.sample);
 }
+
+/** A version's stage, from its letter: 0.1.0a an alpha, 0.1.0b a beta, 0.1.0 neither. */
+export const stage = (v: string): "alpha" | "beta" | undefined =>
+  ({ a: "alpha", b: "beta" } as const)[v.match(/^\d+\.\d+\.\d+([ab])/)?.[1] ?? ""];
