@@ -16,7 +16,7 @@ interface Props {
   /** The page's path, with its slashes: "/download/". */
   path: string;
   /** Which main-navigation entry to mark as the current page, if any. */
-  current?: "features" | "download" | "shows" | "roots" | "faq" | "changelog";
+  current?: "features" | "download" | "shows" | "roots" | "community" | "changelog";
   /** The page shows the sunset photo, so the footer credits it. */
   photo?: boolean;
   /** An image for link previews, under public/. */
@@ -43,7 +43,7 @@ const nav = [
   { key: "download", href: "/download/", label: "download" },
   { key: "shows", href: "/shows-its-work/", label: "shows its work" },
   { key: "roots", href: "/roots/", label: "our roots" },
-  { key: "faq", href: "/faq/", label: "faq" },
+  { key: "community", href: "/community/", label: "community" },
   { key: "changelog", href: "/changelog/", label: "changelog" },
   { key: "guide", href: "https://guide.apertrust.org", label: "guide" },
 ];
@@ -137,7 +137,7 @@ const repo = "https://github.com/apertrust/apertrust";
           <a href="/shows-its-work/">shows its work</a>
           <a href="/roots/">our roots</a>
           <a href="/scene-referred/">scene-referred editing</a>
-          <a href="/faq/">faq</a>
+          <a href="/community/">help and community</a>
           <a href="https://guide.apertrust.org">the Apertrust Guide</a>
           <a href="/changelog/">changelog</a>
           <a href={repo}>GitHub</a>
