@@ -16,6 +16,7 @@ const { shown, all } = Astro.props as { shown: Release; all: Release[] };
   title={`Apertrust ${shown.version}`}
   description={`What changed in Apertrust ${shown.version}.`}
   path={`/changelog/${shown.version}/`}
+  current="changelog"
 >
   <Changelog shown={shown} all={all} />
 </Layout>

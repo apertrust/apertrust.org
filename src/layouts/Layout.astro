@@ -16,7 +16,7 @@ interface Props {
   /** The page's path, with its slashes: "/download/". */
   path: string;
   /** Which main-navigation entry to mark as the current page, if any. */
-  current?: "download" | "shows" | "roots" | "faq";
+  current?: "download" | "shows" | "roots" | "faq" | "changelog";
   /** The page shows the sunset photo, so the footer credits it. */
   photo?: boolean;
   /** An image for link previews, under public/. */
@@ -43,6 +43,7 @@ const nav = [
   { key: "shows", href: "/shows-its-work/", label: "shows its work" },
   { key: "roots", href: "/roots/", label: "our roots" },
   { key: "faq", href: "/faq/", label: "faq" },
+  { key: "changelog", href: "/changelog/", label: "changelog" },
   { key: "guide", href: "https://guide.apertrust.org", label: "guide" },
 ];
 const releases = "https://github.com/apertrust/apertrust/releases";
