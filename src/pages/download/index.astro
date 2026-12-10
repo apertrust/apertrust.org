@@ -11,17 +11,6 @@ const platforms = [
   { os: "linux", name: "Linux", files: [".AppImage", ".deb", ".rpm", ".tar.gz"] },
   { os: "android", name: "Android", files: [".apk, experimental"] },
 ];
-const rows = [
-  { os: "windows", system: "Windows", file: "setup .exe, x64", what: "Installer, no administrator needed" },
-  { os: "windows", system: "Windows", file: "portable .zip, x64", what: "A folder to run from anywhere" },
-  { os: "windows", system: "Windows on Arm", file: "setup .exe · portable .zip, arm64", what: "The same two, for Arm" },
-  { os: "linux", system: "Linux", file: ".AppImage, x86_64 · aarch64", what: "Runs on any distribution" },
-  { os: "linux", system: "Linux", file: ".deb, amd64 · arm64", what: "Debian, Ubuntu and their derivatives" },
-  { os: "linux", system: "Linux", file: ".rpm, x86_64 · aarch64", what: "Fedora, RHEL 10 and openSUSE" },
-  { os: "linux", system: "Linux", file: ".tar.gz, x86_64 · aarch64", what: "A prefix to copy into ~/.local or /usr/local" },
-  { os: "android", system: "Android", file: ".apk, arm64 · experimental", what: "For tablets with Android 11 or later" },
-  { os: "macos", system: "macOS", file: ".dmg, Apple silicon · Intel", what: "A disk image" },
-];
 ---
 
 <Layout
@@ -87,7 +76,7 @@ const rows = [
           <a class="more" href={latest}>release notes and known issues →</a>
         </div>
       </article>
-      <aside class="all-list" aria-label="Every platform">
+      <aside id="other-platforms" class="all-list" aria-label="Every platform">
         <p class="eyebrow">every platform</p>
         {
           platforms.map((p) => (
@@ -104,7 +93,10 @@ const rows = [
             </div>
           ))
         }
-        <a class="more" href="#other-platforms">every file, and what it is ↓</a>
+        <div class="list-links">
+          <a class="more" href={latest}>release notes and known issues →</a>
+          <a class="more" href={releases}>every release →</a>
+        </div>
       </aside>
       <p class="hand unknown-hint">
         We couldn't tell your system, so every platform is listed below.
@@ -112,44 +104,6 @@ const rows = [
     </div>
   </section>
 
-  <section id="other-platforms" class="sec alt" style="gap: 24px; padding-top: 48px; padding-bottom: 56px">
-    <div class="head">
-      <h2 class="h2 md">Other platforms, <i>all their files.</i></h2>
-      <p class="note">
-        The files for your system are suggested above; with no system detected, or with scripts
-        off, every row is here.
-      </p>
-    </div>
-    <div class="table" role="table" aria-label="Files for each system">
-      <div class="orow headrow" role="row">
-        <span role="columnheader" class="k">system</span><span role="columnheader" class="k"
-          >file</span
-        ><span role="columnheader" class="k">what it is</span><span role="columnheader" class="k"
-        ></span>
-      </div>
-      {
-        rows.map((r) => (
-          <div class="orow os-row" role="row" data-os={r.os}>
-            <span role="cell">{r.system}</span>
-            <span role="cell" class="mono file">{r.file}</span>
-            <span role="cell">{r.what}</span>
-            <span role="cell">
-              <a class="more" href={latest} aria-label={`Get ${r.system}, ${r.file}`}>
-                get →
-              </a>
-            </span>
-          </div>
-        ))
-      }
-    </div>
-    <div class="links">
-      <a class="more" href={latest}>release notes and known issues →</a>
-      <a class="more" href={releases}>every release →</a>
-      <a class="more" href="https://github.com/apertrust/apertrust/blob/main/RELEASE_NOTES.md"
-        >what's coming in the next one →</a
-      >
-    </div>
-  </section>
 
   <section id="first-open" class="sec dash">
     <div class="split" style="--cols: 1fr 1fr; --gap: 72px; --align: end">
@@ -422,14 +376,19 @@ sha256sum -c --ignore-missing SHA256SUMS          # Linux</span
   :global(.os-known) .suggested {
     display: block;
   }
-  :global(.os-known) .os-row.is-mine {
-    display: none;
-  }
   :global(.os-unknown) .unknown-hint {
     display: block;
   }
   .all-list {
-    display: none;
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .list-links {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
   }
 
   /* Beside it, in the heading's right column, every platform as a plain list */
@@ -441,9 +400,7 @@ sha256sum -c --ignore-missing SHA256SUMS          # Linux</span
     display: none;
   }
   :global(.os-known) .all-list {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
+    grid-column: 2;
     padding-top: 40px;
   }
   .plat-name {
@@ -467,22 +424,6 @@ sha256sum -c --ignore-missing SHA256SUMS          # Linux</span
     display: flex;
     flex-direction: column;
   }
-  .orow {
-    display: grid;
-    grid-template-columns: 150px 330px minmax(0, 1fr) 90px;
-    gap: 24px;
-    padding: 9px 0;
-    border-top: 1px solid var(--line);
-    font-size: 16px;
-    line-height: 1.4;
-    align-items: baseline;
-  }
-  .orow .file {
-    font-size: 14px;
-  }
-  .orow .more {
-    min-height: 44px;
-  }
   .headrow {
     border-top: 0;
     padding: 8px 0;
@@ -491,12 +432,6 @@ sha256sum -c --ignore-missing SHA256SUMS          # Linux</span
     font-family: var(--mono);
     font-size: 14px;
     color: var(--ink-soft);
-  }
-  .links {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 36px;
   }
   .req {
     display: grid;
@@ -567,17 +502,6 @@ sha256sum -c --ignore-missing SHA256SUMS          # Linux</span
     :global(.os-known) .all-list {
       padding-top: 0;
     }
-    .orow {
-      grid-template-columns: 130px minmax(0, 1fr) 90px;
-    }
-    .orow > :nth-child(3) {
-      grid-column: 1 / 3;
-      grid-row: 2;
-    }
-    .orow > :nth-child(4) {
-      grid-column: 3;
-      grid-row: 1 / 3;
-    }
     .headrow {
       display: none;
     }
@@ -601,27 +525,6 @@ sha256sum -c --ignore-missing SHA256SUMS          # Linux</span
     }
     .req.headrow {
       display: none;
-    }
-    .orow {
-      grid-template-columns: 1fr 70px;
-      gap: 2px 12px;
-    }
-    .orow > :nth-child(1) {
-      grid-column: 1;
-      font-weight: 500;
-    }
-    .orow > :nth-child(2) {
-      grid-column: 1;
-      grid-row: 2;
-    }
-    .orow > :nth-child(3) {
-      grid-column: 1;
-      grid-row: 3;
-    }
-    .orow > :nth-child(4) {
-      grid-column: 2;
-      grid-row: 1 / 4;
-      align-self: center;
     }
     :global(.os-known) .steps-os.is-mine {
       padding: 16px 20px;
