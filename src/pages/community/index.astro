@@ -1,6 +1,7 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import Todo from "../../components/Todo.astro";
+import Icon from "../../components/Icon.astro";
 import DiscordButton from "../../components/DiscordButton.astro";
 
 const repo = "https://github.com/apertrust/apertrust";
@@ -34,7 +35,7 @@ const index = [
     </div>
     <div class="ways">
       <article class="card flex way main" style="--rot: -0.4deg">
-        <h2 class="h3">Talk to us</h2>
+        <h2 class="h3"><Icon name="message-circle" size={28} />Talk to us</h2>
         <p class="small">
           Questions, first impressions, photos you edited: the community chats on Discord.
         </p>
@@ -44,12 +45,12 @@ const index = [
         </div>
       </article>
       <article class="card flex way" style="--rot: 0.4deg">
-        <h2 class="h3">Learn it</h2>
+        <h2 class="h3"><Icon name="book-open" size={28} />Learn it</h2>
         <p class="small">The Apertrust Guide explains each window and tool, with a first edit to follow.</p>
         <a class="more end" href="https://guide.apertrust.org">open the guide →</a>
       </article>
       <article class="card flex way" style="--rot: -0.3deg">
-        <h2 class="h3">Report a bug</h2>
+        <h2 class="h3"><Icon name="bug" size={28} />Report a bug</h2>
         <p class="small">
           Something doesn't work, or a photo doesn't look as it should. The form asks for the steps,
           your camera and file format, your system and graphics card, and <code>apertrust
@@ -58,12 +59,12 @@ const index = [
         <a class="more end" href={`${repo}/issues/new?template=bug.yml`}>report a bug on GitHub →</a>
       </article>
       <article class="card flex way" style="--rot: 0.5deg">
-        <h2 class="h3">Propose an idea</h2>
+        <h2 class="h3"><Icon name="lightbulb" size={28} />Propose an idea</h2>
         <p class="small">Something you'd like Apertrust to do, in your own words.</p>
         <a class="more end" href={`${repo}/issues/new?template=idea.yml`}>share an idea on GitHub →</a>
       </article>
       <article class="card flex way" style="--rot: -0.5deg">
-        <h2 class="h3">Contribute</h2>
+        <h2 class="h3"><Icon name="git-pull-request" size={28} />Contribute</h2>
         <p class="small">
           Code, translations, or testing with your camera's raws: how to start, and the rules every
           change follows.
@@ -71,7 +72,7 @@ const index = [
         <a class="more end" href={`${repo}/blob/main/CONTRIBUTING.md`}>how to contribute →</a>
       </article>
       <article class="card flex way" style="--rot: 0.3deg">
-        <h2 class="h3">A security problem</h2>
+        <h2 class="h3"><Icon name="shield" size={28} />A security problem</h2>
         <p class="small">Report it privately, never in a public issue; it is answered within days.</p>
         <a class="more end" href={`${repo}/security/advisories/new`}>report it privately →</a>
       </article>
@@ -227,8 +228,15 @@ const index = [
     padding: 26px 26px 22px;
   }
   .way .h3 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
     margin: 0;
     font-size: 26px;
+  }
+  .way .h3 :global(svg) {
+    flex: none;
+    color: var(--amber-deep);
   }
   .way code {
     font-family: var(--mono);

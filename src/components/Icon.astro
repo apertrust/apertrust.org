@@ -1,0 +1,18 @@
+---
+// One of Lucide's icons from src/icons, by file name, drawn in the text's colour.
+const icons = import.meta.glob<string>("../icons/*.svg", { query: "?raw", import: "default", eager: true });
+
+interface Props {
+  name: string;
+  size?: number;
+}
+const { name, size = 24 } = Astro.props;
+const svg = icons[`../icons/${name}.svg`];
+if (!svg) throw new Error(`No icon named ${name} in src/icons`);
+const html = svg
+  .replace(/width="24"/, `width="${size}"`)
+  .replace(/height="24"/, `height="${size}"`)
+  .replace("<svg", '<svg aria-hidden="true"');
+---
+
+<Fragment set:html={html} />
