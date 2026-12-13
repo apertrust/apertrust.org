@@ -917,8 +917,8 @@ p {
   }
 }
 
-/* The header's links and button need about 1,200px; narrower, they fold into the menu. */
-@media (max-width: 1200px) {
+/* The header's links and button need about 1,300px; narrower, they fold into the menu. */
+@media (max-width: 1300px) {
   .site-header .nav,
   .site-header > .gh {
     display: none;

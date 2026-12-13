@@ -16,7 +16,7 @@ interface Props {
   /** The page's path, with its slashes: "/download/". */
   path: string;
   /** Which main-navigation entry to mark as the current page, if any. */
-  current?: "features" | "download" | "shows" | "roots" | "community" | "changelog";
+  current?: "features" | "download" | "shows" | "roots" | "community" | "changelog" | "blog";
   /** The page shows the sunset photo, so the footer credits it. */
   photo?: boolean;
   /** An image for link previews, under public/. */
@@ -45,6 +45,7 @@ const nav = [
   { key: "roots", href: "/roots/", label: "our roots" },
   { key: "community", href: "/community/", label: "community" },
   { key: "changelog", href: "/changelog/", label: "changelog" },
+  { key: "blog", href: "/blog/", label: "blog" },
   { key: "guide", href: "https://guide.apertrust.org", label: "guide" },
 ];
 const releases = "https://github.com/apertrust/apertrust/releases";
@@ -141,6 +142,7 @@ import Icon from "../components/Icon.astro";
           <a href="/community/">help and community</a>
           <a href="https://guide.apertrust.org">the Apertrust Guide</a>
           <a href="/changelog/">changelog</a>
+          <a href="/blog/">blog</a>
           <a href={repo}>source code</a>
         </nav>
         <nav aria-label="Community">
