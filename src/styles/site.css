@@ -14,7 +14,11 @@
   --line: #cdbfa6;
   --tape: rgba(205, 180, 140, 0.62);
   --note: #f2c230;
-  --pad: 64px;
+  /* Each section's sides, never under 64px, growing past the content's width so a wide
+     screen centres it; bands and the footer still reach the window's edges. Every use is
+     on a block as wide as the window, so 100% is the window's width. */
+  --max: 1312px;
+  --pad: max(64px, calc((100% - var(--max)) / 2));
   --mono: "DM Mono", ui-monospace, monospace;
   --hand: "Caveat", cursive;
   --app: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
