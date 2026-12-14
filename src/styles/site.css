@@ -45,7 +45,7 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: "Fraunces Variable", Georgia, serif;
+  font-family: "Fraunces Variable", "Roboto Serif Variable", Georgia, serif;
   font-size: 19px;
   line-height: 1.5;
   font-variation-settings: "SOFT" 50;
