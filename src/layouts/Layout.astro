@@ -10,6 +10,7 @@ import "@fontsource/caveat/500.css";
 import "@fontsource/caveat/700.css";
 import "../styles/site.css";
 import Logo from "../components/Logo.astro";
+import SiteHeader, { type Current } from "../components/SiteHeader.astro";
 import Todo from "../components/Todo.astro";
 import { discord } from "../links";
 
@@ -19,7 +20,7 @@ interface Props {
   /** The page's path, with its slashes: "/download/". */
   path: string;
   /** Which main-navigation entry to mark as the current page, if any. */
-  current?: "features" | "download" | "shows" | "roots" | "community" | "changelog" | "blog";
+  current?: Current;
   /** The page shows the sunset photo, so the footer credits it. */
   photo?: boolean;
   /** An image for link previews, under public/. */
@@ -41,19 +42,8 @@ const url = new URL(path, Astro.site).href;
 const imageUrl = new URL(image, Astro.site).href;
 const fullTitle = path === "/" ? title : `${title} · Apertrust`;
 
-const nav = [
-  { key: "features", href: "/features/", label: "features" },
-  { key: "download", href: "/download/", label: "download" },
-  { key: "shows", href: "/shows-its-work/", label: "shows its work" },
-  { key: "roots", href: "/roots/", label: "our roots" },
-  { key: "community", href: "/community/", label: "community" },
-  { key: "changelog", href: "/changelog/", label: "changelog" },
-  { key: "blog", href: "/blog/", label: "blog" },
-  { key: "guide", href: "https://guide.apertrust.org", label: "guide" },
-];
 const releases = "https://github.com/apertrust/apertrust/releases";
 const repo = "https://github.com/apertrust/apertrust";
-import Icon from "../components/Icon.astro";
 ---
 
 <!doctype html>
@@ -85,34 +75,7 @@ import Icon from "../components/Icon.astro";
   </head>
   <body style="display: flex; flex-direction: column; min-height: 100vh">
     <a class="skip" href="#main">Skip to the content</a>
-    <header class="site-header">
-      <a class="logo" href="/" aria-label="Apertrust, home"><Logo /></a>
-      <nav class="nav" aria-label="Main">
-        {
-          nav.map((n) => (
-            <a href={n.href} aria-current={n.key === current ? "page" : undefined}>
-              {n.label}
-            </a>
-          ))
-        }
-      </nav>
-      <a class="gh" href={repo}><Icon name="code" size={16} />source code</a>
-      <details class="menu">
-        <summary aria-label={`Menu: ${nav.map((n) => n.label).join(", ")}, source code`}
-          >menu</summary
-        >
-        <nav aria-label="Main, menu">
-          {
-            nav.map((n) => (
-              <a href={n.href} aria-current={n.key === current ? "page" : undefined}>
-                {n.label}
-              </a>
-            ))
-          }
-          <a href={repo}>source code</a>
-        </nav>
-      </details>
-    </header>
+    <SiteHeader current={current} />
 
     <main id="main">
       <slot />
