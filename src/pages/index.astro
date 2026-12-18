@@ -45,56 +45,24 @@ const groups = features.filter((f) => f.id !== "folders");
     </div>
 
     <figure class="shot">
-      <div class="shot-label">
-        <span class="pill">placeholder</span>
-        <span class="mono"
-          >real screenshot here: History tab open on the Play Raw sunset (the app's default dark
-          theme)</span
-        >
-      </div>
-      <div class="frame">
-        <div
-          class="win stand-in"
-          role="img"
-          aria-label="Stand-in for a screenshot of Apertrust: the sunset photo in the Viewer, and the Tools panel's History tab listing the edit's steps in words"
-        >
-          <div class="tb" aria-hidden="true">
-            <span style="color: #f2f2ee; font-weight: 500">Apertrust</span><span>Browser</span><span
-              >Import…</span
-            ><span>Export…</span><span class="push">Undo</span><span>Redo</span><span>Guides</span
-            ><span>Clipping</span>
-          </div>
-          <div class="body-grid">
-            <div class="viewer">
-              <img
-                src="/images/sunset-edited.jpg"
-                alt=""
-                width="720"
-                height="540"
-                loading="eager"
-              />
-              <span class="mono fit">Fit</span>
-            </div>
-            <div class="panel" aria-hidden="true">
-              <div class="tabs">
-                <span>Photos</span><span>Adjust</span><span>Detail</span><span>Geometry</span><span
-                  >Effects</span
-                ><span>Raw</span><span class="on">History</span>
-              </div>
-              <div class="ph">History</div>
-              <div class="day">Today</div>
-              <div class="r end"><span class="d"></span><span class="n">14</span><span>Tones <span class="c">Shadows ↑</span></span><span class="t">you · 17:58</span></div>
-              <div class="r"><span class="d"></span><span class="n">13</span><span>Colour balance <span class="c">Vibrance ↑</span></span><span class="t">17:56</span></div>
-              <div class="r"><span class="d"></span><span class="n">12</span><span>Crop <span class="c">3:2</span></span><span class="t">17:55</span></div>
-              <div class="r"><span class="d"></span><span class="n">11</span><span>Rotate and perspective <span class="c">Rotation</span></span><span class="t">17:54</span></div>
-              <div class="r"><span class="d"></span><span class="n">10</span><span>Exposure <span class="c">↑</span></span><span class="t">17:52</span></div>
-              <div class="r"><span class="d"></span><span class="n">1–9</span><span>Defaults <span class="c">the tools every photo runs</span></span><span class="t"></span></div>
-              <div class="r"><span class="d"></span><span class="n">0</span><span>Original</span><span class="t"></span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <figcaption class="credit"><Credit rendered /></figcaption>
+      <img
+        src="/images/hero-history.webp"
+        srcset="/images/hero-history-1280.webp 1280w, /images/hero-history.webp 2560w"
+        sizes="(max-width: 1440px) 100vw, 1376px"
+        width="2560"
+        height="1600"
+        loading="eager"
+        alt="Apertrust with the sunset over a canyon in the Viewer, the Browser's thumbnails on the left, and the Tools panel's History tab on the right listing the edit's steps in words: Exposure, Colour balance, Colour equalizer, Tone equalizer and Dynamic range above the defaults and the original"
+      />
+      <figcaption class="credit">
+        <Credit rendered /><br />
+        In the Browser, also from Play Raw on discuss.pixls.us under CC BY-SA 4.0: <a
+          href="https://discuss.pixls.us/t/colourful-umbrellas-in-the-alley/59425">F22</a
+        >, <a href="https://discuss.pixls.us/t/a-horrible-perspective/53644">Ulrich Mueller (Popanz)</a
+        > and <a href="https://discuss.pixls.us/t/cinematic-portrait-in-golden-hour/54881"
+          >Hung Pham (pu.photograph)</a
+        >.
+      </figcaption>
     </figure>
   </section>
 
@@ -370,119 +338,18 @@ const groups = features.filter((f) => f.id !== "folders");
     margin: 0;
     font-size: 22px;
   }
-  .pill {
-    display: inline-flex;
-    align-items: center;
-    align-self: flex-start;
-    height: 20px;
-    font-family: var(--mono);
-    font-size: 12px;
-    padding: 0 9px;
-    border-radius: 10px;
-    white-space: nowrap;
-    border: 1.5px dashed #8c7f6c;
-    color: var(--ink-soft);
-  }
   .shot {
     margin: 0;
     display: flex;
     flex-direction: column;
     gap: 10px;
   }
-  .shot-label {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    font-size: 14px;
-    color: var(--ink-mid);
-  }
-  .frame {
-    border: 2px dashed #8c7f6c;
-    padding: 10px;
-    background: var(--card);
-  }
-  .stand-in {
-    display: flex;
-    flex-direction: column;
-    background: #1c1c1b;
-    box-shadow: 0 18px 40px rgba(60, 40, 20, 0.22);
-  }
-  .tb {
-    height: 44px;
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    padding: 0 16px;
-    background: #262625;
-    border-bottom: 1px solid #111110;
-    font-size: 12px;
-    color: #b4b4ae;
-    overflow: hidden;
-    white-space: nowrap;
-  }
-  .tb .push {
-    margin-left: auto;
-  }
-  .body-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 360px;
-  }
-  .viewer {
-    position: relative;
-    background: #2c2c2b;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-  }
-  .viewer img {
+  .shot img {
     display: block;
     width: 100%;
-    max-width: 800px;
     height: auto;
-  }
-  .viewer .fit {
-    position: absolute;
-    left: 14px;
-    bottom: 10px;
-    font-size: 11px;
-    color: #9a9a94;
-  }
-  .panel {
-    background: #232322;
-    border-left: 1px solid #111110;
-    display: flex;
-    flex-direction: column;
-  }
-  .tabs {
-    display: flex;
-    gap: 2px;
-    padding: 8px 10px 0;
-    border-bottom: 1px solid #3a3a38;
-    font-size: 12px;
-    color: #a6a6a0;
-    overflow: hidden;
-  }
-  .tabs span {
-    padding: 6px 8px;
-  }
-  .tabs .on {
-    color: #f2f2ee;
-    border-bottom: 2px solid #d98a3d;
-  }
-  .ph {
-    height: 32px;
-    display: flex;
-    align-items: center;
-    padding: 0 12px;
-    font-size: 13px;
-    font-weight: 500;
-    color: #f2f2ee;
-  }
-  .panel .day {
-    height: 22px;
-    padding-left: 56px;
+    border-radius: 8px;
+    box-shadow: 0 18px 40px rgba(60, 40, 20, 0.22);
   }
   .rel {
     position: relative;
@@ -593,31 +460,12 @@ const groups = features.filter((f) => f.id !== "folders");
   }
 
   @media (max-width: 1100px) {
-    .body-grid {
-      grid-template-columns: minmax(0, 1fr) 300px;
-    }
     .pair {
       gap: 28px;
     }
   }
 
   @media (max-width: 700px) {
-    .frame {
-      padding: 8px;
-    }
-    .tb {
-      display: none;
-    }
-    .body-grid {
-      grid-template-columns: 1fr;
-    }
-    .panel {
-      border-left: 0;
-      border-top: 1px solid #111110;
-    }
-    .tabs {
-      display: none;
-    }
     .pair {
       grid-template-columns: 1fr;
     }
