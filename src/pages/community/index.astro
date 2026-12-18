@@ -7,6 +7,7 @@ import DiscordButton from "../../components/DiscordButton.astro";
 const repo = "https://github.com/apertrust/apertrust";
 
 const index = [
+  ["why", "Why another editor?"],
   ["ai", "Is it AI-written?"],
   ["safe", "Is it safe for my photos?"],
   ["gpu", "Why the GPU?"],
@@ -15,7 +16,6 @@ const index = [
   ["phone-home", "Does it phone home?"],
   ["abandoned", "Will it be abandoned?"],
   ["cameras", "Which cameras?"],
-  ["darktable", "How is it different from darktable?"],
 ];
 ---
 
@@ -93,6 +93,21 @@ const index = [
   </section>
 
   <section id="answers" class="wrap answers">
+    <article id="why" class="qa">
+      <h2 class="h3">Why another editor?</h2>
+      <div class="a">
+        <p class="body">
+          Apertrust is an editor of its own, with its own interface and engine: one editing view,
+          one tool for each job, every tool running on the graphics card, and every change written
+          down in words beside the photo. Its colour science comes from darktable, a mature, free
+          raw processor developed since 2009, and each tool built on it is checked against
+          darktable's render whenever its processing changes. If darktable suits you, keep it:
+          Apertrust leaves its files alone, so you can use both.
+        </p>
+        <a class="more" href="/roots/#choose">when darktable suits you better →</a>
+      </div>
+    </article>
+
     <article id="ai" class="qa">
       <h2 class="h3">Is it AI-written?</h2>
       <div class="a">
@@ -202,19 +217,6 @@ const index = [
       </div>
     </article>
 
-    <article id="darktable" class="qa">
-      <h2 class="h3">How is it different from darktable?</h2>
-      <div class="a">
-        <p class="body">
-          Apertrust is an editor of its own, with its own interface and engine: one editing view,
-          one tool for each job, processing on the graphics card, and every change written down in
-          words beside the photo. Its colour science comes from darktable, and each tool built on
-          it is checked against darktable's own render whenever its processing changes. If darktable suits you,
-          keep it, or use both.
-        </p>
-        <a class="more" href="/roots/#choose">when darktable suits you better →</a>
-      </div>
-    </article>
   </section>
 
 </Layout>
