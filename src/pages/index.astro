@@ -84,7 +84,7 @@ const groups = features.filter((f) => f.id !== "folders");
               <div class="ph">History</div>
               <div class="day">Today</div>
               <div class="r end"><span class="d"></span><span class="n">14</span><span>Tones <span class="c">Shadows ↑</span></span><span class="t">you · 17:58</span></div>
-              <div class="r"><span class="d"></span><span class="n">13</span><span>Colour balance RGB <span class="c">Vibrance ↑</span></span><span class="t">17:56</span></div>
+              <div class="r"><span class="d"></span><span class="n">13</span><span>Colour balance <span class="c">Vibrance ↑</span></span><span class="t">17:56</span></div>
               <div class="r"><span class="d"></span><span class="n">12</span><span>Crop <span class="c">3:2</span></span><span class="t">17:55</span></div>
               <div class="r"><span class="d"></span><span class="n">11</span><span>Rotate and perspective <span class="c">Rotation</span></span><span class="t">17:54</span></div>
               <div class="r"><span class="d"></span><span class="n">10</span><span>Exposure <span class="c">↑</span></span><span class="t">17:52</span></div>
@@ -176,10 +176,10 @@ const groups = features.filter((f) => f.id !== "folders");
       </article>
       <article class="card flex" style="--rot: 0.5deg">
         <span class="tape"></span>
-        <h2 class="h3">Measured, never judged by eye</h2>
+        <h2 class="h3">Checked against darktable</h2>
         <p class="small">
-          Each tool's output is measured on real raws on every change, and has to stay within a
-          tolerance written down for each case.
+          Each tool's output is compared with darktable's render of the same raws whenever its
+          processing changes, and has to stay within a tolerance written down for each case.
         </p>
         <a class="more end" href="/roots/#quality">how quality is checked →</a>
       </article>
@@ -221,7 +221,7 @@ const groups = features.filter((f) => f.id !== "folders");
     <div class="head">
       <div class="stack" style="--gap: 14px">
         <p class="eyebrow">grows with you</p>
-        <h2 class="h2 md">Easy on day one, <i>and it teaches you as you go</i></h2>
+        <h2 class="h2 md">Start with a few tools, <i>and go deeper when you want to</i></h2>
       </div>
       <p class="body" style="font-size: 17px">
         Because Apertrust shows its work, it teaches as you go: you learn what your edits did from
@@ -247,8 +247,9 @@ const groups = features.filter((f) => f.id !== "folders");
           </div>
         </div>
         <p class="small">
-          A raw opens as a good, natural picture, so editing is refining, not rescuing. A few clear
-          tools, each saying what it is for.
+          A raw opens with the camera's white balance and a tone mapper already applied, so the
+          first thing you see is a picture ready to refine. A few clear tools, each saying what it
+          is for.
         </p>
       </article>
       <article class="card flex" style="--rot: 0.4deg; gap: 14px">
@@ -268,7 +269,7 @@ const groups = features.filter((f) => f.id !== "folders");
           <div class="card mono edit-words" style="transform: rotate(-1.4deg)">
             <span class="label" style="display: block; margin-bottom: 4px">THE EDIT, IN WORDS</span>
             <span style="display: block">Exposure ↑</span>
-            <span style="display: block">Colour balance RGB · Vibrance ↑</span>
+            <span style="display: block">Colour balance · Vibrance ↑</span>
             <span style="display: block">Tones · Shadows ↑</span>
           </div>
         </div>
@@ -285,23 +286,23 @@ const groups = features.filter((f) => f.id !== "folders");
             class="card drawing"
             style="transform: rotate(-0.8deg)"
             role="img"
-            aria-label="Drawing of the Colour balance RGB tool: its Master, 4 ways and Masks tabs, and its sliders"
+            aria-label="Drawing of the Colour balance tool: its Master and Colour grading tabs, and its sliders"
           >
             <div style="display: flex; justify-content: space-between; align-items: baseline">
-              <span style="font-size: 22px; font-weight: 500">Colour balance RGB</span><span
+              <span style="font-size: 22px; font-weight: 500">Colour balance</span><span
                 class="mono"
                 style="font-size: 12px; color: var(--ink-mid)">ON</span
               >
             </div>
             <div class="mono" style="display: flex; border-bottom: 1.5px solid var(--ink); font-size: 13px">
               <span style="padding: 5px 12px">Master</span><span
-                style="padding: 5px 12px; background: var(--ink); color: var(--card)">4 ways</span
-              ><span style="padding: 5px 12px">Masks</span>
+                style="padding: 5px 12px; background: var(--ink); color: var(--card)">Colour grading</span
+              >
             </div>
             <div class="sliders">
-              <span>Shadows lift</span><svg width="100%" height="12" viewBox="0 0 160 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 H160" stroke="#B5A486" stroke-width="1.5"></path><path d="M80 6 H104" stroke="currentColor" stroke-width="2.5"></path><rect x="100" y="2" width="8" height="8" fill="currentColor"></rect></svg><span class="mono val">+6.00 %</span>
-              <span>Highlights gain</span><svg width="100%" height="12" viewBox="0 0 160 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 H160" stroke="#B5A486" stroke-width="1.5"></path><path d="M66 6 H80" stroke="currentColor" stroke-width="2.5"></path><rect x="62" y="2" width="8" height="8" fill="currentColor"></rect></svg><span class="mono val">−3.00 %</span>
-              <span>Power</span><svg width="100%" height="12" viewBox="0 0 160 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 H160" stroke="#B5A486" stroke-width="1.5"></path><rect x="76" y="2" width="8" height="8" fill="currentColor"></rect></svg><span class="mono val">0.00 %</span>
+              <span>Shadows</span><svg width="100%" height="12" viewBox="0 0 160 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 H160" stroke="#B5A486" stroke-width="1.5"></path><path d="M80 6 H104" stroke="currentColor" stroke-width="2.5"></path><rect x="100" y="2" width="8" height="8" fill="currentColor"></rect></svg><span class="mono val">+6.00 %</span>
+              <span>Mid-tones</span><svg width="100%" height="12" viewBox="0 0 160 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 H160" stroke="#B5A486" stroke-width="1.5"></path><rect x="76" y="2" width="8" height="8" fill="currentColor"></rect></svg><span class="mono val">0.00 %</span>
+              <span>Highlights</span><svg width="100%" height="12" viewBox="0 0 160 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 H160" stroke="#B5A486" stroke-width="1.5"></path><path d="M66 6 H80" stroke="currentColor" stroke-width="2.5"></path><rect x="62" y="2" width="8" height="8" fill="currentColor"></rect></svg><span class="mono val">−3.00 %</span>
             </div>
           </div>
           <div class="card sticky hand" style="transform: rotate(2deg)">
@@ -309,7 +310,7 @@ const groups = features.filter((f) => f.id !== "folders");
           </div>
         </div>
         <p class="small">
-          The full toolset in one place: each tool keeps its depth in its own tabs, and nothing is taken away.
+          Every tool in one place, each keeping its depth in its own tabs.
         </p>
       </article>
     </div>
@@ -320,11 +321,11 @@ const groups = features.filter((f) => f.id !== "folders");
       <h2 class="h2">Why another <i>editor?</i></h2>
       <div class="stack" style="--gap: 14px; max-width: 720px">
         <p class="body">
-          Apertrust is an editor of its own: one editing view, one tool for each job, every slider
-          answering at the speed of your graphics card, and every change written down in words
-          beside the photo. Its colour science comes from darktable, one of the finest raw
-          processors there is, and each tool built on it is checked against darktable's render on
-          every change. If darktable suits you, keep it: Apertrust leaves its files alone, so you
+          Apertrust is an editor of its own: one editing view, one tool for each job, every tool
+          running on the graphics card, and every change written down in words beside the photo.
+          Its colour science comes from darktable, a mature, free raw processor developed since
+          2009, and each tool built on it is checked against darktable's render whenever its
+          processing changes. If darktable suits you, keep it: Apertrust leaves its files alone, so you
           can use both.
         </p>
         <a class="more" href="/roots/">our roots, and when darktable suits you better →</a>
@@ -346,7 +347,7 @@ const groups = features.filter((f) => f.id !== "folders");
       </div>
       <div class="card flex" style="--rot: 0.4deg; padding: 26px 28px 24px">
         <p style="font-size: 17px; line-height: 1.45">
-          Built with heavy AI assistance, reviewed and tested by a person.
+          Built with heavy AI assistance. A person reviews what lands and signs off every commit.
         </p>
         <a class="more" href="/roots/#how-its-made">how it's made →</a>
         <Todo>(Andrii to write in his words)</Todo>

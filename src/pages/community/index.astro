@@ -73,7 +73,7 @@ const index = [
       </article>
       <article class="card flex way" style="--rot: 0.3deg">
         <h2 class="h3"><Icon name="shield" size={28} />A security problem</h2>
-        <p class="small">Report it privately, never in a public issue; it is answered within days.</p>
+        <p class="small">Report it privately, never in a public issue; you hear back within 7 days.</p>
         <a class="more end" href={`${repo}/security/advisories/new`}>report it privately →</a>
       </article>
     </div>
@@ -99,7 +99,7 @@ const index = [
         <Todo>(Andrii to write in his words)</Todo>
         <p class="body">
           Apertrust is built with heavy AI assistance. A person is accountable for every line:
-          every change is measured against reference renders and tested rules for every control, every decision is recorded with its reasons, and
+          the processing is measured against reference renders whenever it changes, every control has tested rules, every decision is recorded with its reasons, and
           every commit is signed off by a person. The app itself has no AI features.
         </p>
         <a class="more" href={`${repo}/blob/main/AI_POLICY.md`}>the AI policy →</a>
@@ -124,10 +124,11 @@ const index = [
       <h2 class="h3">Why the GPU?</h2>
       <div class="a">
         <p class="body">
-          Speed you can feel while you drag a slider, on large raws too. The photo is uploaded to
+          So a slider answers as you drag it, on large raws too: an exposure change on a
+          61-megapixel raw reaches the screen in about 10 ms on an Apple M4. The photo is uploaded to
           the graphics card once and every tool runs there, with no trip back between them. Without
           a graphics card it still runs, on a software one (WARP on Windows, Mesa's lavapipe on
-          Linux), much more slowly. A Mac needs its graphics card.
+          Linux), much more slowly, about 0.3 s for that change on lavapipe. A Mac needs its graphics card.
         </p>
         <a class="more" href="/download/#requirements">what it needs →</a>
       </div>
@@ -188,8 +189,9 @@ const index = [
       <h2 class="h3">Which cameras?</h2>
       <div class="a">
         <p class="body">
-          Raws from most cameras, read by rawler, a raw decoder written in Rust, and tested against
-          the raw.pixls.us samples. Each release's notes list the formats it doesn't read yet. If
+          Raws from Canon, Fujifilm, Nikon, Sony, Panasonic, OM System and Olympus, Pentax, Leica,
+          Phase One and Samsung, and DNG files, phones' included, read by rawler, a raw decoder
+          written in Rust, and tested against the raw.pixls.us samples. Each release's notes list the formats it doesn't read yet. If
           your camera's raws fail, open an issue with the camera's model and, if you can, a sample
           raw.
         </p>
@@ -207,7 +209,7 @@ const index = [
           Apertrust is an editor of its own, with its own interface and engine: one editing view,
           one tool for each job, processing on the graphics card, and every change written down in
           words beside the photo. Its colour science comes from darktable, and each tool built on
-          it is checked against darktable's own render on every change. If darktable suits you,
+          it is checked against darktable's own render whenever its processing changes. If darktable suits you,
           keep it, or use both.
         </p>
         <a class="more" href="/roots/#choose">when darktable suits you better →</a>

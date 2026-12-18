@@ -28,8 +28,8 @@ export const features: Feature[] = [
     id: "colour",
     title: "Colour",
     text: "Neutralise the light the photo was taken in, then grade it.",
-    tools: ["White balance", "Colour calibration", "Colour balance RGB", "Colour equalizer", "RGB primaries"],
-    shot: "Colour balance RGB's wheels, grading a sample photo",
+    tools: ["White balance", "Colour calibration", "Colour balance", "Colour equalizer", "RGB primaries"],
+    shot: "Colour balance's wheels, grading a sample photo",
   },
   {
     id: "framing",

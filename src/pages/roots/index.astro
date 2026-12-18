@@ -127,8 +127,8 @@ const visit = [
         <h2 class="h2">darktable's colour science, <i>written anew for the GPU</i></h2>
       </div>
       <p class="aside" style="max-width: 470px">
-        Each tool is written anew from darktable's source at its latest stable release, and nothing
-        of darktable is loaded or linked. What carries over is the knowledge in that source.
+        Each tool is written anew from darktable's source at a fixed release, 5.6.2, two tools'
+        processing from its development version, and nothing of darktable is loaded or linked. What carries over is the knowledge in that source.
       </p>
     </div>
     <div class="grid4">
@@ -160,11 +160,12 @@ const visit = [
         <p style="font-size: 18px">
           Image quality is measured, never judged by eye. Each tool counts as ported only when its
           output matches darktable's on real raws, within a tolerance written down for each case,
-          and the whole processing is held to the same bar on every change.
+          and the whole processing is held to the same bar whenever it changes.
         </p>
         <p style="font-size: 18px">
           Once every darktable tool of the first set is in, Apertrust's own renders become its
-          reference, and edits made before keep looking exactly as they did.
+          reference, and a change that would alter how an earlier edit looks is a decision of its
+          own, recorded with its reason.
         </p>
         <div class="links">
           <a class="more" href={`${repo}/blob/main/docs/engine.md#testing`}
@@ -224,7 +225,7 @@ const visit = [
         </figure>
         <p style="font-size: 18px">
           Problems found in code Apertrust shares with others, such as the raw decoder, are reported
-          and fixed upstream, in the project they belong to.
+          to the project they belong to, with a fix where we have one.
         </p>
         <p class="note" style="color: var(--ink-mid)">
           Apertrust is an independent project, not part of darktable. It writes its own sidecar
@@ -304,7 +305,7 @@ const visit = [
         <h3 class="h3">Apertrust may suit you if…</h3>
         <p class="small" style="font-size: 17px; line-height: 1.6">
           you want one editing view and one tool for each job; every change written down in words
-          beside the photo; or every slider answering at the speed of your graphics card.
+          beside the photo; or every tool running on the graphics card.
         </p>
       </div>
       <div class="stack either" style="--gap: 10px">
@@ -325,8 +326,7 @@ const visit = [
         <h2 class="h2">Built with AI assistance, <i>and a person answers for every line</i></h2>
       </div>
       <p class="aside" style="max-width: 440px">
-        Said plainly, first, and once. Then the checks every change has to pass, whoever or
-        whatever wrote it.
+        And the checks every change has to pass, whoever or whatever wrote it.
       </p>
     </div>
     <div class="grid2" style="--gap: 56px; align-items: start">
@@ -348,7 +348,7 @@ const visit = [
         <ul class="ticks">
           <li><span><b>Compared with darktable</b> tool by tool and on whole raws, as above.</span></li>
           <li><span><b>Invariant tests</b> for every control of every tool.</span></li>
-          <li><span><b>Automatic checks on every pull request,</b> for Linux, macOS and Windows: formatting, lints, the tests on software GPUs.</span></li>
+          <li><span><b>Automatic checks on every pull request:</b> formatting and lints for Linux, macOS and Windows, and the tests on Linux, on a software GPU, and on macOS.</span></li>
           <li><span><b>Review</b> of every change before it merges.</span></li>
           <li><span><b>A person’s sign-off on every commit,</b> the Developer Certificate of Origin, never in an AI’s name.</span></li>
           <li><span><b>Decisions written down,</b> each with its options and the reason for the choice, in the public repository.</span></li>

@@ -6,14 +6,14 @@ import Icon from "../../components/Icon.astro";
 // What the page shows, each card a section below.
 const proofs = [
   ["#history", "rotate-ccw-clock", "-0.8deg", "Every edit says what it changed", "The tool, the control and which way it moved, who made it and when."],
-  ["#help", "sliders-horizontal", "0.6deg", "Help leaves ordinary values", "A picker sets the same sliders you would, and one Undo takes it back."],
+  ["#help", "sliders-horizontal", "0.6deg", "Help moves the same sliders", "A picker sets the same sliders you would, and one Undo takes it back."],
   ["#true", "power", "-0.4deg", "Off is off", "A tool that is off leaves your photo exactly as it was, tested on every change."],
 ];
 ---
 
 <Layout
   title="Shows its work"
-  description="Nothing about your photo is hidden from you: every change has its line in History, help moves ordinary sliders, and the code keeps its promises, tested on every change."
+  description="Every change to your photo, written down in words: every change has its line in History, help moves ordinary sliders, and the code keeps its promises, tested on every change."
   path="/shows-its-work/"
   current="shows"
   photo
@@ -25,7 +25,7 @@ const proofs = [
       <div class="stack" style="--gap: 24px">
         <p class="eyebrow">shows its work</p>
         <h1 class="h1" style="line-height: 0.98">
-          Nothing about your photo <i>is hidden from you</i>
+          Every change to your photo, <i>written down in words</i>
         </h1>
         <p class="lead">
           Apertrust tells you what happened to your photo. Every change has its line in History,
@@ -79,13 +79,13 @@ const proofs = [
           <div
             class="win"
             role="img"
-            aria-label="The History tab in the app's dark theme: steps 14 to 10, Tones, Colour balance RGB, Crop, Rotate and perspective and Exposure, then the defaults and the Original, which is selected"
+            aria-label="The History tab in the app's dark theme: steps 14 to 10, Tones, Colour balance, Crop, Rotate and perspective and Exposure, then the defaults and the Original, which is selected"
           >
             <div class="hh" aria-hidden="true">History</div>
             <div class="day" aria-hidden="true">Today</div>
             <div aria-hidden="true">
               <div class="r after"><span class="d"></span><span class="n">14</span><span>Tones <span class="c">Shadows ↑</span></span><span class="t">you · 17:58</span></div>
-              <div class="r after"><span class="d"></span><span class="n">13</span><span>Colour balance RGB <span class="c">Vibrance ↑</span></span><span class="t">17:56</span></div>
+              <div class="r after"><span class="d"></span><span class="n">13</span><span>Colour balance <span class="c">Vibrance ↑</span></span><span class="t">17:56</span></div>
               <div class="r after"><span class="d"></span><span class="n">12</span><span>Crop <span class="c">3:2</span></span><span class="t">17:55</span></div>
               <div class="r after"><span class="d"></span><span class="n">11</span><span>Rotate and perspective <span class="c">Rotation</span></span><span class="t">17:54</span></div>
               <div class="r after"><span class="d"></span><span class="n">10</span><span>Exposure <span class="c">↑</span></span><span class="t">17:52</span></div>
@@ -160,7 +160,7 @@ const proofs = [
         </p>
         <p class="aside">
           <b style="font-weight: 500">It is the ordinary slider.</b> Keep going from where the pick left
-          it, or take it back with one Undo. White balance, Colour calibration, Colour balance RGB and
+          it, or take it back with one Undo. White balance, Colour calibration, Colour balance and
           AgX pick from the photo the same way.
         </p>
         <p class="note">The readout as the app draws it; the values are an example.</p>
@@ -171,12 +171,12 @@ const proofs = [
   <section id="true" class="sec alt">
     <div class="head">
       <div class="stack" style="--gap: 14px">
-        <p class="eyebrow">what you see is true</p>
+        <p class="eyebrow">what the tests hold</p>
         <h2 class="h2">Promises the code keeps, <i>tested on every change</i></h2>
       </div>
       <p class="aside">
-        Each of these is a promise the code keeps, and each is checked by a written test on every
-        change.
+        Each card names what holds it: a test that runs on every change, or how the app is
+        built.
       </p>
     </div>
     <div class="grid4">
@@ -196,7 +196,7 @@ const proofs = [
           One engine draws the screen and writes the file, so at 100% what you see is the picture
           you get.
         </p>
-        <span class="proof">tested: the view against the export</span>
+        <span class="proof">built: one engine draws both</span>
       </article>
       <article class="card flex" style="--rot: -0.4deg; padding: 30px 24px 22px">
         <span class="tape"></span>
@@ -224,8 +224,8 @@ const proofs = [
       <div class="stack" style="--gap: 16px; max-width: 720px">
         <p class="body">
           Every feature Apertrust adds follows it: it shows what it did, in words, and one Undo
-          takes it back. How close the processing is to its reference is measured on every change,
-          and the method is open.
+          takes it back. How close the processing is to its reference is measured whenever the
+          processing changes, and the method is open.
         </p>
         <div class="btn-row">
           <a class="btn" href="/download/">Download</a>

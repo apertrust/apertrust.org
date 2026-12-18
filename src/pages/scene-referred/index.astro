@@ -19,7 +19,7 @@ const notice = [
 
 const stages = [
   { rot: "-0.6deg", k: "1 · THE RAW", title: "Recorded", text: "From the sensor’s data to colour, still as light.", tools: ["Raw black/white point", "White balance", "Highlight reconstruction", "Demosaic", "Input colour profile"] },
-  { rot: "0.5deg", k: "2 · THE LIGHT", title: "Edited", text: "Most of your editing, before anything is cut.", tools: ["Exposure", "Tones", "Tone equalizer", "Colour calibration", "Colour balance RGB", "Tone curve"] },
+  { rot: "0.5deg", k: "2 · THE LIGHT", title: "Edited", text: "Most of your editing, before anything is cut.", tools: ["Exposure", "Tones", "Tone equalizer", "Colour calibration", "Colour balance", "Tone curve"] },
   { rot: "-0.4deg", k: "3 · THE FIT", title: "Fitted", text: "One tone mapper per edit fits the light to your screen.", tools: [], fit: true },
   { rot: "0.7deg", k: "4 · THE FINISH", title: "Finished", text: "Effects that shape the final look, on the picture you see.", tools: ["Vignetting", "Grain", "Soften", "Output colour profile"] },
 ];
@@ -27,7 +27,7 @@ const stages = [
 const questions = [
   ["Do I have to set anything up?", "No. Every photo opens scene-referred, with a tone mapper already fitting it to your screen, so you start from a good picture. You only meet the tone mapper when you want a different look from it."],
   ["Is this something new?", "No. Film and cinema colour work have long kept the scene’s light until the end, and darktable makes scene-referred editing the heart of its default workflow. Apertrust builds on that work."],
-  ["What about highlights my camera clipped?", "Light the sensor never recorded is gone. Highlight reconstruction rebuilds what it can, right at the start. From there on, the edit itself never cuts anything again."],
+  ["What about highlights my camera clipped?", "Light the sensor never recorded is gone. Highlight reconstruction rebuilds what it can, right at the start. From there on, Exposure and most tools before the tone mapper keep the light above white."],
   ["What does “no ceiling” mean?", "That a value has no upper limit. A glint on water can be a hundred times brighter than middle grey and still be a number Apertrust can work with, until the fit."],
   ["Can I still make a bold, contrasty look?", "Yes. Contrast, curves, colour grading and the tone mapper’s own settings are all there for it. Scene-referred is about how the photo is held, not about a flat or neutral style."],
   ["Why do grain and vignetting come after the fit?", "Because their job is how the final picture looks, not how the light behaved. They work on the picture you see, and the light underneath is untouched."],
@@ -73,7 +73,7 @@ const rows = [
           Edit the light, <i>and fit it to the screen last</i>
         </h1>
         <p class="lead">
-          Scene-referred editing is a simple idea with big consequences. Your raw file is a record
+          Your raw file is a record
           of light: how much of it reached each part of the sensor. Apertrust keeps the photo that
           way while you edit, as light, and turns it into a picture for your screen only at the very
           end.
@@ -89,7 +89,7 @@ const rows = [
           <span class="hand toc-title">On this page</span>
           {toc.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
         </nav>
-        <div class="hand sticky">No maths ahead. Just light.</div>
+        <div class="hand sticky">There are no formulas on this page.</div>
       </div>
     </div>
   </section>
@@ -149,7 +149,7 @@ const rows = [
     </div>
     <p class="note" style="color: var(--ink-mid)">
       In Apertrust every value is a 32-bit floating-point number, kept on your graphics card from
-      the raw to the export, so nothing is rounded off between steps.
+      the raw to the export, so nothing is rounded to 8 or 16 bits between steps.
     </p>
   </section>
 

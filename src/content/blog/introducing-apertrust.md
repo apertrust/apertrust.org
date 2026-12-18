@@ -11,8 +11,8 @@ placeholder: true
 Apertrust is a free, open-source raw photo editor for macOS, Windows and Linux. It never changes your original files: every edit is saved in a small file beside the photo, with its whole history, written down in words.
 
 - One editing view, and one tool for each job.
-- Every slider answering at the speed of your graphics card.
-- Colour science from darktable, each tool checked against darktable's render on every change.
+- Every tool running on the graphics card.
+- Colour science from darktable, each tool checked against darktable's render whenever its processing changes.
 
 ## Why we are making it
 
