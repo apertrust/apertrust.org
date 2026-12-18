@@ -699,9 +699,6 @@ p {
 }
 
 @media (max-width: 1100px) {
-  :root {
-    --pad: 40px;
-  }
   .h1 {
     font-size: 54px;
   }
@@ -736,9 +733,6 @@ p {
 }
 
 @media (max-width: 700px) {
-  :root {
-    --pad: 24px;
-  }
   body {
     font-size: 17px;
   }
