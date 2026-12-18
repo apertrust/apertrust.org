@@ -15,7 +15,7 @@ const took = [
     colour: "#2F5D8A",
     rot: "-1.2deg",
     title: "The processing",
-    text: "darktable’s scene-referred tools, each written anew for the graphics card, keeping darktable’s names, controls and defaults so each can be checked against darktable.",
+    text: "darktable’s scene-referred tools, each rewritten for the graphics card. Their processing, stored values and defaults stay darktable’s, so each can be checked against darktable; some have a page of Apertrust’s own design.",
   },
   {
     colour: "#E8A13A",
@@ -42,16 +42,16 @@ const checks = [
 const differs = [
   ["Where it runs", "On the processor, with OpenCL to use a graphics card where one is set up.", "On the graphics card throughout, every intermediate image kept there; on a software GPU, much more slowly, where there is none."],
   ["The interface", "Its own, refined over many years, with many tools and many ways of working.", "A new one: one editing view, one tool for each job, each tool’s depth inside it."],
-  ["The tools", "Every one, legacy and display-referred ones included.", "darktable’s current scene-referred tools, without legacy or overlapping ones, and tools of Apertrust’s own design beside them."],
+  ["The tools", "Every one, legacy and display-referred ones included.", "darktable’s current tools for scene-referred editing, without its deprecated ones, some joined into one, as its tone mappers are in Dynamic range, and tools of Apertrust’s own design beside them, such as Tones."],
   ["Processing order", "Can be reordered.", "darktable’s order, kept fixed, so the order you work in never changes the result."],
   ["The edit", "In darktable’s library and its .xmp sidecar.", "In its own .apxmp sidecar beside the photo, with the whole history; darktable’s files are never written."],
 ];
 
 const choose = [
   ["-0.8deg", "You need a tool Apertrust doesn’t have", "darktable has every one of its tools today. Apertrust brings them over one at a time, each checked before it lands."],
-  ["0.6deg", "You script your workflow", "darktable has Lua scripting and a collection of community scripts."],
+  ["0.6deg", "You script your workflow", "darktable has Lua scripting and a collection of community scripts today. Scripting in Apertrust comes later."],
   ["-0.5deg", "You know its interface by heart", "Years of muscle memory, its exact controls and shortcuts. Apertrust’s interface is its own and still changing."],
-  ["0.7deg", "You rely on its flexibility", "Reordering the processing, several instances of a tool, display-referred and legacy tools: Apertrust leaves these out on purpose."],
+  ["0.7deg", "You rely on its flexibility", "Reordering the processing, several copies of a tool, expert and legacy tools: Apertrust leaves these out on purpose."],
   ["-0.6deg", "You value a long-established community", "A thorough user manual, many translations, packages in most Linux distributions, and years of answers on its forums."],
   ["0.5deg", "You manage a large archive, or have no GPU", "darktable’s lighttable, tagging, map, printing and tethering, and a long-proven processor path. Apertrust needs a graphics card for usable speed."],
 ];
@@ -59,7 +59,7 @@ const choose = [
 // What Apertrust names on this site, with where to find it.
 const references = [
   ["darktable", "a free, open-source raw processor, GPL-3.0-or-later.", "https://www.darktable.org", "darktable.org"],
-  ["darktable 5.6.2", "the release Apertrust's tools are ported from and compared with.", "https://github.com/darktable-org/darktable/releases/tag/release-5.6.2", "its release notes"],
+  ["darktable's latest release", "the release Apertrust's tools are ported from and compared with.", "https://github.com/darktable-org/darktable/releases/latest", "its release notes"],
   ["darktable user manual", "how each of darktable's tools works.", "https://docs.darktable.org/usermanual/stable/en/", "docs.darktable.org"],
   ["raw.pixls.us", "raw samples from many cameras, shared by the pixls.us community, used in Apertrust's tests.", "https://raw.pixls.us", "raw.pixls.us"],
   ["rawler", "the raw decoder Apertrust reads raws with, part of dnglab, LGPL-2.1.", "https://github.com/dnglab/dnglab", "github.com/dnglab/dnglab"],
@@ -124,10 +124,10 @@ const visit = [
     <div class="head">
       <div class="stack" style="--gap: 14px">
         <p class="eyebrow">what Apertrust builds on</p>
-        <h2 class="h2">darktable's colour science, <i>written anew for the GPU</i></h2>
+        <h2 class="h2">darktable's colour science, <i>rewritten for the GPU</i></h2>
       </div>
       <p class="aside" style="max-width: 470px">
-        Each tool is written anew from darktable's source at a fixed release, 5.6.2, two tools'
+        Each tool is rewritten from darktable's source at its latest stable release, two tools'
         processing from its development version, and nothing of darktable is loaded or linked. What carries over is the knowledge in that source.
       </p>
     </div>
@@ -256,7 +256,7 @@ const visit = [
         <h2 class="h2">darktable's tools <i>in an editor of its own</i></h2>
       </div>
       <p class="aside" style="max-width: 470px">
-        Ported tools keep darktable's names and controls, so each one can be checked against
+        Ported tools keep darktable's processing and defaults, so each one can be checked against
         darktable. Around them, Apertrust is its own editor.
       </p>
     </div>

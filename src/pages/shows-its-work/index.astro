@@ -79,17 +79,17 @@ const proofs = [
           <div
             class="win"
             role="img"
-            aria-label="The History tab in the app's dark theme: steps 14 to 10, Tones, Colour balance, Crop, Rotate and perspective and Exposure, then the defaults and the Original, which is selected"
+            aria-label="The History tab in the app's dark theme: steps 13 to 9, Tones, Colour balance, Crop, Rotate and perspective and Exposure, then the defaults and the Original, which is selected"
           >
             <div class="hh" aria-hidden="true">History</div>
             <div class="day" aria-hidden="true">Today</div>
             <div aria-hidden="true">
-              <div class="r after"><span class="d"></span><span class="n">14</span><span>Tones <span class="c">Shadows ↑</span></span><span class="t">you · 17:58</span></div>
-              <div class="r after"><span class="d"></span><span class="n">13</span><span>Colour balance <span class="c">Vibrance ↑</span></span><span class="t">17:56</span></div>
-              <div class="r after"><span class="d"></span><span class="n">12</span><span>Crop <span class="c">3:2</span></span><span class="t">17:55</span></div>
-              <div class="r after"><span class="d"></span><span class="n">11</span><span>Rotate and perspective <span class="c">Rotation</span></span><span class="t">17:54</span></div>
-              <div class="r after"><span class="d"></span><span class="n">10</span><span>Exposure <span class="c">↑</span></span><span class="t">17:52</span></div>
-              <div class="r after"><span class="d"></span><span class="n">1–9</span><span>Defaults <span class="c">the tools every photo runs</span></span><span class="t"></span></div>
+              <div class="r after"><span class="d"></span><span class="n">13</span><span>Tones <span class="c">Shadows ↑</span></span><span class="t"></span></div>
+              <div class="r after"><span class="d"></span><span class="n">12</span><span>Colour balance <span class="c">Vibrance ↑</span></span><span class="t"></span></div>
+              <div class="r after"><span class="d"></span><span class="n">11</span><span>Crop <span class="c">4179 × 2786</span></span><span class="t"></span></div>
+              <div class="r after"><span class="d"></span><span class="n">10</span><span>Rotate and perspective <span class="c">Rotation ↓</span></span><span class="t"></span></div>
+              <div class="r after"><span class="d"></span><span class="n">9</span><span>Exposure <span class="c">↑</span></span><span class="t">Auto</span></div>
+              <div class="r after"><span class="d"></span><span class="n">1–8</span><span>Defaults <span class="c">8 tools every photo runs</span></span><span class="t"></span></div>
               <div class="r on"><span class="d"></span><span class="n">0</span><span>Original</span><span class="t"></span></div>
             </div>
           </div>
@@ -97,9 +97,9 @@ const proofs = [
         </div>
         <ul class="ticks" style="margin-top: 26px">
           <li><span>One line for each change, in words, with before and after in its tooltip.</span></li>
-          <li><span>Who made it: you, Auto or a preset.</span></li>
+          <li><span>Who made it and when, in its tooltip; a tag on the line when it wasn't you: Auto, a style or an assistant.</span></li>
           <li><span>Click a step to see the photo as it was; Shift-click to open its tool.</span></li>
-          <li><span>The eye on a step turns its tool off and on, keeping its values.</span></li>
+          <li><span>The switch on a step turns its tool off and on, keeping its values.</span></li>
           <li>
             <span
               >Saved beside the photo, so Undo and Redo still work when you open it again next
@@ -142,28 +142,25 @@ const proofs = [
           class="app dark-app"
           style="transform: rotate(-0.5deg)"
           role="img"
-          aria-label="Exposure's page after a pick: the Exposure slider at plus 0.55 EV, and Last pick reading L 41 percent to L 50 percent, plus 0.55 EV"
+          aria-label="Exposure's page after a pick: the Exposure slider at plus 0.55 EV"
         >
           <div class="ah" aria-hidden="true">Exposure</div>
           <div class="row" aria-hidden="true">
             <span>Exposure</span><svg width="100%" height="12" viewBox="0 0 120 12" preserveAspectRatio="none"><path d="M0 6 H120" stroke="#5A5A55" stroke-width="2"></path><path d="M60 6 H73" stroke="#E4E4E0" stroke-width="3"></path><path d="M69 1 L77 1 L73 7 Z" fill="#E4E4E0"></path></svg><span style="text-align: right">+0.55 EV</span>
           </div>
-          <div class="row" aria-hidden="true">
-            <span style="color: #a6a6a0">Last pick</span><span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; background: #5e534a"></span>L 41 % → <span style="width: 12px; height: 12px; background: #7c7066"></span>L 50 %</span><span style="text-align: right; color: #a6a6a0">+0.55 EV</span>
-          </div>
         </div>
         <p class="aside">
           <b style="font-weight: 500">Exposure's picker.</b> Draw a box on something that should be
           middle grey, or a lightness you choose, or match it to a reference kept from another
-          photo, and the Exposure slider moves to match. Last pick shows the area before and after,
-          and warns when pixels are clipped.
+          photo, and the Exposure slider moves to match. If the area has clipped pixels, or the
+          pick can't reach its target, a warning under the slider says so.
         </p>
         <p class="aside">
           <b style="font-weight: 500">It is the ordinary slider.</b> Keep going from where the pick left
-          it, or take it back with one Undo. White balance, Colour calibration, Colour balance and
-          AgX pick from the photo the same way.
+          it, or take it back with one Undo. White balance, Colour calibration, Colour balance,
+          Levels and Dynamic range pick from the photo the same way.
         </p>
-        <p class="note">The readout as the app draws it; the values are an example.</p>
+        <p class="note">The slider as the app draws it; the value is an example.</p>
       </div>
     </div>
   </section>

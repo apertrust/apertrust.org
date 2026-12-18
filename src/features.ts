@@ -21,14 +21,14 @@ export const features: Feature[] = [
     id: "light",
     title: "Light and tone",
     text: "Set the photo's brightness and shape its tones while it is still light, before anything is fitted to your screen.",
-    tools: ["Exposure", "Tones", "Tone equalizer", "Tone curve", "AgX"],
+    tools: ["Exposure", "Dynamic range", "Tones", "Tone equalizer", "Curves", "Levels"],
     shot: "Tones, its Shadows slider raised, on a sample photo",
   },
   {
     id: "colour",
     title: "Colour",
     text: "Neutralise the light the photo was taken in, then grade it.",
-    tools: ["White balance", "Colour calibration", "Colour balance", "Colour equalizer", "RGB primaries"],
+    tools: ["White balance", "Colour calibration", "Colour balance", "Colour equalizer", "Primaries"],
     shot: "Colour balance's wheels, grading a sample photo",
   },
   {
@@ -49,7 +49,7 @@ export const features: Feature[] = [
     id: "folders",
     title: "Folders and history",
     text: "Open a folder and start editing, with nothing to import first. Each photo's edit and its whole history sit in a small .apxmp file beside it.",
-    tools: ["Browser", "History", "Export"],
+    tools: ["Browser", "Collections", "Import", "History", "Styles", "Metadata", "Export"],
     shot: "The Browser's thumbnails beside the History tab, listing an edit's steps in words",
   },
 ];
