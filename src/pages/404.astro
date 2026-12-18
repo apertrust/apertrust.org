@@ -4,6 +4,9 @@ import "@fontsource-variable/fraunces/full-italic.css";
 import "@fontsource-variable/roboto-serif/opsz.css";
 import "@fontsource-variable/roboto-serif/opsz-italic.css";
 import "@fontsource/dm-mono/400.css";
+import "../styles/tokens.css";
+import Logo from "../components/Logo.astro";
+import { themeScript } from "../theme";
 ---
 
 <html lang="en-GB">
@@ -11,14 +14,16 @@ import "@fontsource/dm-mono/400.css";
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content="#F4EEE2" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#F4EEE2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#171411" media="(prefers-color-scheme: dark)" />
+    <script is:inline set:html={themeScript} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>Page not found · Apertrust</title>
   </head>
   <body>
     <main>
-      <img class="logo" src="/logo.svg" alt="Apertrust" width="298" height="70" />
+      <div class="logo" role="img" aria-label="Apertrust"><Logo /></div>
       <div class="message">
         <p class="code">404</p>
         <h1>Page not found</h1>
@@ -30,14 +35,6 @@ import "@fontsource/dm-mono/400.css";
 </html>
 
 <style>
-  :root {
-    --paper: #f4eee2;
-    --ink: #1e1a16;
-    --ink-soft: #5c5348;
-    --amber: #d66a20;
-    --amber-deep: #a15717;
-  }
-
   html,
   body {
     margin: 0;
@@ -61,7 +58,7 @@ import "@fontsource/dm-mono/400.css";
     text-align: center;
   }
 
-  .logo {
+  .logo :global(.mark svg) {
     width: min(440px, 82vw);
     height: auto;
   }

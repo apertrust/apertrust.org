@@ -496,6 +496,11 @@ const visit = [
   .header-file {
     margin: 6px 0 0;
     padding: 18px 20px;
+    /* A white page in both themes, so it keeps the light theme's ink. */
+    --ink: #1e1a16;
+    --ink-soft: #5c5348;
+    --ink-mid: #3f3830;
+    color: var(--ink);
     background: #fff;
     border: 1px solid #dccfb6;
     box-shadow: 0 12px 24px rgba(60, 40, 20, 0.12);

@@ -1,13 +1,16 @@
 ---
-// The header every Apertrust site shows: the logo, the main links and the source code
-// button, folding into a menu on narrow screens. The website draws it from its layout; the
-// Guide installs this repository and draws the same component at the top of its pages.
+// The header every Apertrust site shows: the logo, the main links, the theme button and the
+// source code button, the links folding into a menu on narrow screens. The website draws it
+// from its layout; the Guide installs this repository and draws the same component at the
+// top of its pages.
 //
-// Its colours and type are the website's tokens (src/styles/site.css, :root): --ink,
-// --paper, --amber, --amber-deep, --card, --line, --mono and --pad. A site that draws it
-// sets them, as the Guide does for its light and dark themes.
+// Its colours and type are the website's tokens, src/styles/tokens.css, which a site that
+// draws it loads too. The theme button switches every Apertrust site between light and
+// dark (src/theme.ts); it shows once the page's script has set the theme, so a page read
+// without scripts has none.
 import Logo from "./Logo.astro";
 import Icon from "./Icon.astro";
+import { themeCookie } from "../theme";
 
 export type Current = "features" | "download" | "shows" | "roots" | "community" | "changelog" | "blog" | "guide";
 
@@ -44,21 +47,57 @@ const repo = "https://github.com/apertrust/apertrust";
       ))
     }
   </nav>
-  <a class="gh" href={repo}><Icon name="code" size={16} />source code</a>
-  <details class="menu">
-    <summary aria-label={`Menu: ${nav.map((n) => n.label).join(", ")}, source code`}>menu</summary>
-    <nav aria-label="Main, menu">
-      {
-        nav.map((n) => (
-          <a href={n.href} aria-current={n.key === current ? "page" : undefined}>
-            {n.label}
-          </a>
-        ))
-      }
-      <a href={repo}>source code</a>
-    </nav>
-  </details>
+  <div class="end">
+    <button class="theme" type="button" aria-pressed="false" aria-label="Dark theme" title="Dark theme">
+      <span class="to-dark"><Icon name="moon" size={18} /></span>
+      <span class="to-light"><Icon name="sun" size={18} /></span>
+    </button>
+    <a class="gh" href={repo}><Icon name="code" size={16} />source code</a>
+    <details class="menu">
+      <summary aria-label={`Menu: ${nav.map((n) => n.label).join(", ")}, source code`}>menu</summary>
+      <nav aria-label="Main, menu">
+        {
+          nav.map((n) => (
+            <a href={n.href} aria-current={n.key === current ? "page" : undefined}>
+              {n.label}
+            </a>
+          ))
+        }
+        <a href={repo}>source code</a>
+      </nav>
+    </details>
+  </div>
 </header>
+
+<script is:inline define:vars={{ themeCookie }}>
+  // The theme button: the other theme, chosen for every Apertrust site, a cookie on
+  // apertrust.org when the page is there. Until one is chosen, the page follows the computer.
+  (function () {
+    var root = document.documentElement;
+    var host = location.hostname;
+    var domain = host === "apertrust.org" || host.endsWith(".apertrust.org") ? "; domain=apertrust.org" : "";
+    var sync = function () {
+      var dark = root.dataset.theme === "dark";
+      document.querySelectorAll(".site-header .theme").forEach(function (button) {
+        button.setAttribute("aria-pressed", String(dark));
+      });
+    };
+    document.querySelectorAll(".site-header .theme").forEach(function (button) {
+      button.addEventListener("click", function () {
+        var theme = root.dataset.theme === "dark" ? "light" : "dark";
+        root.dataset.theme = theme;
+        document.cookie = themeCookie + "=" + theme + "; path=/; max-age=31536000; samesite=lax" + domain;
+        sync();
+      });
+    });
+    matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function (event) {
+      if (new RegExp("(?:^|; )" + themeCookie + "=").test(document.cookie)) return;
+      root.dataset.theme = event.matches ? "dark" : "light";
+      sync();
+    });
+    sync();
+  })();
+</script>
 
 <style>
   .site-header {
@@ -103,6 +142,42 @@ const repo = "https://github.com/apertrust/apertrust";
     text-decoration-thickness: 2px;
     text-underline-offset: 6px;
     text-decoration-color: var(--amber);
+  }
+  .end {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .theme {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border: 0;
+    border-radius: 23px;
+    background: var(--paper-alt);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  :global(:root[data-theme]) .theme {
+    display: inline-flex;
+  }
+  .theme:hover {
+    color: var(--amber-deep);
+  }
+  .theme:focus-visible {
+    outline: 3px solid var(--amber);
+    outline-offset: 3px;
+  }
+  .theme span {
+    display: flex;
+  }
+  /* The theme it switches to: the moon on the light page, the sun on the dark. */
+  :global(:root[data-theme="dark"]) .to-dark,
+  :global(:root:not([data-theme="dark"])) .to-light {
+    display: none;
   }
   .gh {
     display: inline-flex;
@@ -182,6 +257,13 @@ const repo = "https://github.com/apertrust/apertrust";
     .nav,
     .gh {
       display: none;
+    }
+    .menu summary,
+    .theme {
+      height: 44px;
+    }
+    .theme {
+      width: 44px;
     }
     .menu {
       display: block;

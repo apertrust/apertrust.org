@@ -1,28 +1,7 @@
 /* The website's look: paper, ink and the slider marker's amber, set in Fraunces, DM Mono and
    Caveat, self-hosted. Pages share these classes; a page's own layout sits in its file. */
 
-:root {
-  --paper: #f4eee2;
-  --paper-alt: #ede4d3;
-  --card: #fbf8f1;
-  --ink: #1e1a16;
-  --ink-soft: #5c5348;
-  --ink-mid: #3f3830;
-  --amber: #d66a20;
-  --amber-deep: #a15717;
-  --button: #be5700;
-  --line: #cdbfa6;
-  --tape: rgba(205, 180, 140, 0.62);
-  --note: #f2c230;
-  /* Each section's sides, never under 64px, growing past the content's width so a wide
-     screen centres it; bands and the footer still reach the window's edges. Every use is
-     on a block as wide as the window, so 100% is the window's width. */
-  --max: 1312px;
-  --pad: max(64px, calc((100% - var(--max)) / 2));
-  --mono: "DM Mono", ui-monospace, monospace;
-  --hand: "Caveat", cursive;
-  --app: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-}
+/* The colours and measures are in tokens.css, shared with the Guide. */
 
 *,
 *::before,
@@ -195,6 +174,7 @@ p {
   display: inline-block;
   padding: 4px 12px;
   background: var(--note);
+  color: var(--on-note);
   font-family: var(--hand);
   font-weight: 700;
   font-size: 22px;
@@ -329,6 +309,10 @@ p {
   padding: 30px 28px 22px;
   transform: rotate(var(--rot, 0deg));
 }
+/* A card laid on a card: a step lighter in the dark, where shadows barely show. */
+.card .card {
+  background: var(--card-raised);
+}
 .card.flex {
   display: flex;
   flex-direction: column;
@@ -359,9 +343,14 @@ p {
   height: 40px;
   background: var(--tape);
 }
+/* A photo print: white in both themes, its caption in the light theme's ink. */
 .print {
   position: relative;
   background: #fff;
+  --ink: #1e1a16;
+  --ink-soft: #5c5348;
+  --ink-mid: #3f3830;
+  color: var(--ink);
   box-shadow: 0 18px 40px rgba(60, 40, 20, 0.18);
   transform: rotate(var(--rot, 0deg));
 }
@@ -707,14 +696,14 @@ p {
 .site-footer {
   margin-top: auto;
   background: #171411;
-  color: var(--paper);
+  color: #f4eee2;
   display: flex;
   flex-direction: column;
   gap: 32px;
   padding: 0 0 32px;
 }
 .site-footer a {
-  color: var(--paper);
+  color: #f4eee2;
 }
 .site-footer .strip {
   height: 34px;

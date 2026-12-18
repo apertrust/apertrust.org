@@ -8,11 +8,13 @@ import "@fontsource/dm-mono/400.css";
 import "@fontsource/dm-mono/500.css";
 import "@fontsource/caveat/500.css";
 import "@fontsource/caveat/700.css";
+import "../styles/tokens.css";
 import "../styles/site.css";
 import Logo from "../components/Logo.astro";
 import SiteHeader, { type Current } from "../components/SiteHeader.astro";
 import Todo from "../components/Todo.astro";
 import { discord } from "../links";
+import { themeScript } from "../theme";
 
 interface Props {
   title: string;
@@ -53,8 +55,10 @@ const repo = "https://github.com/apertrust/apertrust";
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content="#F4EEE2" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#F4EEE2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#171411" media="(prefers-color-scheme: dark)" />
+    <script is:inline set:html={themeScript} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="canonical" href={url} />
     <link rel="sitemap" href="/sitemap.xml" />

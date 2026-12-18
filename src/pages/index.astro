@@ -299,9 +299,9 @@ const groups = features.filter((f) => f.id !== "folders");
               ><span style="padding: 5px 12px">Masks</span>
             </div>
             <div class="sliders">
-              <span>Shadows lift</span><svg width="100%" height="12" viewBox="0 0 160 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 H160" stroke="#B5A486" stroke-width="1.5"></path><path d="M80 6 H104" stroke="#1E1A16" stroke-width="2.5"></path><rect x="100" y="2" width="8" height="8" fill="#1E1A16"></rect></svg><span class="mono val">+6.00 %</span>
-              <span>Highlights gain</span><svg width="100%" height="12" viewBox="0 0 160 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 H160" stroke="#B5A486" stroke-width="1.5"></path><path d="M66 6 H80" stroke="#1E1A16" stroke-width="2.5"></path><rect x="62" y="2" width="8" height="8" fill="#1E1A16"></rect></svg><span class="mono val">−3.00 %</span>
-              <span>Power</span><svg width="100%" height="12" viewBox="0 0 160 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 H160" stroke="#B5A486" stroke-width="1.5"></path><rect x="76" y="2" width="8" height="8" fill="#1E1A16"></rect></svg><span class="mono val">0.00 %</span>
+              <span>Shadows lift</span><svg width="100%" height="12" viewBox="0 0 160 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 H160" stroke="#B5A486" stroke-width="1.5"></path><path d="M80 6 H104" stroke="currentColor" stroke-width="2.5"></path><rect x="100" y="2" width="8" height="8" fill="currentColor"></rect></svg><span class="mono val">+6.00 %</span>
+              <span>Highlights gain</span><svg width="100%" height="12" viewBox="0 0 160 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 H160" stroke="#B5A486" stroke-width="1.5"></path><path d="M66 6 H80" stroke="currentColor" stroke-width="2.5"></path><rect x="62" y="2" width="8" height="8" fill="currentColor"></rect></svg><span class="mono val">−3.00 %</span>
+              <span>Power</span><svg width="100%" height="12" viewBox="0 0 160 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 H160" stroke="#B5A486" stroke-width="1.5"></path><rect x="76" y="2" width="8" height="8" fill="currentColor"></rect></svg><span class="mono val">0.00 %</span>
             </div>
           </div>
           <div class="card sticky hand" style="transform: rotate(2deg)">
@@ -397,7 +397,7 @@ const groups = features.filter((f) => f.id !== "folders");
     border-radius: 10px;
     white-space: nowrap;
     border: 1.5px dashed #8c7f6c;
-    color: #4a4238;
+    color: var(--ink-soft);
   }
   .shot {
     margin: 0;
@@ -588,6 +588,7 @@ const groups = features.filter((f) => f.id !== "folders");
   .stage-note {
     padding: 4px 10px 6px;
     background: var(--note);
+    color: var(--on-note);
     box-shadow: 0 6px 12px rgba(60, 40, 20, 0.18);
     font-size: 22px;
     line-height: 1;
@@ -601,6 +602,7 @@ const groups = features.filter((f) => f.id !== "folders");
     width: 170px;
     padding: 12px 14px;
     background: var(--note);
+    color: var(--on-note);
     box-shadow: 0 10px 20px rgba(60, 40, 20, 0.2);
     font-size: 24px;
     line-height: 1.05;
