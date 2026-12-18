@@ -16,13 +16,9 @@ interface Props {
   current?: Current;
   /** Where the website's pages are: "" on the website itself, "https://apertrust.org" elsewhere. */
   origin?: string;
-  /** Where the logo leads: the website's home page unless a site names its own. */
-  home?: string;
-  /** The logo link's name for a screen reader. */
-  homeLabel?: string;
 }
 
-const { current, origin = "", home = `${origin}/`, homeLabel = "Apertrust, home" } = Astro.props;
+const { current, origin = "" } = Astro.props;
 
 const nav: { key: Current; href: string; label: string }[] = [
   { key: "features", href: `${origin}/features/`, label: "features" },
@@ -38,7 +34,7 @@ const repo = "https://github.com/apertrust/apertrust";
 ---
 
 <header class="site-header">
-  <a class="logo" href={home} aria-label={homeLabel}><Logo /><slot name="title" /></a>
+  <a class="logo" href={`${origin}/`} aria-label="Apertrust, home"><Logo /></a>
   <nav class="nav" aria-label="Main">
     {
       nav.map((n) => (
@@ -86,7 +82,6 @@ const repo = "https://github.com/apertrust/apertrust";
   }
   .logo {
     display: flex;
-    align-items: baseline;
     text-decoration: none;
   }
   .logo:hover {
