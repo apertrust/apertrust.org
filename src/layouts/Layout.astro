@@ -10,10 +10,8 @@ import "@fontsource/caveat/500.css";
 import "@fontsource/caveat/700.css";
 import "../styles/tokens.css";
 import "../styles/site.css";
-import Logo from "../components/Logo.astro";
 import SiteHeader, { type Current } from "../components/SiteHeader.astro";
-import Todo from "../components/Todo.astro";
-import { discord } from "../links";
+import SiteFooter from "../components/SiteFooter.astro";
 import { themeScript } from "../theme";
 
 interface Props {
@@ -44,8 +42,6 @@ const url = new URL(path, Astro.site).href;
 const imageUrl = new URL(image, Astro.site).href;
 const fullTitle = path === "/" ? title : `${title} · Apertrust`;
 
-const releases = "https://github.com/apertrust/apertrust/releases";
-const repo = "https://github.com/apertrust/apertrust";
 ---
 
 <!doctype html>
@@ -85,77 +81,7 @@ const repo = "https://github.com/apertrust/apertrust";
       <slot />
     </main>
 
-    <footer class="site-footer">
-      <div class="strip" aria-hidden="true">
-        <span>APERTRUST  1</span><span>▸ 2A</span><span>APERTRUST  3</span><span>▸ 4A</span><span
-          >APERTRUST  5</span
-        ><span>▸ 6A</span><span>APERTRUST  7</span><span>▸ 8A</span><span>APERTRUST  9</span><span
-          >▸ 10A</span
-        ><span>APERTRUST  11</span><span>▸ 12A</span>
-      </div>
-      <div class="cols">
-        <div class="about">
-          <span role="img" aria-label="Apertrust" style="display: flex"
-            ><Logo size="footer" light /></span
-          >
-          <span
-            >Free software under GPL-3.0-or-later. Its colour science comes from darktable, with
-            thanks to darktable's developers: <a href="/roots/">our roots</a>.</span
-          >
-        </div>
-        <nav aria-label="Project">
-          <span class="foot-title">project</span>
-          <a href="/download/">download</a>
-          <a href="/shows-its-work/">shows its work</a>
-          <a href="/roots/">our roots</a>
-          <a href="/scene-referred/">scene-referred editing</a>
-          <a href="/community/">help and community</a>
-          <a href="https://guide.apertrust.org">the Apertrust Guide</a>
-          <a href="/changelog/">changelog</a>
-          <a href="/blog/">blog</a>
-          <a href={repo}>source code</a>
-        </nav>
-        <nav aria-label="Community">
-          <span class="foot-title">community</span>
-          {
-            discord ? (
-              <a href={discord}>Discord</a>
-            ) : (
-              <span class="todo-link">
-                Discord <Todo>(invite link to add)</Todo>
-              </span>
-            )
-          }
-          <a href="https://github.com/apertrust/apertrust/discussions">GitHub Discussions</a>
-          <a href="https://discuss.pixls.us/">the pixls.us thread</a>
-        </nav>
-        <nav aria-label="Contributing">
-          <span class="foot-title">contributing</span>
-          <a href="https://github.com/apertrust/apertrust/blob/main/CONTRIBUTING.md"
-            >how to contribute</a
-          >
-          <a href="https://github.com/apertrust/apertrust/blob/main/AI_POLICY.md">the AI policy</a>
-          <a href="https://github.com/apertrust/apertrust/blob/main/CODE_OF_CONDUCT.md"
-            >code of conduct</a
-          >
-        </nav>
-      </div>
-      <div class="legal">
-        {
-          photo && (
-            <span>
-              Photo: jeremyrh, “
-              <a href="https://discuss.pixls.us/t/sunset-problem-can-i-get-the-best-of-both-worlds/54944">
-                Sunset problem – can I get the best of both worlds?
-              </a>
-              ”, Play Raw on discuss.pixls.us,{" "}
-              <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
-            </span>
-          )
-        }
-        <span>apertrust.org · site text and images CC BY-SA 4.0</span>
-      </div>
-    </footer>
+    <SiteFooter photo={photo} />
     <script is:inline>
       // A copy button on every command, shown on hover or focus: the command's text, as the
       // page shows it, copied in one click. Without scripts the commands stay plain text.

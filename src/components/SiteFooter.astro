@@ -1,0 +1,199 @@
+---
+// The footer every Apertrust site shows: the film strip, the project's links and the
+// licence. The website draws it from its layout; the Guide installs this repository and
+// draws the same component at the foot of its pages.
+//
+// It is dark in both themes, its colours written here; its measures and type are the
+// website's tokens, src/styles/tokens.css, which a site that draws it loads too.
+import Logo from "./Logo.astro";
+import Todo from "./Todo.astro";
+import { discord } from "../links";
+
+interface Props {
+  /** Where the website's pages are: "" on the website itself, "https://apertrust.org" elsewhere. */
+  origin?: string;
+  /** Thank darktable's developers beside the licence. The Guide, about Apertrust alone, leaves it out. */
+  credit?: boolean;
+  /** The page shows the sunset photo, so the footer credits it. */
+  photo?: boolean;
+}
+
+const { origin = "", credit = true, photo = false } = Astro.props;
+
+const repo = "https://github.com/apertrust/apertrust";
+---
+
+<footer class="site-footer">
+  <div class="strip" aria-hidden="true">
+    <span>APERTRUST  1</span><span>▸ 2A</span><span>APERTRUST  3</span><span>▸ 4A</span><span
+      >APERTRUST  5</span
+    ><span>▸ 6A</span><span>APERTRUST  7</span><span>▸ 8A</span><span>APERTRUST  9</span><span
+      >▸ 10A</span
+    ><span>APERTRUST  11</span><span>▸ 12A</span>
+  </div>
+  <div class="cols">
+    <div class="about">
+      <span role="img" aria-label="Apertrust" style="display: flex"><Logo size="footer" light /></span>
+      {
+        credit ? (
+          <span>
+            Free software under GPL-3.0-or-later. Its colour science comes from darktable, with thanks
+            to darktable's developers: <a href={`${origin}/roots/`}>our roots</a>.
+          </span>
+        ) : (
+          <span>Free software under GPL-3.0-or-later.</span>
+        )
+      }
+    </div>
+    <nav aria-label="Project">
+      <span class="foot-title">project</span>
+      <a href={`${origin}/download/`}>download</a>
+      <a href={`${origin}/shows-its-work/`}>shows its work</a>
+      <a href={`${origin}/roots/`}>our roots</a>
+      <a href={`${origin}/scene-referred/`}>scene-referred editing</a>
+      <a href={`${origin}/community/`}>help and community</a>
+      <a href="https://guide.apertrust.org">the Apertrust Guide</a>
+      <a href={`${origin}/changelog/`}>changelog</a>
+      <a href={`${origin}/blog/`}>blog</a>
+      <a href={repo}>source code</a>
+    </nav>
+    <nav aria-label="Community">
+      <span class="foot-title">community</span>
+      {
+        discord ? (
+          <a href={discord}>Discord</a>
+        ) : (
+          <span class="todo-link">
+            Discord <Todo>(invite link to add)</Todo>
+          </span>
+        )
+      }
+      <a href="https://github.com/apertrust/apertrust/discussions">GitHub Discussions</a>
+      <a href="https://discuss.pixls.us/">the pixls.us thread</a>
+    </nav>
+    <nav aria-label="Contributing">
+      <span class="foot-title">contributing</span>
+      <a href={`${repo}/blob/main/CONTRIBUTING.md`}>how to contribute</a>
+      <a href={`${repo}/blob/main/AI_POLICY.md`}>the AI policy</a>
+      <a href={`${repo}/blob/main/CODE_OF_CONDUCT.md`}>code of conduct</a>
+    </nav>
+  </div>
+  <div class="legal">
+    {
+      photo && (
+        <span>
+          Photo: jeremyrh, “
+          <a href="https://discuss.pixls.us/t/sunset-problem-can-i-get-the-best-of-both-worlds/54944">
+            Sunset problem – can I get the best of both worlds?
+          </a>
+          ”, Play Raw on discuss.pixls.us,{" "}
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+        </span>
+      )
+    }
+    <span>apertrust.org · site text and images CC BY-SA 4.0</span>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: auto;
+    background: #171411;
+    color: #f4eee2;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding: 0 0 32px;
+    font-family: "Fraunces Variable", "Roboto Serif Variable", Georgia, serif;
+    line-height: 1.5;
+  }
+  .site-footer a {
+    color: #f4eee2;
+  }
+  .strip {
+    height: 34px;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding: 0 var(--pad);
+    border-bottom: 1px solid #3a332c;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: #e8a13a;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .cols {
+    padding: 0 var(--pad);
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1.3fr;
+    gap: 32px;
+  }
+  nav {
+    display: flex;
+    flex-direction: column;
+    font-family: var(--mono);
+    font-size: 14px;
+  }
+  nav a,
+  nav .todo-link {
+    min-height: 34px;
+    display: flex;
+    align-items: center;
+  }
+  .foot-title {
+    color: #bfb3a0;
+    min-height: 34px;
+    display: flex;
+    align-items: center;
+  }
+  .about {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    font-size: 16px;
+    color: #d9cfbf;
+    max-width: 420px;
+  }
+  .legal {
+    padding: 0 var(--pad);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1.5;
+    color: #bfb3a0;
+  }
+  .legal a {
+    color: #d9cfbf;
+  }
+
+  @media (max-width: 1100px) {
+    .cols {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .cols {
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .cols > .about {
+      grid-column: 1 / -1;
+    }
+    nav {
+      font-size: 13px;
+    }
+    nav a {
+      min-height: 40px;
+    }
+    .strip {
+      height: 30px;
+      gap: 22px;
+      font-size: 11px;
+    }
+  }
+</style>

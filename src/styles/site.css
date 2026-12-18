@@ -692,78 +692,7 @@ p {
   background: #a9a9a1;
 }
 
-/* Footer */
-.site-footer {
-  margin-top: auto;
-  background: #171411;
-  color: #f4eee2;
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-  padding: 0 0 32px;
-}
-.site-footer a {
-  color: #f4eee2;
-}
-.site-footer .strip {
-  height: 34px;
-  display: flex;
-  align-items: center;
-  gap: 28px;
-  padding: 0 var(--pad);
-  border-bottom: 1px solid #3a332c;
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  color: #e8a13a;
-  white-space: nowrap;
-  overflow: hidden;
-}
-.site-footer .cols {
-  padding: 0 var(--pad);
-  display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr 1.3fr;
-  gap: 32px;
-}
-.site-footer nav {
-  display: flex;
-  flex-direction: column;
-  font-family: var(--mono);
-  font-size: 14px;
-}
-.site-footer nav a,
-.site-footer nav .todo-link {
-  min-height: 34px;
-  display: flex;
-  align-items: center;
-}
-.site-footer nav .foot-title {
-  color: #bfb3a0;
-  min-height: 34px;
-  display: flex;
-  align-items: center;
-}
-.site-footer .about {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  font-size: 16px;
-  color: #d9cfbf;
-  max-width: 420px;
-}
-.site-footer .legal {
-  padding: 0 var(--pad);
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  font-family: var(--mono);
-  font-size: 12px;
-  line-height: 1.5;
-  color: #bfb3a0;
-}
-.site-footer .legal a {
-  color: #d9cfbf;
-}
+/* The footer is src/components/SiteFooter.astro, with its styles. */
 .todo-link .todo {
   font-size: 18px;
   padding: 1px 8px;
@@ -797,9 +726,6 @@ p {
   .grid3,
   .grid4 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .site-footer .cols {
-    grid-template-columns: 1fr 1fr;
   }
 }
 
@@ -868,24 +794,6 @@ p {
   }
   .card {
     padding: 24px 20px 14px;
-  }
-  .site-footer .cols {
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-  }
-  .site-footer .cols > .about {
-    grid-column: 1 / -1;
-  }
-  .site-footer nav {
-    font-size: 13px;
-  }
-  .site-footer nav a {
-    min-height: 40px;
-  }
-  .site-footer .strip {
-    height: 30px;
-    gap: 22px;
-    font-size: 11px;
   }
   .todo {
     font-size: 20px;
