@@ -150,9 +150,7 @@ const proofs = [
             <span>Exposure</span><span>+0.55 EV</span>
             <span class="track"
               ><span class="fill" style="left: 50%; width: 6.875%"></span
-              ><svg class="mark" style="left: 56.875%" width="10" height="9" viewBox="0 0 10 9"
-                ><path d="M5 0 10 9H0Z" fill="#C3C3C3"></path></svg
-              ></span
+              ><span class="mark" style="left: 56.875%"></span></span
             >
           </div>
         </div>
@@ -353,10 +351,15 @@ const proofs = [
     bottom: 0;
     background: #8c8c8c;
   }
+  /* The square marker, the app's default, with a gap of the panel's colour either side. */
   .dark-app .mark {
     position: absolute;
-    top: -2px;
-    display: block;
+    top: -2.75px;
+    width: 8.5px;
+    height: 9.5px;
+    border-radius: 2px;
+    background: #c3c3c3;
+    box-shadow: 0 0 0 1.5px #2d2d2d;
     transform: translateX(-50%);
   }
   .proof {
