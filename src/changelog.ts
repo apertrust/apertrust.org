@@ -31,6 +31,6 @@ export async function latest(): Promise<Release | undefined> {
   return (await releases()).find((r) => !r.entry.data.sample);
 }
 
-/** A release's files, where its notes give its build number. */
+/** A release's files, from its version; a sample note has none. */
 export const filesOf = (r: Release): Downloads | undefined =>
-  r.entry.data.build ? downloads(r.version, r.entry.data.build) : undefined;
+  r.entry.data.sample ? undefined : downloads(r.version);

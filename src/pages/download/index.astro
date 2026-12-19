@@ -4,8 +4,8 @@ import { latest, filesOf } from "../../changelog";
 
 const releases = "https://github.com/apertrust/apertrust/releases";
 
-// The newest release's files, by their exact names, from its notes' build number
-// (src/downloads.ts). Without one, every link leads to the releases page.
+// The newest release's files, by their exact names, from its version (src/downloads.ts).
+// With no release yet, every link leads to the releases page.
 const release = await latest();
 const files = release && filesOf(release);
 const page = files?.page ?? releases;

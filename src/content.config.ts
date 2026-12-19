@@ -14,9 +14,6 @@ const changelog = defineCollection({
   schema: z.object({
     /** A note there only to show the changelog's layout: never the latest release. */
     sample: z.boolean().default(false),
-    /** The release's build number, the count of commits in its files' names (0.1.0+615 is
-     * 615): with it, the notes and the download page link each file (src/downloads.ts). */
-    build: z.number().int().positive().optional(),
   }),
 });
 
