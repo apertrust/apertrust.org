@@ -33,7 +33,7 @@ const took = [
 
 const differs = [
   ["Where it runs", "On the processor, with OpenCL to use a graphics card where one is set up.", "On the graphics card throughout, every intermediate image kept there; on a software GPU, much more slowly, where there is none."],
-  ["The interface", "Its own, refined over many years, with many tools and many ways of working.", "A new one: one editing view, one tool for each job, each tool’s depth inside it."],
+  ["The interface", "Its own, refined over many years, with many tools and many ways of working.", "A new one: one editing view, and tools for different ways of working, each saying what it is for and when to use it."],
   ["The tools", "Every one, legacy and display-referred ones included.", "darktable’s current tools for scene-referred editing, without its deprecated ones, some joined into one, as its tone mappers are in Dynamic range, and tools of Apertrust’s own design beside them, such as Tones."],
   ["Processing order", "Can be reordered.", "darktable’s order, kept fixed, so the order you work in never changes the result."],
   ["The edit", "In darktable’s library and its .xmp sidecar.", "In its own .apxmp sidecar beside the photo, with the whole history; darktable’s files are never written."],
@@ -275,7 +275,8 @@ const visit = [
       <div class="stack either" style="--gap: 10px">
         <h3 class="h3">Apertrust may suit you if…</h3>
         <p class="small" style="font-size: 17px; line-height: 1.6">
-          you want one editing view, one tool for each job and every change in words.
+          you want one editing view, tools that say what they are for and when to use them, and
+          every change in words.
         </p>
       </div>
       <div class="stack either" style="--gap: 10px">
