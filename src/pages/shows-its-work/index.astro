@@ -145,8 +145,15 @@ const proofs = [
           aria-label="Exposure's page after a pick: the Exposure slider at plus 0.55 EV"
         >
           <div class="ah" aria-hidden="true">Exposure</div>
+          <!-- +0.55 EV on the slider's −4 to +4 EV: filled from zero, the middle, to 56.875%. -->
           <div class="row" aria-hidden="true">
-            <span>Exposure</span><svg width="100%" height="12" viewBox="0 0 120 12" preserveAspectRatio="none"><path d="M0 6 H120" stroke="#5A5A55" stroke-width="2"></path><path d="M60 6 H73" stroke="#E4E4E0" stroke-width="3"></path><path d="M69 1 L77 1 L73 7 Z" fill="#E4E4E0"></path></svg><span style="text-align: right">+0.55 EV</span>
+            <span>Exposure</span><span>+0.55 EV</span>
+            <span class="track"
+              ><span class="fill" style="left: 50%; width: 6.875%"></span
+              ><svg class="mark" style="left: 56.875%" width="10" height="9" viewBox="0 0 10 9"
+                ><path d="M5 0 10 9H0Z" fill="#C3C3C3"></path></svg
+              ></span
+            >
           </div>
         </div>
         <p class="aside">
@@ -309,9 +316,10 @@ const proofs = [
     bottom: auto;
     padding: 1px 6px;
   }
+  /* The app's dark theme: its panel, text and slider colours. */
   .dark-app {
-    background: #232322;
-    color: #e4e4e0;
+    background: #2d2d2d;
+    color: #c3c3c3;
     border-radius: 6px;
     box-shadow: 0 14px 30px rgba(60, 40, 20, 0.18);
     padding: 8px 0 10px;
@@ -323,17 +331,33 @@ const proofs = [
     padding: 0 14px;
     font-size: 13px;
     font-weight: 500;
-    color: #f2f2ee;
-    border-bottom: 1px solid #111110;
+    color: #e6e6e6;
+    border-bottom: 1px solid #191919;
   }
   .dark-app .row {
     display: grid;
-    grid-template-columns: 120px 1fr 78px;
-    gap: 12px;
-    align-items: center;
-    min-height: 32px;
-    padding: 0 14px;
+    grid-template-columns: 1fr auto;
+    row-gap: 7px;
+    padding: 10px 14px 6px;
     font-size: 13px;
+  }
+  .dark-app .track {
+    grid-column: 1 / -1;
+    position: relative;
+    height: 4px;
+    background: #4a4a4a;
+  }
+  .dark-app .fill {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    background: #8c8c8c;
+  }
+  .dark-app .mark {
+    position: absolute;
+    top: -2px;
+    display: block;
+    transform: translateX(-50%);
   }
   .proof {
     margin-top: auto;
@@ -359,10 +383,6 @@ const proofs = [
     }
     .photo-print figcaption {
       font-size: 10.5px;
-    }
-    .dark-app .row {
-      grid-template-columns: 76px 1fr 66px;
-      gap: 8px;
     }
     .clicked {
       position: static;
