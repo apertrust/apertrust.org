@@ -4,11 +4,9 @@ import Shot from "../components/Shot.astro";
 import { features } from "../features";
 import Credit from "../components/Credit.astro";
 import Todo from "../components/Todo.astro";
-import { latest, stage } from "../changelog";
+import { latest } from "../changelog";
 
 const release = await latest();
-// The sticky note on an alpha or a beta; a release proper has none.
-const early = release && stage(release.version);
 
 // The groups of tools but the last, folders and history, which the section's text says.
 const groups = features.filter((f) => f.id !== "folders");
@@ -38,7 +36,6 @@ const groups = features.filter((f) => f.id !== "folders");
               <a class="btn2" href="/changelog/">What's new →</a>
             )
           }
-          {early && <span class="stage-note hand">{early === "alpha" ? "early alpha!" : "beta!"}</span>}
         </div>
         <p class="note">macOS, Windows, Linux · free, no account</p>
       </div>
@@ -435,16 +432,6 @@ const groups = features.filter((f) => f.id !== "folders");
   .val {
     font-size: 12px;
     text-align: right;
-  }
-  .stage-note {
-    padding: 4px 10px 6px;
-    background: var(--note);
-    color: var(--on-note);
-    box-shadow: 0 6px 12px rgba(60, 40, 20, 0.18);
-    font-size: 22px;
-    line-height: 1;
-    white-space: nowrap;
-    transform: rotate(-4deg);
   }
   .sticky {
     position: absolute;
