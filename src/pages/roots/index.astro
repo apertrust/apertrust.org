@@ -477,7 +477,10 @@ const visit = [
     position: relative;
     padding: 30px 32px 30px 76px;
     background: var(--card);
-    background-image: repeating-linear-gradient(transparent 0, transparent 43px, #d7e3ee 43px, #d7e3ee 44px);
+    /* A notebook's lines: one 44 px strip repeated, so every gap is the text's line height and
+       a line sits under each line of text. */
+    background-image: linear-gradient(transparent 43px, #d7e3ee 43px);
+    background-size: 100% 44px;
     background-position: 0 74px;
     box-shadow: 0 16px 34px rgba(60, 40, 20, 0.16);
     transform: rotate(1deg);
@@ -620,6 +623,8 @@ const visit = [
     }
     .thanks {
       padding: 24px 20px 24px 56px;
+      background-size: 100% 38px;
+      background-position: 0 67px;
     }
     .thanks .margin-line {
       left: 40px;
