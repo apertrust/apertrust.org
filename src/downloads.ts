@@ -75,3 +75,26 @@ export function downloads(version: string, build: number): Downloads {
     ],
   };
 }
+
+/** The release's checksums, read from its SHA256SUMS when the site is built: a plain download
+ * of the file, once a build, never GitHub's API. Before the release is published, or offline,
+ * there is none, and the notes list the files without them. */
+export async function checksums(d: Downloads): Promise<{ name: string; sha256: string }[]> {
+  let text: string;
+  try {
+    const response = await fetch(d.sums, { signal: AbortSignal.timeout(15000) });
+    if (!response.ok) return [];
+    text = await response.text();
+  } catch {
+    return [];
+  }
+  const sums = new Map<string, string>();
+  for (const line of text.split("\n")) {
+    const m = line.match(/^([0-9a-f]{64})\s+\*?(\S+)\s*$/);
+    if (m) sums.set(m[2], m[1]);
+  }
+  return d.platforms
+    .flatMap((p) => p.files)
+    .filter((f) => sums.has(f.name))
+    .map((f) => ({ name: f.name, sha256: sums.get(f.name)! }));
+}

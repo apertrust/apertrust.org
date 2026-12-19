@@ -1,13 +1,14 @@
 ---
-// A release's files, each linked by its exact name, with the checksums and the release's page
-// on GitHub (src/downloads.ts).
-import type { Downloads } from "../downloads";
+// A release's files, each linked by its exact name, and, as darktable's release notes give them,
+// each file's SHA-256 as sha256sum prints it, once the release is published (src/downloads.ts).
+import { checksums, type Downloads } from "../downloads";
 
 interface Props {
   version: string;
   files: Downloads;
 }
 const { version, files } = Astro.props;
+const sums = await checksums(files);
 ---
 
 <section class="release-files" aria-label={`Download ${version}`}>
@@ -31,6 +32,14 @@ const { version, files } = Astro.props;
       ))
     }
   </dl>
+  {
+    sums.length > 0 && (
+      <>
+        <h3>Checksums</h3>
+        <pre class="sums">{sums.map((s) => `${s.sha256}  ${s.name}`).join("\n")}</pre>
+      </>
+    )
+  }
   <p class="links">
     <a href={files.sums}>SHA256SUMS</a>
     <span class="sep"> · </span>
@@ -65,6 +74,21 @@ const { version, files } = Astro.props;
   }
   .sep {
     color: var(--ink-soft);
+  }
+  h3 {
+    margin: 18px 0 8px;
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .sums {
+    margin: 0;
+    padding: 12px 14px;
+    overflow-x: auto;
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1.6;
+    background: var(--paper-alt);
+    border-radius: 6px;
   }
   .links {
     margin: 16px 0 0;
