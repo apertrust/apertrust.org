@@ -11,10 +11,10 @@ const toc = [
 ];
 
 const notice = [
-  ["-0.8deg", "Highlights hold", "Push exposure as far as a photo needs: nothing turns flat white halfway through the edit. Bright clouds, skin in sunlight and lamps keep their shape until the fit."],
-  ["0.6deg", "Exposure works like your camera’s", "Exposure is in stops. +1 EV doubles the light, as opening up a stop would, and the whole picture answers the way the scene would, highlights included."],
-  ["-0.4deg", "Colours stay natural when pushed", "Colour is fitted to the screen together with the light, so a bright, saturated sky or a stage light stays a colour instead of a flat, clipped patch."],
-  ["0.7deg", "The order you work in doesn’t matter", "Every tool has its own place in the processing, the same in every edit. Brighten first or grade first: the result is the same."],
+  ["-0.8deg", "Highlights hold", "Push exposure as far as a photo needs: nothing turns flat white halfway through the edit."],
+  ["0.6deg", "Exposure works like your camera’s", "Exposure is in stops: +1 EV doubles the light, as opening up a stop would."],
+  ["-0.4deg", "Colours stay natural when pushed", "A bright, saturated sky stays a colour instead of a flat, clipped patch."],
+  ["0.7deg", "The order you work in doesn’t matter", "Every tool has its own place in the processing: brighten first or grade first, the result is the same."],
 ];
 
 const stages = [
@@ -25,12 +25,12 @@ const stages = [
 ];
 
 const questions = [
-  ["Do I have to set anything up?", "No. Every photo opens scene-referred, with a tone mapper already fitting it to your screen, so you start from a good picture. You only meet the tone mapper when you want a different look from it."],
-  ["Is this something new?", "No. Film and cinema colour work have long kept the scene’s light until the end, and darktable makes scene-referred editing the heart of its default workflow. Apertrust builds on that work."],
-  ["What about highlights my camera clipped?", "Light the sensor never recorded is gone. Highlight reconstruction rebuilds what it can, right at the start. From there on, Exposure and most tools before the tone mapper keep the light above white."],
-  ["What does “no ceiling” mean?", "That a value has no upper limit. A glint on water can be a hundred times brighter than middle grey and still be a number Apertrust can work with, until the fit."],
-  ["Can I still make a bold, contrasty look?", "Yes. Contrast, curves, colour grading and the tone mapper’s own settings are all there for it. Scene-referred is about how the photo is held, not about a flat or neutral style."],
-  ["Why do grain and vignetting come after the fit?", "Because their job is how the final picture looks, not how the light behaved. They work on the picture you see, and the light underneath is untouched."],
+  ["Do I have to set anything up?", "No. Every photo opens this way, with a tone mapper already fitting it to your screen."],
+  ["Is this something new?", "No. Film and cinema have long kept the scene’s light until the end, and darktable makes it the heart of its default workflow."],
+  ["What about highlights my camera clipped?", "Light the sensor never recorded is gone; Highlight reconstruction rebuilds what it can, right at the start."],
+  ["What does “no ceiling” mean?", "That a value has no upper limit: a glint a hundred times brighter than middle grey is still a number to work with."],
+  ["Can I still make a bold, contrasty look?", "Yes. Scene-referred is about how the photo is held, not a flat or neutral style."],
+  ["Why do grain and vignetting come after the fit?", "Because their job is how the final picture looks, so they work on the picture you see."],
 ];
 
 const rows = [
@@ -73,14 +73,11 @@ const rows = [
           Edit the light, <i>and fit it to the screen last</i>
         </h1>
         <p class="lead">
-          Your raw file is a record
-          of light: how much of it reached each part of the sensor. Apertrust keeps the photo that
-          way while you edit, as light, and turns it into a picture for your screen only at the very
-          end.
+          Your raw file is a record of light. Apertrust keeps the photo that way while you edit, and
+          turns it into a picture for your screen only at the very end.
         </p>
         <p style="font-size: 18px; color: var(--ink-mid)">
-          There is nothing to learn before you start: every photo opens this way. This page is for
-          the day you wonder why the highlights behave so well.
+          There is nothing to learn before you start: every photo opens this way.
         </p>
       </div>
       <div class="tocwrap">
@@ -121,9 +118,8 @@ const rows = [
           <span class="hand cutnote" style="left: 64%">cut here →</span>
         </div>
         <p style="font-size: 17px; line-height: 1.5">
-          The numbers run from black to the screen's white, and stop there. Brighten a sky and
-          everything past white becomes the same flat white. Darken it again later and it comes back
-          as flat grey: the edit has already thrown the detail away.
+          The numbers stop at the screen's white. Brighten a sky and everything past white becomes
+          flat white; darken it later and it comes back flat grey.
         </p>
       </article>
       <article class="card flex dashed" style="--rot: 0.6deg; gap: 14px; padding: 30px 32px 28px">
@@ -141,9 +137,8 @@ const rows = [
           <span class="hand cutnote" style="left: 78%">keeps going →</span>
         </div>
         <p style="font-size: 17px; line-height: 1.5">
-          The numbers follow the light in the scene: twice the light, twice the number. There is no
-          white to run into. A sunlit cloud can be many times brighter than middle grey and still
-          keep every shade. White only appears at the end, when the light is fitted to a screen.
+          The numbers follow the light: twice the light, twice the number. There is no white to run
+          into until the light is fitted to a screen at the end.
         </p>
       </article>
     </div>
@@ -160,9 +155,8 @@ const rows = [
         <h2 class="h2">Everything the scene held, <i>fitted at the end</i></h2>
       </div>
       <p class="aside">
-        A real scene holds far more light than any screen can show, from deep shadow to the sun.
-        Apertrust keeps all of it while you edit. One step at the end, the tone mapper, presses it
-        into your screen's range.
+        A scene holds far more light than a screen can show. Apertrust keeps all of it while you
+        edit, and the tone mapper presses it into your screen's range at the end.
       </p>
     </div>
     <figure class="card light" style="margin: 0">
@@ -221,15 +215,15 @@ const rows = [
     <div class="grid3" style="--gap: 40px">
       <div class="col" style="border-top-color: #b5a486">
         <span class="handnote" style="font-size: 34px; line-height: 1">1 · recorded</span>
-        <span class="aside">The raw is the light the sensor caught. The first tools turn it into colour, white balance and highlight reconstruction among them, and it is still light.</span>
+        <span class="aside">The first tools turn the sensor's light into colour, and it is still light.</span>
       </div>
       <div class="col" style="border-top-color: #b5a486">
         <span class="handnote" style="font-size: 34px; line-height: 1">2 · edited</span>
-        <span class="aside">Exposure, colour, contrast and tone work on that light, before anything is cut. This is where most of your editing happens.</span>
+        <span class="aside">Most of your editing works on that light, before anything is cut.</span>
       </div>
       <div class="col" style="border-top-color: #b5a486">
         <span class="handnote" style="font-size: 34px; line-height: 1">3 · fitted</span>
-        <span class="aside">A tone mapper fits the light to the screen: midtones keep their place, highlights roll gently into white. Dynamic range holds the tone mappers, Sigmoid and AgX; an edit uses one, and a new photo starts with AgX.</span>
+        <span class="aside">Dynamic range fits the light to the screen, highlights rolling gently into white.</span>
       </div>
     </div>
   </section>
@@ -240,11 +234,7 @@ const rows = [
         <p class="eyebrow">3 · push, then pull back</p>
         <h2 class="h2">The same edit, <i>two different skies</i></h2>
       </div>
-      <p class="aside">
-        Brighten a photo by two stops, then take the two stops back. Held as a picture, the sky's
-        brightest light is cut at the first step and comes back flat grey. Held as light, it was
-        there all along.
-      </p>
+      <p class="aside">Brighten a photo by two stops, then take them back.</p>
     </div>
     <div class="stack" style="--gap: 30px">
       {
@@ -300,9 +290,8 @@ const rows = [
         <h2 class="h2">Light comes first, <i>and the look at the end</i></h2>
       </div>
       <p class="aside">
-        Tools that model light work before the fit; effects that shape how the final picture looks
-        come after it, on the picture you see. You never arrange this: each tool has a fixed place,
-        the same in every edit.
+        Tools that model light work before the fit, effects after it. Each tool has a fixed place:
+        you never arrange this.
       </p>
     </div>
     <div class="grid4 stages" style="--gap: 40px">
@@ -325,8 +314,7 @@ const rows = [
       }
     </div>
     <p class="note" style="color: var(--ink-mid)">
-      A selection; every tool keeps its own place. The Tools panel's tabs group tools by job, not by
-      place, so you never need this map to edit.
+      A selection. You never need this map to edit.
     </p>
   </section>
 
