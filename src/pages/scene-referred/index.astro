@@ -4,16 +4,16 @@ import Layout from "../../layouts/Layout.astro";
 const toc = [
   ["two-ways", "1 · Two ways to hold a photo"],
   ["past-white", "2 · The light runs past white"],
-  ["push", "3 · Push, then pull back"],
+  ["push", "3 · Push the light"],
   ["notice", "4 · What you will notice"],
   ["where", "5 · Where each tool works"],
   ["questions", "6 · Questions"],
 ];
 
 const notice = [
-  ["-0.8deg", "Highlights hold", "Push exposure as far as a photo needs: nothing turns flat white halfway through the edit. Bright clouds, skin in sunlight and lamps keep their shape until the fit."],
-  ["0.6deg", "Exposure works like your camera’s", "Exposure is in stops. +1 EV doubles the light, as opening up a stop would, and the whole picture answers the way the scene would, highlights included."],
-  ["-0.4deg", "Colours stay natural when pushed", "Colour is fitted to the screen together with the light, so a bright, saturated sky or a stage light stays a colour instead of a flat, clipped patch."],
+  ["-0.8deg", "Highlights aren't cut along the way", "Before the tone mapper, Exposure and most tools pass light above white on as it is, so bright clouds and lamps keep their detail until the fit rolls them towards white."],
+  ["0.6deg", "Exposure works like your camera’s", "Exposure is in stops. +1 EV doubles the light, as opening up a stop would."],
+  ["-0.4deg", "Bright colours roll off smoothly", "Colour is fitted to the screen together with the light: the tone mapper takes a bright, saturated sky or stage light smoothly towards white."],
   ["0.7deg", "The order you work in doesn’t matter", "Every tool has its own place in the processing, the same in every edit. Brighten first or grade first: the result is the same."],
 ];
 
@@ -33,25 +33,16 @@ const questions = [
   ["Why do grain and vignetting come after the fit?", "Because their job is how the final picture looks, so they work on the picture you see."],
 ];
 
+// Apertrust's renders of the raw with no edit file: as it opens, and with Exposure two stops up
+// (2.7 EV, its default +0.7 EV plus 2), nothing else changed.
 const rows = [
   {
-    label: "HELD AS A PICTURE",
-    lead: "the sky is gone for good",
-    accent: false,
-    shots: [
-      ["sunset-original.jpg", "A gorge at sunset, as Apertrust opens the raw: a warm sky over dark, autumn-coloured cliffs", "1 · the photo", "-0.8deg"],
-      ["sunset-clipped-up.jpg", "Two stops brighter and clipped at white: the cliffs open up, the sky burns to flat white", "2 · exposure +2 EV", "0.6deg"],
-      ["sunset-clipped-back.jpg", "The two stops taken back: the cliffs return, the sky is a flat grey with no colour or detail", "3 · exposure back, −2 EV", "-0.4deg"],
-    ],
-  },
-  {
-    label: "HELD AS LIGHT · APERTRUST",
-    lead: "the sky was there all along",
+    label: "APERTRUST'S RENDERS",
+    lead: "nothing else changed",
     accent: true,
     shots: [
-      ["sunset-original.jpg", "The same gorge at sunset, as Apertrust opens the raw", "1 · the photo", "0.5deg"],
-      ["sunset-edited.jpg", "Two stops brighter in Apertrust: the cliffs open up and the sky keeps its glow and gradation", "2 · exposure +2 EV", "-0.7deg"],
-      ["sunset-original.jpg", "The two stops taken back: the photo is exactly as it started, the sky’s colour and detail back", "3 · exposure back, −2 EV", "0.4deg"],
+      ["scene-opened.jpg", "A gorge at sunset, as Apertrust opens the raw: a warm sky over dark, autumn-coloured cliffs", "1 · as it opens", "-0.6deg"],
+      ["scene-plus2ev.jpg", "The same raw with Exposure two stops up: the cliffs open up, and the sky near the sun rolls smoothly towards white", "2 · exposure +2 EV", "0.6deg"],
     ],
   },
 ];
@@ -59,11 +50,11 @@ const rows = [
 
 <Layout
   title="Scene-referred editing"
-  description="Scene-referred editing, for photographers: Apertrust keeps your raw as light while you edit and fits it to your screen only at the very end, so highlights hold."
+  description="Scene-referred editing, for photographers: Apertrust keeps your raw as light while you edit and fits it to your screen only at the very end."
   path="/scene-referred/"
   photo
-  image="/images/sunset-clipped-back.jpg"
-  imageAlt="The same gorge at sunset, its sky held as light rather than clipped"
+  image="/images/scene-plus2ev.jpg"
+  imageAlt="A gorge at sunset, two stops brighter in Apertrust, its sky rolling smoothly towards white"
 >
   <section id="top" class="sec top" style="padding-top: 64px; padding-bottom: 72px">
     <div class="split" style="--cols: 1.5fr 1fr; --gap: 72px">
@@ -118,8 +109,8 @@ const rows = [
           <span class="hand cutnote" style="left: 64%">cut here →</span>
         </div>
         <p style="font-size: 17px; line-height: 1.5">
-          The numbers stop at the screen's white. Brighten a sky and everything past white becomes
-          flat white; darken it later and it comes back flat grey.
+          The numbers stop at the screen's white. A step that pushes light past white cuts it there,
+          and later steps can't bring that detail back.
         </p>
       </article>
       <article class="card flex dashed" style="--rot: 0.6deg; gap: 14px; padding: 30px 32px 28px">
@@ -155,8 +146,8 @@ const rows = [
         <h2 class="h2">Everything the scene held, <i>fitted at the end</i></h2>
       </div>
       <p class="aside">
-        A scene holds far more light than a screen can show. Apertrust keeps all of it while you
-        edit, and the tone mapper presses it into your screen's range at the end.
+        A scene holds far more light than a screen can show. Apertrust keeps all the camera
+        recorded while you edit, and the tone mapper presses it into your screen's range at the end.
       </p>
     </div>
     <figure class="card light" style="margin: 0">
@@ -231,13 +222,13 @@ const rows = [
   <section id="push" class="sec">
     <div class="head">
       <div class="stack" style="--gap: 14px">
-        <p class="eyebrow">3 · push, then pull back</p>
-        <h2 class="h2">The same edit, <i>two different skies</i></h2>
+        <p class="eyebrow">3 · push the light</p>
+        <h2 class="h2">Two stops brighter, <i>fitted at the end</i></h2>
       </div>
       <p class="aside">
-        Brighten a photo by two stops, then take the two stops back. Held as a picture, the sky's
-        brightest light is cut at the first step and comes back flat grey. Held as light, it was
-        there all along.
+        Exposure two stops up, and nothing else. The sky is now far brighter than the screen's
+        white, and Exposure doesn't cut it: the tone mapper fits it at the end, rolling it towards
+        white.
       </p>
     </div>
     <div class="stack" style="--gap: 30px">
@@ -260,8 +251,7 @@ const rows = [
     </div>
     <div class="credit stack" style="--gap: 4px; line-height: 1.6">
       <p>
-        Simulated: the display-referred row is the same render clipped at white after each step, as
-        display-referred editing does. The scene-referred row is Apertrust's own.
+        Both are Apertrust's renders of the raw, with no other change.
       </p>
       <p>
         Photo: jeremyrh, “<a href="https://discuss.pixls.us/t/sunset-problem-can-i-get-the-best-of-both-worlds/54944">Sunset problem – can I get the best of both worlds?</a>”, Play Raw on discuss.pixls.us · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
@@ -558,7 +548,7 @@ const rows = [
   /* The push-and-pull rows */
   .shotrow {
     display: grid;
-    grid-template-columns: 200px repeat(3, minmax(0, 1fr));
+    grid-template-columns: 200px repeat(2, minmax(0, 1fr));
     gap: 22px;
     align-items: center;
   }
@@ -644,7 +634,7 @@ const rows = [
       display: none;
     }
     .shotrow {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .rowlabel {
       grid-column: 1 / -1;
