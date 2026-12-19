@@ -11,10 +11,10 @@ const toc = [
 ];
 
 const notice = [
-  ["-0.8deg", "Highlights hold", "Push exposure as far as a photo needs: nothing turns flat white halfway through the edit."],
-  ["0.6deg", "Exposure works like your camera’s", "Exposure is in stops: +1 EV doubles the light, as opening up a stop would."],
-  ["-0.4deg", "Colours stay natural when pushed", "A bright, saturated sky stays a colour instead of a flat, clipped patch."],
-  ["0.7deg", "The order you work in doesn’t matter", "Every tool has its own place in the processing: brighten first or grade first, the result is the same."],
+  ["-0.8deg", "Highlights hold", "Push exposure as far as a photo needs: nothing turns flat white halfway through the edit. Bright clouds, skin in sunlight and lamps keep their shape until the fit."],
+  ["0.6deg", "Exposure works like your camera’s", "Exposure is in stops. +1 EV doubles the light, as opening up a stop would, and the whole picture answers the way the scene would, highlights included."],
+  ["-0.4deg", "Colours stay natural when pushed", "Colour is fitted to the screen together with the light, so a bright, saturated sky or a stage light stays a colour instead of a flat, clipped patch."],
+  ["0.7deg", "The order you work in doesn’t matter", "Every tool has its own place in the processing, the same in every edit. Brighten first or grade first: the result is the same."],
 ];
 
 const stages = [
@@ -25,11 +25,11 @@ const stages = [
 ];
 
 const questions = [
-  ["Do I have to set anything up?", "No. Every photo opens this way, with a tone mapper already fitting it to your screen."],
+  ["Do I have to set anything up?", "No. Every photo opens scene-referred, with a tone mapper already fitting it to your screen, so you start from a good picture. You only meet the tone mapper when you want a different look from it."],
   ["Is this something new?", "No. Film and cinema have long kept the scene’s light until the end, and darktable makes it the heart of its default workflow."],
-  ["What about highlights my camera clipped?", "Light the sensor never recorded is gone; Highlight reconstruction rebuilds what it can, right at the start."],
+  ["What about highlights my camera clipped?", "Light the sensor never recorded is gone. Highlight reconstruction rebuilds what it can, right at the start. From there on, Exposure and most tools before the tone mapper keep the light above white."],
   ["What does “no ceiling” mean?", "That a value has no upper limit: a glint a hundred times brighter than middle grey is still a number to work with."],
-  ["Can I still make a bold, contrasty look?", "Yes. Scene-referred is about how the photo is held, not a flat or neutral style."],
+  ["Can I still make a bold, contrasty look?", "Yes. Contrast, curves, colour grading and the tone mapper’s own settings are all there for it. Scene-referred is about how the photo is held, not about a flat or neutral style."],
   ["Why do grain and vignetting come after the fit?", "Because their job is how the final picture looks, so they work on the picture you see."],
 ];
 
@@ -215,15 +215,15 @@ const rows = [
     <div class="grid3" style="--gap: 40px">
       <div class="col" style="border-top-color: #b5a486">
         <span class="handnote" style="font-size: 34px; line-height: 1">1 · recorded</span>
-        <span class="aside">The first tools turn the sensor's light into colour, and it is still light.</span>
+        <span class="aside">The raw is the light the sensor caught. The first tools turn it into colour, white balance and highlight reconstruction among them, and it is still light.</span>
       </div>
       <div class="col" style="border-top-color: #b5a486">
         <span class="handnote" style="font-size: 34px; line-height: 1">2 · edited</span>
-        <span class="aside">Most of your editing works on that light, before anything is cut.</span>
+        <span class="aside">Exposure, colour, contrast and tone work on that light, before anything is cut. This is where most of your editing happens.</span>
       </div>
       <div class="col" style="border-top-color: #b5a486">
         <span class="handnote" style="font-size: 34px; line-height: 1">3 · fitted</span>
-        <span class="aside">Dynamic range fits the light to the screen, highlights rolling gently into white.</span>
+        <span class="aside">A tone mapper fits the light to the screen: midtones keep their place, highlights roll gently into white. Dynamic range holds the tone mappers, Sigmoid and AgX; an edit uses one, and a new photo starts with AgX.</span>
       </div>
     </div>
   </section>
@@ -234,7 +234,11 @@ const rows = [
         <p class="eyebrow">3 · push, then pull back</p>
         <h2 class="h2">The same edit, <i>two different skies</i></h2>
       </div>
-      <p class="aside">Brighten a photo by two stops, then take them back.</p>
+      <p class="aside">
+        Brighten a photo by two stops, then take the two stops back. Held as a picture, the sky's
+        brightest light is cut at the first step and comes back flat grey. Held as light, it was
+        there all along.
+      </p>
     </div>
     <div class="stack" style="--gap: 30px">
       {
