@@ -153,8 +153,7 @@ const rows = [
     <figure class="card light" style="margin: 0">
       <span class="tape" style="left: 120px; margin-left: 0; width: 110px; transform: rotate(-2deg)"></span>
       <span class="tape" style="left: auto; right: 120px; margin-left: 0; width: 110px; transform: rotate(2deg)"></span>
-      <div class="scroller" tabindex="0" role="group" aria-label="The scale of light, scrollable on a narrow screen">
-        <div class="diagram">
+      <div class="diagram">
           <div class="mono label top-label">
             <span>THE LIGHT · AS THE CAMERA RECORDED IT, AS YOU EDIT IT</span>
             <span>NO CEILING →</span>
@@ -163,7 +162,7 @@ const rows = [
             <span class="mono mark" style="left: 13.3%; top: -30px; transform: translateX(-50%)">deep shadow</span>
             <span class="mono mark" style="left: 53.3%; top: -30px; transform: translateX(-50%)">middle grey</span>
             <span class="mono mark" style="left: 72%; top: -54px; transform: translateX(-50%); font-weight: 500; color: var(--amber-deep)">the screen's white</span>
-            <span class="mono mark" style="left: 80%; top: -30px">a sunlit cloud</span>
+            <span class="mono mark cloud" style="left: 80%; top: -30px">a sunlit cloud</span>
             <span class="mono mark" style="right: 0; top: -30px">the sun</span>
             <div class="ramp"></div>
             <div class="past"></div>
@@ -197,7 +196,6 @@ const rows = [
             <span>WHITE</span>
           </div>
         </div>
-      </div>
       <figcaption class="mono" style="margin-top: 18px; font-size: 12px; color: var(--ink-soft)">
         Illustration: stops of light, not to scale. Dynamic range, with AgX, the method a new photo starts with,
         does the fitting.
@@ -447,18 +445,16 @@ const rows = [
   }
 
   /* The scale of light */
+  /* The diagram fits its card at any width: its positions are percentages, and a narrow card
+     takes smaller labels. */
   .light {
     padding: 28px 28px 22px;
-  }
-  .scroller {
-    overflow-x: auto;
-  }
-  .diagram {
-    min-width: 760px;
+    container-type: inline-size;
   }
   .top-label {
     display: flex;
     justify-content: space-between;
+    gap: 16px;
     color: var(--ink-mid);
     margin-bottom: 62px;
   }
@@ -541,8 +537,29 @@ const rows = [
     width: 63.7%;
     display: flex;
     justify-content: space-between;
+    gap: 12px;
     padding-top: 8px;
     color: var(--ink-mid);
+  }
+  @container (max-width: 760px) {
+    .top-label,
+    .screen-label,
+    .scale .mark {
+      font-size: 10px;
+    }
+    .scale .cloud {
+      display: none;
+    }
+    .kept {
+      left: auto;
+      right: 4px;
+      font-size: 18px;
+    }
+    .fold {
+      top: 70px;
+      width: 104px;
+      font-size: 18px;
+    }
   }
 
   /* The push-and-pull rows */
