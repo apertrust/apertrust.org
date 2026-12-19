@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from "astro:content";
+import { downloads, type Downloads } from "./downloads";
 
 export type Release = { version: string; entry: CollectionEntry<"changelog"> };
 
@@ -29,3 +30,7 @@ export async function releases(): Promise<Release[]> {
 export async function latest(): Promise<Release | undefined> {
   return (await releases()).find((r) => !r.entry.data.sample);
 }
+
+/** A release's files, where its notes give its build number. */
+export const filesOf = (r: Release): Downloads | undefined =>
+  r.entry.data.build ? downloads(r.version, r.entry.data.build) : undefined;

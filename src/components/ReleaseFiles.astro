@@ -1,0 +1,74 @@
+---
+// A release's files, each linked by its exact name, with the checksums and the release's page
+// on GitHub (src/downloads.ts).
+import type { Downloads } from "../downloads";
+
+interface Props {
+  version: string;
+  files: Downloads;
+}
+const { version, files } = Astro.props;
+---
+
+<section class="release-files" aria-label={`Download ${version}`}>
+  <h2>Download {version}</h2>
+  <dl>
+    {
+      files.platforms.map((p) => (
+        <>
+          <dt>{p.name}</dt>
+          <dd>
+            {p.files.map((f, i) => (
+              <>
+                {i > 0 && <span class="sep"> · </span>}
+                <a href={f.url} title={f.name}>
+                  {f.label}
+                </a>
+              </>
+            ))}
+          </dd>
+        </>
+      ))
+    }
+  </dl>
+  <p class="links">
+    <a href={files.sums}>SHA256SUMS</a>
+    <span class="sep"> · </span>
+    <a href={files.page}>the release on GitHub</a>
+  </p>
+</section>
+
+<style>
+  .release-files {
+    margin-top: 40px;
+    padding: 22px 24px 18px;
+    border: 1.5px dashed var(--line);
+    border-radius: 8px;
+  }
+  .release-files h2 {
+    margin: 0 0 14px;
+    font-size: 22px;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 8px 18px;
+    margin: 0;
+  }
+  dt {
+    font-weight: 500;
+  }
+  dd {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 14px;
+  }
+  .sep {
+    color: var(--ink-soft);
+  }
+  .links {
+    margin: 16px 0 0;
+    font-family: var(--mono);
+    font-size: 14px;
+  }
+</style>

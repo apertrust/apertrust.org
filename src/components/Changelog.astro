@@ -3,7 +3,8 @@
 // With `summary`, only the notes up to the end of their first section, Highlights, and a
 // link to the whole notes.
 import { render } from "astro:content";
-import type { Release } from "../changelog";
+import ReleaseFiles from "./ReleaseFiles.astro";
+import { filesOf, type Release } from "../changelog";
 
 interface Props {
   shown: Release;
@@ -17,6 +18,7 @@ const latest = all[0]?.version;
 const html = shown.entry.rendered?.html ?? "";
 const second = html.indexOf("<h2", html.indexOf("<h2") + 1);
 const short = summary && second > 0 ? html.slice(0, second) : undefined;
+const files = filesOf(shown);
 ---
 
 <section class="sec top changelog">
@@ -52,6 +54,7 @@ const short = summary && second > 0 ? html.slice(0, second) : undefined;
         <Content />
       )
     }
+    {files && <ReleaseFiles version={shown.version} files={files} />}
   </article>
 </section>
 
