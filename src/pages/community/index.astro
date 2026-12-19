@@ -48,7 +48,11 @@ const index = [
       </article>
       <article class="card flex way" style="--rot: -0.3deg">
         <h2 class="h3"><Icon name="bug" size={28} />Report a bug</h2>
-        <p class="small">Something doesn't work, or a photo doesn't look as it should.</p>
+        <p class="small">
+          Something doesn't work, or a photo doesn't look as it should. The form asks for the steps,
+          your camera and file format, your system and graphics card, and <code>apertrust
+          --version</code>.
+        </p>
         <a class="more end" href={`${repo}/issues/new?template=bug.yml`}>report a bug on GitHub →</a>
       </article>
       <article class="card flex way" style="--rot: 0.5deg">
@@ -70,7 +74,13 @@ const index = [
   </section>
 
   <section id="faq" class="sec dash faq-head">
-    <h2 class="h2">Questions <i>people ask first</i></h2>
+    <div class="split" style="--cols: 1.4fr 1fr; --gap: 56px; --align: end">
+      <h2 class="h2">Questions <i>people ask first</i></h2>
+      <p class="body">
+        What a release has and lacks changes, and its notes are in the{" "}
+        <a href="/changelog/">changelog</a>; these answers don't.
+      </p>
+    </div>
     <nav aria-label="Questions" class="idx">
       {index.map(([id, q]) => <a href={`#${id}`}>{q} →</a>)}
     </nav>
@@ -108,8 +118,11 @@ const index = [
       <h2 class="h3">Is it safe for my photos?</h2>
       <div class="a">
         <p class="body">
-          The original file is never touched: your edit is a small readable .apxmp file beside it,
-          and other editors' files are left alone. Apertrust is young, so keep backups as always.
+          The original file is never touched. Your edit, with its whole history, is a small readable
+          .apxmp file beside the photo, and nothing is written there until something about the photo
+          changes. Other editors' files are never touched either. Apertrust is young, so keep
+          backups as you always would, and keep your usual editor for work that matters until it
+          does what you need.
         </p>
         <a class="more" href="/changelog/">known issues, in the release notes →</a>
       </div>
@@ -119,9 +132,11 @@ const index = [
       <h2 class="h3">Why the GPU?</h2>
       <div class="a">
         <p class="body">
-          So a slider answers as you drag it: an exposure change on a 61-megapixel raw reaches the
-          screen in about 10 ms on an Apple M4. Without a graphics card it runs on a software one,
-          much more slowly.
+          So a slider answers as you drag it, on large raws too: an exposure change on a
+          61-megapixel raw reaches the screen in about 10 ms on an Apple M4. The photo is uploaded to
+          the graphics card once and every tool runs there, with no trip back between them. Without
+          a graphics card it still runs, on a software one (WARP on Windows, Mesa's lavapipe on
+          Linux), much more slowly, about 0.3 s for that change on lavapipe. A Mac needs its graphics card.
         </p>
         <a class="more" href="/download/#requirements">what it needs →</a>
       </div>
@@ -131,9 +146,10 @@ const index = [
       <h2 class="h3">Does it read my darktable edits?</h2>
       <div class="a">
         <p class="body">
-          It reads the ratings, rejects and colour labels in darktable's .xmp files; reading the
-          edits themselves is the goal. Its own edits go in a file beside darktable's, so you can
-          use both.
+          It reads the ratings, rejects and colour labels in darktable's .xmp files. Reading
+          darktable's edits themselves is the goal, once every tool they use is in Apertrust; each
+          release's notes say how far it goes. Apertrust keeps its edits in its own file beside
+          darktable's, so you can use both on the same folder.
         </p>
         <a class="more" href="/changelog/">what this release reads →</a>
       </div>
@@ -165,8 +181,9 @@ const index = [
       <div class="a">
         <p class="body">
           Two developers worked on Apertrust before it went public, and we hope more join us.
-          Waiting before you rely on a young editor is fair. Either way, your edits are readable
-          files beside your photos, and the code is GPL.
+          Waiting before you rely on a young editor is fair. What protects your work either way: the
+          original is never touched, your edits are readable files beside your photos, the code is
+          GPL-3.0-or-later, and each tool's design is written down in the public repository.
         </p>
         <a class="more" href={`${repo}/blob/main/GOVERNANCE.md`}>how the project is run →</a>
       </div>
@@ -210,6 +227,10 @@ const index = [
   .way .h3 :global(svg) {
     flex: none;
     color: var(--amber-deep);
+  }
+  .way code {
+    font-family: var(--mono);
+    font-size: 0.9em;
   }
   .faq-head {
     padding-bottom: 8px;
