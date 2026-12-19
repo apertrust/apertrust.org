@@ -1,15 +1,22 @@
 ---
 // One release's notes, rendered from its file as it is, beside the list of every release.
+// With `summary`, only the notes up to the end of their first section, Highlights, and a
+// link to the whole notes.
 import { render } from "astro:content";
 import type { Release } from "../changelog";
 
 interface Props {
   shown: Release;
   all: Release[];
+  summary?: boolean;
 }
-const { shown, all } = Astro.props;
+const { shown, all, summary = false } = Astro.props;
 const { Content } = await render(shown.entry);
 const latest = all[0]?.version;
+// The rendered notes up to their second section's heading: the title, the intro and Highlights.
+const html = shown.entry.rendered?.html ?? "";
+const second = html.indexOf("<h2", html.indexOf("<h2") + 1);
+const short = summary && second > 0 ? html.slice(0, second) : undefined;
 ---
 
 <section class="sec top changelog">
@@ -33,7 +40,18 @@ const latest = all[0]?.version;
     <a class="more" href="https://github.com/apertrust/apertrust/releases">every download →</a>
   </nav>
   <article class="notes">
-    <Content />
+    {
+      short ? (
+        <>
+          <Fragment set:html={short} />
+          <a class="more" href={`/changelog/${shown.version}/`}>
+            the whole notes for {shown.version} →
+          </a>
+        </>
+      ) : (
+        <Content />
+      )
+    }
   </article>
 </section>
 
