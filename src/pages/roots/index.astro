@@ -1,6 +1,5 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import Todo from "../../components/Todo.astro";
 
 const repo = "https://github.com/apertrust/apertrust";
 
@@ -9,51 +8,44 @@ const took = [
     colour: "#D66A20",
     rot: "1.2deg",
     title: "The colour science",
-    text: "How a raw becomes colour: the camera’s black and white levels, white balance and colour adaptation, highlight reconstruction, demosaicing, and the colour spaces and maths in between.",
+    text: "How a raw becomes colour: levels, white balance, highlights, demosaicing and the colour maths between.",
   },
   {
     colour: "#2F5D8A",
     rot: "-1.2deg",
     title: "The processing",
-    text: "darktable’s scene-referred tools, each rewritten for the graphics card. Their processing, stored values and defaults stay darktable’s, so each can be checked against darktable; some have a page of Apertrust’s own design.",
+    text: "darktable’s scene-referred tools, rewritten for the graphics card, with darktable’s processing and defaults.",
   },
   {
     colour: "#E8A13A",
     rot: "0.8deg",
     title: "Scene-referred editing",
-    text: "darktable’s default way of working: the photo kept as light until a tone mapper fits it to the screen. Apertrust makes it its foundation.",
+    text: "The photo kept as light until a tone mapper fits it to the screen.",
     more: ["/scene-referred/", "how it works →"],
   },
   {
     colour: "#3F7A4F",
     rot: "-0.9deg",
     title: "The order of the processing",
-    text: "Each step’s place in darktable’s pipeline, so a photo starts from the same look as in darktable.",
+    text: "darktable’s order, so a photo starts from the same look.",
   },
 ];
 
-const checks = [
-  ["Tool by tool", "Each tool’s processing against darktable’s on the same input, with a tolerance written down for each case and its reason."],
-  ["The whole processing", "Real raws from raw.pixls.us through every default step, against darktable’s render of the same files."],
-  ["The gradient check", "Each tool’s derivatives, how its output answers each slider, checked against a numerical estimate and in both directions."],
-  ["Invariant tests", "What each control does and leaves alone, a test for every row; a tool that is off leaves the render byte for byte."],
-];
-
 const differs = [
-  ["Where it runs", "On the processor, with OpenCL to use a graphics card where one is set up.", "On the graphics card throughout, every intermediate image kept there; on a software GPU, much more slowly, where there is none."],
-  ["The interface", "Its own, refined over many years, with many tools and many ways of working.", "A new one: one editing view, one tool for each job, each tool’s depth inside it."],
-  ["The tools", "Every one, legacy and display-referred ones included.", "darktable’s current tools for scene-referred editing, without its deprecated ones, some joined into one, as its tone mappers are in Dynamic range, and tools of Apertrust’s own design beside them, such as Tones."],
+  ["Where it runs", "On the processor, with OpenCL to use a graphics card where one is set up.", "On the graphics card throughout; on a software GPU, slowly, where there is none."],
+  ["The interface", "Its own, refined over many years, with many ways of working.", "A new one: one editing view, one tool for each job, each tool’s depth inside it."],
+  ["The tools", "Every one, legacy and display-referred ones included.", "darktable’s current scene-referred tools, some joined into one, and a few of Apertrust’s own, such as Tones."],
   ["Processing order", "Can be reordered.", "darktable’s order, kept fixed, so the order you work in never changes the result."],
-  ["The edit", "In darktable’s library and its .xmp sidecar.", "In its own .apxmp sidecar beside the photo, with the whole history; darktable’s files are never written."],
+  ["The edit", "In darktable’s library and its .xmp sidecar.", "In its own .apxmp sidecar beside the photo; darktable’s files are never written."],
 ];
 
 const choose = [
-  ["-0.8deg", "You need a tool Apertrust doesn’t have", "darktable has every one of its tools today. Apertrust brings them over one at a time, each checked before it lands."],
-  ["0.6deg", "You script your workflow", "darktable has Lua scripting and a collection of community scripts today. Scripting in Apertrust comes later."],
-  ["-0.5deg", "You know its interface by heart", "Years of muscle memory, its exact controls and shortcuts. Apertrust’s interface is its own and still changing."],
-  ["0.7deg", "You rely on its flexibility", "Reordering the processing, several copies of a tool, expert and legacy tools: Apertrust leaves these out on purpose."],
-  ["-0.6deg", "You value a long-established community", "A thorough user manual, many translations, packages in most Linux distributions, and years of answers on its forums."],
-  ["0.5deg", "You manage a large archive, or have no GPU", "darktable’s lighttable, tagging, map, printing and tethering, and a long-proven processor path. Apertrust needs a graphics card for usable speed."],
+  ["-0.8deg", "You need a tool Apertrust doesn’t have", "darktable has every one today; Apertrust brings them over one at a time."],
+  ["0.6deg", "You script your workflow", "darktable has Lua and community scripts; Apertrust's scripting comes later."],
+  ["-0.5deg", "You know its interface by heart", "Apertrust’s interface is its own and still changing."],
+  ["0.7deg", "You rely on its flexibility", "Reordering, several copies of a tool, legacy tools: Apertrust leaves these out on purpose."],
+  ["-0.6deg", "You value a long-established community", "A thorough manual, many translations and years of answers on its forums."],
+  ["0.5deg", "You manage a large archive, or have no GPU", "darktable’s lighttable, tagging, map, printing and tethering; Apertrust needs a graphics card."],
 ];
 
 // What Apertrust names on this site, with where to find it.
@@ -66,10 +58,10 @@ const references = [
 ];
 
 const visit = [
-  ["https://www.darktable.org", "darktable →", "darktable.org", "Downloads, news and the project itself."],
-  ["https://docs.darktable.org", "The user manual →", "docs.darktable.org", "Every part of darktable explained, scene-referred editing included."],
-  ["https://github.com/darktable-org/darktable", "The source →", "github.com/darktable-org", "Its code, under GPL-3.0-or-later, developed in the open."],
-  ["https://discuss.pixls.us", "pixls.us →", "discuss.pixls.us", "The forum where free photography software is discussed, Play Raw included."],
+  ["https://www.darktable.org", "darktable →", "darktable.org", "Downloads and news."],
+  ["https://docs.darktable.org", "The user manual →", "docs.darktable.org", "Every part of darktable explained."],
+  ["https://github.com/darktable-org/darktable", "The source →", "github.com/darktable-org", "Its code, developed in the open."],
+  ["https://discuss.pixls.us", "pixls.us →", "discuss.pixls.us", "The forum for free photography software."],
 ];
 ---
 
@@ -87,14 +79,8 @@ const visit = [
           Built on darktable, <i>growing its own way</i>
         </h1>
         <p class="lead">
-          Apertrust would not exist without darktable. Since 2009 its developers and community have
-            built one of the finest raw processors there is, free and open to everyone, and they
-            keep improving it with every release. Its colour science is the ground Apertrust stands
-            on.
-        </p>
-        <p style="font-size: 18px; color: var(--ink-mid)">
-          This page says what Apertrust builds on and how it credits it, how quality is checked, when darktable
-          is the better choice for you, and how Apertrust itself is made.
+          Apertrust would not exist without darktable, one of the finest raw processors there is,
+          free and open since 2009. Its colour science is the ground Apertrust stands on.
         </p>
       </div>
       <div
@@ -127,8 +113,7 @@ const visit = [
         <h2 class="h2">darktable's colour science, <i>rewritten for the GPU</i></h2>
       </div>
       <p class="aside" style="max-width: 470px">
-        Each tool is rewritten from darktable's source at its latest stable release, two tools'
-        processing from its development version, and nothing of darktable is loaded or linked. What carries over is the knowledge in that source.
+        Rewritten from darktable's source; nothing of darktable is loaded or linked.
       </p>
     </div>
     <div class="grid4">
@@ -158,14 +143,9 @@ const visit = [
         <p class="eyebrow">how quality is checked</p>
         <h2 class="h2">Checked against <i>darktable's own render</i></h2>
         <p style="font-size: 18px">
-          Image quality is measured, never judged by eye. Each tool counts as ported only when its
-          output matches darktable's on real raws, within a tolerance written down for each case,
-          and the whole processing is held to the same bar whenever it changes.
-        </p>
-        <p style="font-size: 18px">
-          Once every darktable tool of the first set is in, Apertrust's own renders become its
-          reference, and a change that would alter how an earlier edit looks is a decision of its
-          own, recorded with its reason.
+          Image quality is measured, never judged by eye: each tool counts as ported only when it
+          matches darktable's render on real raws, and the whole processing is held to that bar on
+          every change.
         </p>
         <div class="links">
           <a class="more" href={`${repo}/blob/main/docs/engine.md#testing`}
@@ -179,22 +159,12 @@ const visit = [
         <span class="label" style="display: block; font-size: 13px; margin-bottom: 12px"
           >LAB SHEET · THE WHOLE PROCESSING</span
         >
-        <span class="lab"><span>reference</span><span>darktable’s own 16-bit render, at its latest stable release</span></span>
-        <span class="lab"><span>photos</span><span>real raws from many cameras, from raw.pixls.us</span></span>
-        <span class="lab"><span>measure</span><span>ΔE2000, a colour difference: 0 is identical, about 1 the smallest a trained eye can see side by side</span></span>
+        <span class="lab"><span>reference</span><span>darktable’s 16-bit render, latest stable release</span></span>
+        <span class="lab"><span>photos</span><span>real raws from raw.pixls.us</span></span>
+        <span class="lab"><span>measure</span><span>ΔE2000; about 1 is the smallest difference an eye sees</span></span>
         <span class="lab"><span>the bar</span><span>a mean of 0.01 at most, and at most 0.01% of pixels over 2.3</span></span>
         <span class="lab"><span>when</span><span>on every change to the processing</span></span>
       </div>
-    </div>
-    <div class="grid4" style="--gap: 32px">
-      {
-        checks.map(([title, text]) => (
-          <div class="col">
-            <b>{title}</b>
-            <span class="small">{text}</span>
-          </div>
-        ))
-      }
     </div>
   </section>
 
@@ -206,14 +176,8 @@ const visit = [
     <div class="split" style="--cols: 1fr 1fr; --gap: 56px">
       <div class="stack" style="--gap: 18px">
         <p style="font-size: 18px">
-          Apertrust is free software under the GNU General Public License, version 3 or later, the
-          licence darktable uses too. Anyone may use, study, change and share it, and what is built
-          from it stays free.
-        </p>
-        <p style="font-size: 18px">
-          Every file ported from darktable keeps darktable's copyright beside Apertrust's, with the
-          years and the source file it came from, and each tool records the darktable source and
-          release it was ported from.
+          Apertrust is GPL-3.0-or-later, as darktable is, and every ported file keeps darktable's
+          copyright beside Apertrust's.
         </p>
         <figure class="header-file">
           <span class="mono" style="display: block; font-size: 11px; color: var(--ink-soft); margin-bottom: 8px"
@@ -226,13 +190,8 @@ const visit = [
             <span><mark>// Copyright (C) 2009-2026{"  "}darktable developers (ported from src/iop/exposure.c)</mark></span>
           </span>
         </figure>
-        <p style="font-size: 18px">
-          Problems found in code Apertrust shares with others, such as the raw decoder, are reported
-          to the project they belong to, with a fix where we have one.
-        </p>
         <p class="note" style="color: var(--ink-mid)">
-          Apertrust is an independent project, not part of darktable. It writes its own sidecar
-          files and never overwrites darktable's.
+          Apertrust is an independent project, not part of darktable.
         </p>
       </div>
       <div class="thanks">
@@ -259,8 +218,7 @@ const visit = [
         <h2 class="h2">darktable's tools <i>in an editor of its own</i></h2>
       </div>
       <p class="aside" style="max-width: 470px">
-        Ported tools keep darktable's processing and defaults, so each one can be checked against
-        darktable. Around them, Apertrust is its own editor.
+        Ported tools keep darktable's processing; around them, the editor is new.
       </p>
     </div>
     <div class="card diff" role="table" aria-label="How darktable and Apertrust differ">
@@ -288,8 +246,7 @@ const visit = [
         <h2 class="h2">When darktable is <i>the better choice</i></h2>
       </div>
       <p class="aside" style="max-width: 440px">
-        For many photographers, it is. If any of these sound like you, darktable will serve you
-        well, and we would rather say so.
+        For many photographers, it is, and we would rather say so.
       </p>
     </div>
     <div class="grid3" style="--gap: 28px">
@@ -307,16 +264,14 @@ const visit = [
       <div class="stack either" style="--gap: 10px">
         <h3 class="h3">Apertrust may suit you if…</h3>
         <p class="small" style="font-size: 17px; line-height: 1.6">
-          you want one editing view and one tool for each job; every change written down in words
-          beside the photo; or every tool running on the graphics card.
+          you want one editing view, one tool for each job and every change in words.
         </p>
       </div>
       <div class="stack either" style="--gap: 10px">
         <h3 class="h3">Or use both</h3>
         <p class="small" style="font-size: 17px; line-height: 1.6">
-          They keep out of each other's way. Your raws stay untouched by either, Apertrust writes
-          its own sidecar beside darktable's .xmp file, never over it, and it shows the ratings,
-          rejects and colour labels darktable wrote there.
+          Apertrust writes its own sidecar beside darktable's, never over it, and shows the ratings
+          and labels darktable wrote.
         </p>
       </div>
     </div>
@@ -326,62 +281,42 @@ const visit = [
     <div class="head">
       <div class="stack" style="--gap: 14px">
         <p class="eyebrow">how it's made</p>
-        <h2 class="h2">Built with AI assistance, <i>and a person answers for every line</i></h2>
+        <h2 class="h2">Built with AI agents, <i>driven by engineers</i></h2>
       </div>
-      <p class="aside" style="max-width: 440px">
-        And the checks every change has to pass, whoever or whatever wrote it.
-      </p>
     </div>
     <div class="grid2" style="--gap: 56px; align-items: start">
       <div class="card flex" style="--rot: -0.5deg; gap: 14px; padding: 30px 32px 28px">
         <span class="tape"></span>
-        <Todo>(Andrii to write in his words)</Todo>
         <p style="font-size: 19px; line-height: 1.5">
-          Apertrust is built with heavy AI assistance, its darktable ports above all. AI agents do
-          much of the writing: a port from its spec to passing checks, a feature with its tests.
-        </p>
-        <p style="font-size: 19px; line-height: 1.5">
-          Apertrust's developers decide what is built and how, and settle each design decision in
-          the open. A person reviews every change before it lands, and every commit carries its
-          author's sign-off. Whoever submits a change answers for every line of it, however it was
-          written.
+          Apertrust relies a lot on AI agents, but engineers drive it: they decide what is built and
+          how, review every change and sign off every commit.
         </p>
         <a class="more" href={`${repo}/blob/main/AI_POLICY.md`}>the AI policy →</a>
       </div>
-      <div class="stack" style="--gap: 16px">
-        <h3 class="h3">The checks every change passes</h3>
-        <ul class="ticks">
-          <li><span><b>Compared with darktable</b> tool by tool and on whole raws, as above.</span></li>
-          <li><span><b>Invariant tests</b> for every control of every tool.</span></li>
-          <li><span><b>Automatic checks on every pull request:</b> formatting and lints for Linux, macOS and Windows, and the tests on Linux, on a software GPU, and on macOS.</span></li>
-          <li><span><b>Review</b> of every change before it merges.</span></li>
-          <li><span><b>A person’s sign-off on every commit,</b> the Developer Certificate of Origin, never in an AI’s name.</span></li>
-          <li><span><b>Decisions written down,</b> each with its options and the reason for the choice, in the public repository.</span></li>
-        </ul>
-      </div>
+      <p style="font-size: 17px; line-height: 1.5">
+        Every change passes the same checks, whoever wrote it: the comparisons with darktable, tests
+        for every control, and the automatic checks on each pull request.
+      </p>
     </div>
     <div class="grid3" style="--gap: 32px">
       <div class="col">
         <b>More than one person.</b>
         <span class="small"
-          >Two developers worked on Apertrust before it went public, and we hope more join us. As
-          people contribute, reviewers and more maintainers can join, as the governance page sets
-          out.</span
+          >Two developers worked on Apertrust before it went public, and we hope more join us.</span
         >
         <a class="more" href={`${repo}/blob/main/GOVERNANCE.md`}>governance →</a>
       </div>
       <div class="col">
         <b>If we stop.</b>
         <span class="small"
-          >The code is GPL: anyone may carry it on. Your raws were never touched, and each edit is a
-          readable text file beside its photo, with its whole history.</span
+          >The code is GPL: anyone may carry it on, and your edits are readable files beside your
+          photos.</span
         >
       </div>
       <div class="col">
         <b>Contributions welcome.</b>
         <span class="small"
-          >Under the same rules for everyone, with or without AI tools: an issue first for anything
-          large, small changes, and the contributor accountable for every line.</span
+          >The same rules for everyone, with or without AI tools.</span
         >
         <a class="more" href={`${repo}/blob/main/CONTRIBUTING.md`}>contributing →</a>
       </div>
@@ -590,9 +525,6 @@ const visit = [
   .either {
     padding-top: 16px;
     border-top: 1.5px dashed #b5a486;
-  }
-  .ticks b {
-    font-weight: 500;
   }
   .refs ul {
     margin: 0;
