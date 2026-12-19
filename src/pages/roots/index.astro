@@ -219,9 +219,12 @@ const visit = [
           <span class="mono" style="display: block; font-size: 11px; color: var(--ink-soft); margin-bottom: 8px"
             >the top of a ported file</span
           >
-          <span class="mono code-lines">// Apertrust, a free, non-destructive, cross-platform raw photo editor
-// Copyright (C) 2026  Apertrust developers
-<mark>// Copyright (C) 2009-2026  darktable developers (ported from src/iop/exposure.c)</mark></span>
+          <!-- A block per line: the build squeezes whitespace, so newlines in the text don't hold. -->
+          <span class="mono code-lines">
+            <span>// Apertrust, a free, non-destructive, cross-platform raw photo editor</span>
+            <span>// Copyright (C) 2026{"  "}Apertrust developers</span>
+            <span><mark>// Copyright (C) 2009-2026{"  "}darktable developers (ported from src/iop/exposure.c)</mark></span>
+          </span>
         </figure>
         <p style="font-size: 18px">
           Problems found in code Apertrust shares with others, such as the raw decoder, are reported
@@ -511,6 +514,9 @@ const visit = [
     display: block;
     font-size: 12.5px;
     line-height: 1.7;
+  }
+  .code-lines > span {
+    display: block;
     white-space: pre;
   }
   .code-lines mark {
