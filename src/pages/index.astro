@@ -3,7 +3,6 @@ import Layout from "../layouts/Layout.astro";
 import Shot from "../components/Shot.astro";
 import { features } from "../features";
 import Credit from "../components/Credit.astro";
-import Todo from "../components/Todo.astro";
 import { latest } from "../changelog";
 
 const release = await latest();
@@ -298,7 +297,6 @@ const groups = features.filter((f) => f.id !== "folders");
           Built with heavy AI assistance. A person reviews what lands and signs off every commit.
         </p>
         <a class="more" href="/roots/#how-its-made">how it's made →</a>
-        <Todo>(Andrii to write in his words)</Todo>
       </div>
     </div>
     <span class="mono" style="font-size: 13px; color: var(--ink-mid)"
