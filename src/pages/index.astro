@@ -69,10 +69,7 @@ const groups = features.filter((f) => f.id !== "folders");
         <h2 class="h2 md">
           Every tool says what it is for, <i>and every edit what it changed</i>
         </h2>
-        <p class="body">
-          Rest the pointer on a tool to read what it is for. Open History to read what each change
-          did, in words, saved with the photo.
-        </p>
+        <p class="body">Rest the pointer on a tool to read what it is for; History says what each change did.</p>
         <a class="more" href="/shows-its-work/">how it shows its work →</a>
       </div>
       <div class="pair">
@@ -128,45 +125,24 @@ const groups = features.filter((f) => f.id !== "folders");
   </section>
 
   <section id="proof" class="sec dash">
-    <div class="grid3" style="--gap: 36px">
-      <article class="card flex" style="--rot: -0.5deg">
-        <span class="tape"></span>
-        <h2 class="h3">Shows its work</h2>
-        <p class="small">
-          Every change is written down in words and saved beside the photo, so Undo still works next
-          week.
-        </p>
-        <a class="more end" href="/shows-its-work/">how it shows its work →</a>
-      </article>
+    <div class="grid2" style="--gap: 36px">
       <article class="card flex" style="--rot: 0.5deg">
         <span class="tape"></span>
         <h2 class="h3">Works with the light</h2>
-        <p class="small">
-          While you edit, the photo stays as the light the camera recorded, with no ceiling at
-          white. It is fitted to your screen only at the end, so highlights you push still hold.
-        </p>
+        <p class="small">The photo stays as the camera recorded it until the end, so pushed highlights hold.</p>
         <a class="more end" href="/scene-referred/">scene-referred editing, explained →</a>
       </article>
       <article class="card flex" style="--rot: -0.4deg">
         <span class="tape"></span>
         <h2 class="h3">Your files, your computer</h2>
-        <p class="small">
-          Edits live in a small sidecar file beside each raw. No account, no telemetry, and other
-          editors' files are left alone.
-        </p>
+        <p class="small">Your edits live in a small file beside each raw. No account, no telemetry.</p>
         <a class="more end" href="/community/#safe">is it safe for my photos? →</a>
       </article>
     </div>
   </section>
 
   <section id="features" class="sec dash">
-    <div class="split" style="--cols: 1.2fr 1fr; --gap: 72px; --align: end">
-      <h2 class="h2">What you can do <i>with a raw</i></h2>
-      <p class="body">
-        Open a folder and start editing, with nothing to import first. Each photo's edit and its
-        whole history sit in a small .apxmp file beside it.
-      </p>
-    </div>
+    <h2 class="h2">What you can do <i>with a raw</i></h2>
     <div class="grid4">
       {
         groups.map((f) => (
@@ -187,10 +163,7 @@ const groups = features.filter((f) => f.id !== "folders");
         <p class="eyebrow">grows with you</p>
         <h2 class="h2 md">Start with a few tools, <i>and go deeper when you want to</i></h2>
       </div>
-      <p class="body" style="font-size: 17px">
-        Because Apertrust shows its work, it teaches as you go: you learn what your edits did from
-        the edits themselves.
-      </p>
+      <p class="body" style="font-size: 17px">It teaches as you go: your edits say what they did.</p>
     </div>
     <div class="grid3">
       <article class="card flex" style="--rot: -0.5deg; gap: 14px">
@@ -210,11 +183,7 @@ const groups = features.filter((f) => f.id !== "folders");
             >
           </div>
         </div>
-        <p class="small">
-          A raw opens with the camera's white balance and a tone mapper already applied, so the
-          first thing you see is a picture ready to refine. A few clear tools, each saying what it
-          is for.
-        </p>
+        <p class="small">A raw opens ready to refine, with a few clear tools.</p>
       </article>
       <article class="card flex" style="--rot: 0.4deg; gap: 14px">
         <span class="tape"></span>
@@ -237,10 +206,7 @@ const groups = features.filter((f) => f.id !== "folders");
             <span style="display: block">Tones · Shadows ↑</span>
           </div>
         </div>
-        <p class="small">
-          Your history says what each change did, in words. Click any step to see the photo as it
-          was then.
-        </p>
+        <p class="small">Click any step in History to see the photo as it was then.</p>
       </article>
       <article class="card flex" style="--rot: -0.3deg; gap: 14px">
         <span class="tape"></span>
@@ -273,9 +239,7 @@ const groups = features.filter((f) => f.id !== "folders");
             Nothing taken away to keep it simple.
           </div>
         </div>
-        <p class="small">
-          Every tool in one place, each keeping its depth in its own tabs.
-        </p>
+        <p class="small">Every tool keeps its depth in its own tabs.</p>
       </article>
     </div>
   </section>
@@ -286,22 +250,14 @@ const groups = features.filter((f) => f.id !== "folders");
     </h2>
     <div class="grid2">
       <div class="card flex" style="--rot: -0.4deg; padding: 26px 28px 24px">
-        <p class="body">
-          Apertrust grows tool by tool, and each release's notes say what it does, what it doesn't
-          do yet and its known issues.
-        </p>
+        <p class="body">Each release's notes say what it does, what it doesn't do yet and its known issues.</p>
         <a class="more end" href="/changelog/">what it does and doesn't do yet →</a>
       </div>
       <div class="card flex" style="--rot: 0.4deg; padding: 26px 28px 24px">
-        <p style="font-size: 17px; line-height: 1.45">
-          Built with heavy AI assistance. A person reviews what lands and signs off every commit.
-        </p>
+        <p style="font-size: 17px; line-height: 1.45">Built with AI agents, driven by engineers.</p>
         <a class="more" href="/roots/#how-its-made">how it's made →</a>
       </div>
     </div>
-    <span class="mono" style="font-size: 13px; color: var(--ink-mid)"
-      >try it on your own raws and tell us what works and what doesn't</span
-    >
   </section>
 </Layout>
 
