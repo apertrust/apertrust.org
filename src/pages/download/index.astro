@@ -1,15 +1,25 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import { latest, filesOf } from "../../changelog";
 
-const latest = "https://github.com/apertrust/apertrust/releases/latest";
 const releases = "https://github.com/apertrust/apertrust/releases";
 
-// The files of each system. Names are generic: the release's own page holds the exact ones.
+// The newest release's files, by their exact names, from its notes' build number
+// (src/downloads.ts). Without one, every link leads to the releases page.
+const release = await latest();
+const files = release && filesOf(release);
+const page = files?.page ?? releases;
+const link = (f?: { url: string }) => f?.url ?? releases;
+const named = (f: { name: string } | undefined, generic: string) => f?.name ?? generic;
+const generic = (labels: string[]) => labels.map((label) => ({ label, name: label, url: page }));
 const platforms = [
-  { os: "macos", name: "macOS", files: [".dmg, Apple silicon", ".dmg, Intel"] },
-  { os: "windows", name: "Windows", files: ["installer .exe", "portable .zip", "on Arm"] },
-  { os: "linux", name: "Linux", files: [".AppImage", ".deb", ".rpm", ".tar.gz"] },
-  { os: "android", name: "Android", files: [".apk, experimental"] },
+  ...(files?.platforms ?? [
+    { os: "macos", name: "macOS", files: generic([".dmg, Apple silicon", ".dmg, Intel"]) },
+    { os: "windows", name: "Windows", files: generic(["installer .exe", "portable .zip", "on Arm"]) },
+    { os: "linux", name: "Linux", files: generic([".AppImage", ".deb", ".rpm", ".tar.gz"]) },
+  ]),
+  // Android's APK has no name of its own to link yet: the release's page.
+  { os: "android", name: "Android", files: generic([".apk, experimental"]) },
 ];
 ---
 
@@ -31,11 +41,12 @@ const platforms = [
         <span class="tape"></span>
         <p class="eyebrow suggested">suggested for your system</p>
         <h2 class="osname">Apertrust for <i>macOS</i></h2>
-        <a class="btn big-btn" href={latest}>Download for macOS</a>
+        <a class="btn big-btn" href={link(files?.macos.arm)}>Download for macOS</a>
         <p class="note">
-          apertrust-…-macos-arm64.dmg · a disk image for Apple silicon · macOS 11 or later
+          {named(files?.macos.arm, "apertrust-…-macos-arm64.dmg")} · a disk image for Apple silicon ·
+          macOS 11 or later
         </p>
-        <a class="more" href={latest}>Intel Mac? Get the .dmg for Intel →</a>
+        <a class="more" href={link(files?.macos.intel)}>Intel Mac? Get the .dmg for Intel →</a>
         <div class="dash card-foot">
           <a class="more" href="#other-platforms">Not your system? Other platforms ↓</a>
           <a class="more" href="/changelog/">release notes and known issues →</a>
@@ -45,11 +56,12 @@ const platforms = [
         <span class="tape"></span>
         <p class="eyebrow suggested">suggested for your system</p>
         <h2 class="osname">Apertrust for <i>Windows</i></h2>
-        <a class="btn big-btn" href={latest}>Download for Windows</a>
+        <a class="btn big-btn" href={link(files?.windows.setup)}>Download for Windows</a>
         <p class="note">
-          apertrust-…-windows-x64-setup.exe · installer, no administrator needed
+          {named(files?.windows.setup, "apertrust-…-windows-x64-setup.exe")} · installer, no
+          administrator needed
         </p>
-        <a class="more" href={latest}>Portable .zip, or Windows on Arm? →</a>
+        <a class="more" href={files ? "#other-platforms" : page}>Portable .zip, or Windows on Arm? →</a>
         <div class="dash card-foot">
           <a class="more" href="#other-platforms">Not your system? Other platforms ↓</a>
           <a class="more" href="/changelog/">release notes and known issues →</a>
@@ -59,9 +71,12 @@ const platforms = [
         <span class="tape"></span>
         <p class="eyebrow suggested">suggested for your system</p>
         <h2 class="osname">Apertrust for <i>Linux</i></h2>
-        <a class="btn big-btn" href={latest}>Download for Linux</a>
-        <p class="note">apertrust-…-linux-x86_64.AppImage · for most distributions from 2022 on</p>
-        <a class="more" href={latest}>.deb, .rpm, .tar.gz, or Arm (aarch64)? →</a>
+        <a class="btn big-btn" href={link(files?.linux.appimage)}>Download for Linux</a>
+        <p class="note">
+          {named(files?.linux.appimage, "apertrust-…-linux-x86_64.AppImage")} · for most
+          distributions from 2022 on
+        </p>
+        <a class="more" href={files ? "#other-platforms" : page}>.deb, .rpm, .tar.gz, or Arm (aarch64)? →</a>
         <div class="dash card-foot">
           <a class="more" href="#other-platforms">Not your system? Other platforms ↓</a>
           <a class="more" href="/changelog/">release notes and known issues →</a>
@@ -77,7 +92,7 @@ const platforms = [
                 {p.files.map((f, i) => (
                   <>
                     {i > 0 && <span class="sep"> · </span>}
-                    <a href={latest}>{f}</a>
+                    <a href={f.url} title={f.name}>{f.label}</a>
                   </>
                 ))}
               </p>
@@ -86,6 +101,7 @@ const platforms = [
         }
         <div class="list-links">
           <a class="more" href="/changelog/">release notes and known issues →</a>
+          {files && <a class="more" href={files.sums}>SHA256SUMS →</a>}
           <a class="more" href={releases}>every release →</a>
         </div>
       </aside>
@@ -265,7 +281,7 @@ sha256sum -c --ignore-missing SHA256SUMS          # Linux</span
       <div class="stack" style="--gap: 6px">
         <h3 class="h3" style="font-size: 22px">Android tablets</h3>
         <p class="small">An experiment: an APK for arm64 tablets with Android 11 or later.</p>
-        <a class="more" href={latest}>in the release's files →</a>
+        <a class="more" href={page}>in the release's files →</a>
       </div>
       <div class="stack" style="--gap: 6px">
         <h3 class="h3" style="font-size: 22px">Before you rely on it</h3>
