@@ -27,11 +27,7 @@ const proofs = [
         <h1 class="h1" style="line-height: 0.98">
           Every change to your photo, <i>written down in words</i>
         </h1>
-        <p class="lead">
-          Apertrust tells you what happened to your photo. Every change has its line in History,
-          help moves the same sliders you would and says so, and a tool that is off leaves your
-          photo alone. This page shows how.
-        </p>
+        <p class="lead">Apertrust tells you what happened to your photo. This page shows how.</p>
       </div>
       <div class="stack boxes" style="--gap: 22px; padding-top: 6px">
         {
@@ -56,8 +52,7 @@ const proofs = [
         <h2 class="h2">Every edit <i>says what it changed</i></h2>
       </div>
       <p class="aside">
-        The History tab keeps every change as a line in words: the tool, what moved and which way,
-        who made it and when. Click any line and the photo goes back to how it was at that step.
+        History keeps every change as a line in words. Click a line to see the photo as it was then.
       </p>
     </div>
     <div class="split" style="--cols: 1fr 380px; --gap: 56px">
@@ -97,15 +92,10 @@ const proofs = [
         </div>
         <ul class="ticks" style="margin-top: 26px">
           <li><span>One line for each change, in words, with before and after in its tooltip.</span></li>
-          <li><span>Who made it and when, in its tooltip; a tag on the line when it wasn't you: Auto, a style or an assistant.</span></li>
+          <li><span>A tag on the line when it wasn't you: Auto, a style or an assistant.</span></li>
           <li><span>Click a step to see the photo as it was; Shift-click to open its tool.</span></li>
           <li><span>The switch on a step turns its tool off and on, keeping its values.</span></li>
-          <li>
-            <span
-              >Saved beside the photo, so Undo and Redo still work when you open it again next
-              week.</span
-            >
-          </li>
+          <li><span>Saved beside the photo, so Undo still works next week.</span></li>
         </ul>
       </div>
     </div>
@@ -118,8 +108,8 @@ const proofs = [
         <h2 class="h2">Help moves ordinary sliders <i>and says what it did</i></h2>
       </div>
       <p class="aside">
-        When Apertrust helps, it sets the same sliders you would, writes a line in History, and goes
-        away with one Undo. You stay the editor.
+        When Apertrust helps, it sets the same sliders you would and writes a line in History. You
+        stay the editor.
       </p>
     </div>
     <div class="split" style="--cols: 1.1fr 1fr; --gap: 56px">
@@ -156,14 +146,11 @@ const proofs = [
         </div>
         <p class="aside">
           <b style="font-weight: 500">Exposure's picker.</b> Draw a box on something that should be
-          middle grey, or a lightness you choose, or match it to a reference kept from another
-          photo, and the Exposure slider moves to match. If the area has clipped pixels, or the
-          pick can't reach its target, a warning under the slider says so.
+          middle grey, or match a reference from another photo, and the slider moves to match.
         </p>
         <p class="aside">
-          <b style="font-weight: 500">It is the ordinary slider.</b> Keep going from where the pick left
-          it, or take it back with one Undo. White balance, Colour calibration, Colour balance,
-          Levels and Dynamic range pick from the photo the same way.
+          <b style="font-weight: 500">It is the ordinary slider.</b> Keep going from there, or take it
+          back with one Undo. Other tools pick from the photo the same way.
         </p>
         <p class="note">The slider as the app draws it; the value is an example.</p>
       </div>
@@ -176,18 +163,14 @@ const proofs = [
         <p class="eyebrow">what the tests hold</p>
         <h2 class="h2">Promises the code keeps, <i>tested on every change</i></h2>
       </div>
-      <p class="aside">
-        Each card names what holds it: a test that runs on every change, or how the app is
-        built.
-      </p>
+      <p class="aside">Each card names what holds it.</p>
     </div>
     <div class="grid4">
       <article class="card flex" style="--rot: -0.5deg; padding: 30px 24px 22px">
         <span class="tape"></span>
         <h3 class="h3" style="font-size: 24px">Off is off</h3>
         <p class="small">
-          A tool that is off leaves the photo exactly as it was, whatever its sliders hold. Turn it
-          back on and its values are still there.
+          A tool that is off leaves the photo exactly as it was, and keeps its values.
         </p>
         <span class="proof">tested: the render is unchanged, byte for byte</span>
       </article>
@@ -204,8 +187,7 @@ const proofs = [
         <span class="tape"></span>
         <h3 class="h3" style="font-size: 24px">Each slider does what it says</h3>
         <p class="small">
-          What each control changes, what it leaves alone and what zero means are written down for
-          every tool.
+          What each control changes and leaves alone is written down for every tool.
         </p>
         <span class="proof">tested: every row of each tool's table</span>
       </article>
@@ -225,9 +207,7 @@ const proofs = [
       <h2 class="h2">The same rule <i>for everything new</i></h2>
       <div class="stack" style="--gap: 16px; max-width: 720px">
         <p class="body">
-          Every feature Apertrust adds follows it: it shows what it did, in words, and one Undo
-          takes it back. How close the processing is to its reference is measured whenever the
-          processing changes, and the method is open.
+          Every feature Apertrust adds shows what it did, in words, and one Undo takes it back.
         </p>
         <div class="btn-row">
           <a class="btn" href="/download/">Download</a>
