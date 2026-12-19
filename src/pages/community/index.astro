@@ -35,9 +35,7 @@ const index = [
     <div class="ways">
       <article class="card flex way main" style="--rot: -0.4deg">
         <h2 class="h3"><Icon name="message-circle" size={28} />Talk to us</h2>
-        <p class="small">
-          Questions, first impressions, photos you edited: the community chats on Discord.
-        </p>
+        <p class="small">Questions, first impressions, photos you edited.</p>
         <div class="btn-row even">
           <DiscordButton />
           <a class="btn2" href={`${repo}/discussions`}>GitHub Discussions</a>
@@ -45,16 +43,12 @@ const index = [
       </article>
       <article class="card flex way" style="--rot: 0.4deg">
         <h2 class="h3"><Icon name="book-open" size={28} />Learn it</h2>
-        <p class="small">The Apertrust Guide explains each window and tool, with a first edit to follow.</p>
+        <p class="small">The Apertrust Guide, with a first edit to follow.</p>
         <a class="more end" href="https://guide.apertrust.org">open the guide →</a>
       </article>
       <article class="card flex way" style="--rot: -0.3deg">
         <h2 class="h3"><Icon name="bug" size={28} />Report a bug</h2>
-        <p class="small">
-          Something doesn't work, or a photo doesn't look as it should. The form asks for the steps,
-          your camera and file format, your system and graphics card, and <code>apertrust
-          --version</code>.
-        </p>
+        <p class="small">Something doesn't work, or a photo doesn't look as it should.</p>
         <a class="more end" href={`${repo}/issues/new?template=bug.yml`}>report a bug on GitHub →</a>
       </article>
       <article class="card flex way" style="--rot: 0.5deg">
@@ -64,28 +58,19 @@ const index = [
       </article>
       <article class="card flex way" style="--rot: -0.5deg">
         <h2 class="h3"><Icon name="git-pull-request" size={28} />Contribute</h2>
-        <p class="small">
-          Code, translations, or testing with your camera's raws: how to start, and the rules every
-          change follows.
-        </p>
+        <p class="small">Code, translations, or testing with your camera's raws.</p>
         <a class="more end" href={`${repo}/blob/main/CONTRIBUTING.md`}>how to contribute →</a>
       </article>
       <article class="card flex way" style="--rot: 0.3deg">
         <h2 class="h3"><Icon name="shield" size={28} />A security problem</h2>
-        <p class="small">Report it privately, never in a public issue; you hear back within 7 days.</p>
+        <p class="small">Report it privately; you hear back within 7 days.</p>
         <a class="more end" href={`${repo}/security/advisories/new`}>report it privately →</a>
       </article>
     </div>
   </section>
 
   <section id="faq" class="sec dash faq-head">
-    <div class="split" style="--cols: 1.4fr 1fr; --gap: 56px; --align: end">
-      <h2 class="h2">Questions <i>people ask first</i></h2>
-      <p class="body">
-        What a release has and lacks changes, and its notes are in the{" "}
-        <a href="/changelog/">changelog</a>; these answers don't.
-      </p>
-    </div>
+    <h2 class="h2">Questions <i>people ask first</i></h2>
     <nav aria-label="Questions" class="idx">
       {index.map(([id, q]) => <a href={`#${id}`}>{q} →</a>)}
     </nav>
@@ -123,11 +108,8 @@ const index = [
       <h2 class="h3">Is it safe for my photos?</h2>
       <div class="a">
         <p class="body">
-          The original file is never touched. Your edit, with its whole history, is a small readable
-          .apxmp file beside the photo, and nothing is written there until something about the photo
-          changes. Other editors' files are never touched either. Apertrust is young, so keep
-          backups as you always would, and keep your usual editor for work that matters until it
-          does what you need.
+          The original file is never touched: your edit is a small readable .apxmp file beside it,
+          and other editors' files are left alone. Apertrust is young, so keep backups as always.
         </p>
         <a class="more" href="/changelog/">known issues, in the release notes →</a>
       </div>
@@ -137,11 +119,9 @@ const index = [
       <h2 class="h3">Why the GPU?</h2>
       <div class="a">
         <p class="body">
-          So a slider answers as you drag it, on large raws too: an exposure change on a
-          61-megapixel raw reaches the screen in about 10 ms on an Apple M4. The photo is uploaded to
-          the graphics card once and every tool runs there, with no trip back between them. Without
-          a graphics card it still runs, on a software one (WARP on Windows, Mesa's lavapipe on
-          Linux), much more slowly, about 0.3 s for that change on lavapipe. A Mac needs its graphics card.
+          So a slider answers as you drag it: an exposure change on a 61-megapixel raw reaches the
+          screen in about 10 ms on an Apple M4. Without a graphics card it runs on a software one,
+          much more slowly.
         </p>
         <a class="more" href="/download/#requirements">what it needs →</a>
       </div>
@@ -151,10 +131,9 @@ const index = [
       <h2 class="h3">Does it read my darktable edits?</h2>
       <div class="a">
         <p class="body">
-          It reads the ratings, rejects and colour labels in darktable's .xmp files. Reading
-          darktable's edits themselves is the goal, once every tool they use is in Apertrust; each
-          release's notes say how far it goes. Apertrust keeps its edits in its own file beside
-          darktable's, so you can use both on the same folder.
+          It reads the ratings, rejects and colour labels in darktable's .xmp files; reading the
+          edits themselves is the goal. Its own edits go in a file beside darktable's, so you can
+          use both.
         </p>
         <a class="more" href="/changelog/">what this release reads →</a>
       </div>
@@ -164,10 +143,8 @@ const index = [
       <h2 class="h3">Why is it unsigned?</h2>
       <div class="a">
         <p class="body">
-          Signing for macOS and Windows needs a paid developer certificate from Apple and one from
-          Microsoft, and the packages aren't signed with them yet. Signing is planned, with no date.
-          Until then each package's checksum is published in SHA256SUMS beside it, and the download
-          page shows the one-time steps past the warning.
+          Signing needs paid certificates from Apple and Microsoft, and is planned, with no date.
+          Until then each package's checksum is in SHA256SUMS beside it.
         </p>
         <a class="more" href="/download/#first-open">the first-open steps →</a>
       </div>
@@ -177,9 +154,8 @@ const index = [
       <h2 class="h3">Does it phone home?</h2>
       <div class="a">
         <p class="body">
-          No. There is no account, no cloud and no telemetry; your photos never leave your
-          computer. It goes online only when you ask it to download something, such as the sample
-          photos from Help › Get Sample Photos….
+          No: no account, no cloud, no telemetry. It goes online only when you ask it to download
+          something, such as the sample photos.
         </p>
       </div>
     </article>
@@ -189,9 +165,8 @@ const index = [
       <div class="a">
         <p class="body">
           Two developers worked on Apertrust before it went public, and we hope more join us.
-          Waiting before you rely on a young editor is fair. What protects your work either way: the original is never
-          touched, your edits are readable files beside your photos, the code is GPL-3.0-or-later,
-          and each tool's design is written down in the public repository.
+          Waiting before you rely on a young editor is fair. Either way, your edits are readable
+          files beside your photos, and the code is GPL.
         </p>
         <a class="more" href={`${repo}/blob/main/GOVERNANCE.md`}>how the project is run →</a>
       </div>
@@ -202,10 +177,8 @@ const index = [
       <div class="a">
         <p class="body">
           Raws from Canon, Fujifilm, Nikon, Sony, Panasonic, OM System and Olympus, Pentax, Leica,
-          Phase One and Samsung, and DNG files, phones' included, read by rawler, a raw decoder
-          written in Rust, and tested against the raw.pixls.us samples. Each release's notes list the formats it doesn't read yet. If
-          your camera's raws fail, open an issue with the camera's model and, if you can, a sample
-          raw.
+          Phase One and Samsung, and DNG files, phones' included. If yours fail, open an issue with
+          the camera's model and a sample raw.
         </p>
         <div class="links">
           <a class="more" href="/changelog/">what this release reads →</a>
@@ -237,10 +210,6 @@ const index = [
   .way .h3 :global(svg) {
     flex: none;
     color: var(--amber-deep);
-  }
-  .way code {
-    font-family: var(--mono);
-    font-size: 0.9em;
   }
   .faq-head {
     padding-bottom: 8px;
