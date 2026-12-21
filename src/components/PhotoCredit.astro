@@ -1,35 +1,47 @@
 ---
-// A screenshot's credit, as its photos' licence asks: the Viewer's photo with its author, post
-// and licence, then the authors of the Browser's thumbnails.
+// A screenshot's credit, as its photos' licence asks: the Viewer's photo, if one is shown, with
+// its author, post and licence, then the authors of the Browser's thumbnails.
 import { authors, photos } from "../photos";
 
 interface Props {
-  /** The photos the screenshot shows: the Viewer's first, then the Browser's. */
-  files: string[];
+  /** The photo in the Viewer, if the shot shows one. */
+  viewer?: string;
+  /** The photos among the Browser's thumbnails. */
+  browser: string[];
 }
-const { files } = Astro.props;
-const [viewer, ...browser] = files;
-const photo = photos[viewer];
-if (!photo) throw new Error(`no credit for the sample photo ${viewer}`);
-const others = authors(browser.filter((f) => f !== viewer)).filter((p) => p.author !== photo.author);
+const { viewer, browser } = Astro.props;
+const photo = viewer ? photos[viewer] : undefined;
+if (viewer && !photo) throw new Error(`no credit for the sample photo ${viewer}`);
+const others = authors(browser).filter((p) => p.author !== photo?.author);
+const licence = "https://creativecommons.org/licenses/by-sa/4.0/";
 ---
 
 <p class="credit">
-  Photo: {photo.author}, “<a href={photo.url}>{photo.title}</a>”, Play Raw on discuss.pixls.us · <a
-    href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a
-  > · rendered with Apertrust{
-    others.length > 0 && (
+  {
+    photo ? (
       <>
-        <br />
-        In the Browser, also from Play Raw under CC BY-SA 4.0:{" "}
-        {others.map((p, i) => (
+        Photo: {photo.author}, “<a href={photo.url}>{photo.title}</a>”, Play Raw on discuss.pixls.us ·{" "}
+        <a href={licence}>CC BY-SA 4.0</a> · rendered with Apertrust
+        {others.length > 0 && (
           <>
-            {i > 0 && (i === others.length - 1 ? " and " : ", ")}
-            <a href={p.url}>{p.author}</a>
+            <br />
+            In the Browser, also from Play Raw under CC BY-SA 4.0:{" "}
           </>
-        ))}
-        .
+        )}
+      </>
+    ) : (
+      <>
+        Photos from Play Raw on discuss.pixls.us under <a href={licence}>CC BY-SA 4.0</a>, rendered with
+        Apertrust:{" "}
       </>
     )
   }
+  {
+    others.map((p, i) => (
+      <>
+        {i > 0 && (i === others.length - 1 ? " and " : ", ")}
+        <a href={p.url}>{p.author}</a>
+      </>
+    ))
+  }{others.length > 0 && "."}
 </p>

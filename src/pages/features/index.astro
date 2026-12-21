@@ -42,7 +42,7 @@ const toolsGuide = "https://guide.apertrust.org/development/en/tools/processing/
           </div>
           <figure class="stack" style="--gap: 12px">
             <Shot label={f.shot} src={f.src} />
-            {f.photos && <PhotoCredit files={f.photos} />}
+            {(f.viewer || f.browser) && <PhotoCredit viewer={f.viewer} browser={f.browser ?? []} />}
           </figure>
         </div>
       </section>

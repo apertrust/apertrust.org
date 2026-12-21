@@ -11,7 +11,7 @@ const release = await latest();
 // The groups of tools but the last, folders and history, which the section's text says.
 const groups = features.filter((f) => f.id !== "folders");
 // Everyone whose photo the cards' screenshots show, for the line that credits them.
-const shown = authors(groups.flatMap((f) => f.photos ?? []));
+const shown = authors(groups.flatMap((f) => [...(f.viewer ? [f.viewer] : []), ...(f.browser ?? [])]));
 ---
 
 <Layout
