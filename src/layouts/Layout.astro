@@ -23,7 +23,8 @@ interface Props {
   current?: Current;
   /** The page shows the sunset photo, so the footer credits it. */
   photo?: boolean;
-  /** An image for link previews, under public/. */
+  /** An image for link previews, under public/: by default the home page's screenshot,
+   * as a JPEG, since not every previewer takes WebP. */
   image?: string;
   imageAlt?: string;
 }
@@ -34,8 +35,8 @@ const {
   path,
   current,
   photo = false,
-  image = "/images/sunset-edited.jpg",
-  imageAlt = "A gorge at sunset, edited in Apertrust",
+  image = "/images/share.jpg",
+  imageAlt = "Apertrust with a gorge at sunset in the Viewer, the Browser's thumbnails on the left, and the History tab listing the edit's steps in words",
 } = Astro.props;
 
 const url = new URL(path, Astro.site).href;
