@@ -92,13 +92,21 @@ export const photos: Record<string, Photo> = {
   },
 };
 
-/** The authors of `files`, each once, in their order, with the post of the first photo of theirs. */
-export function authors(files: string[]): Photo[] {
-  const seen = new Map<string, Photo>();
+/** An author and the posts of their photos a screenshot shows. */
+export type Credit = {
+  author: string;
+  posts: Photo[];
+};
+
+/** The authors of `files`, each once, in their order, with every post of theirs among them once. */
+export function authors(files: string[]): Credit[] {
+  const seen = new Map<string, Credit>();
   for (const file of files) {
     const photo = photos[file];
     if (!photo) throw new Error(`no credit for the sample photo ${file}`);
-    if (!seen.has(photo.author)) seen.set(photo.author, photo);
+    const credit = seen.get(photo.author) ?? { author: photo.author, posts: [] };
+    seen.set(photo.author, credit);
+    if (!credit.posts.some((p) => p.url === photo.url)) credit.posts.push(photo);
   }
   return [...seen.values()];
 }

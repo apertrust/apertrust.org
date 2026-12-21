@@ -2,6 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import Shot from "../components/Shot.astro";
 import { features } from "../features";
+import AuthorList from "../components/AuthorList.astro";
 import { authors } from "../photos";
 import Credit from "../components/Credit.astro";
 import { latest } from "../changelog";
@@ -179,13 +180,7 @@ const shown = authors(groups.flatMap((f) => [...(f.viewer ? [f.viewer] : []), ..
           Photos from Play Raw on discuss.pixls.us under{" "}
           <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, rendered with
           Apertrust:{" "}
-          {shown.map((p, i) => (
-            <>
-              {i > 0 && (i === shown.length - 1 ? " and " : ", ")}
-              <a href={p.url}>{p.author}</a>
-            </>
-          ))}
-          .
+          <AuthorList credits={shown} />.
         </p>
       )
     }
