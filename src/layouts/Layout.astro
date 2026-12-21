@@ -1,0 +1,125 @@
+---
+import "@fontsource-variable/fraunces/full.css";
+import "@fontsource-variable/fraunces/full-italic.css";
+// Fraunces has no Cyrillic: Lora draws the letters it lacks.
+import "@fontsource-variable/lora/wght.css";
+import "@fontsource-variable/lora/wght-italic.css";
+import "@fontsource/dm-mono/400.css";
+import "@fontsource/dm-mono/500.css";
+import "@fontsource/caveat/500.css";
+import "@fontsource/caveat/700.css";
+import "../styles/tokens.css";
+import "../styles/site.css";
+import SiteHeader, { type Current } from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import { themeScript } from "../theme";
+
+interface Props {
+  title: string;
+  description: string;
+  /** The page's path, with its slashes: "/download/". */
+  path: string;
+  /** Which main-navigation entry to mark as the current page, if any. */
+  current?: Current;
+  /** The page shows the sunset photo, so the footer credits it. */
+  photo?: boolean;
+  /** An image for link previews, under public/. */
+  image?: string;
+  imageAlt?: string;
+}
+
+const {
+  title,
+  description,
+  path,
+  current,
+  photo = false,
+  image = "/images/sunset-edited.jpg",
+  imageAlt = "A gorge at sunset, edited in Apertrust",
+} = Astro.props;
+
+const url = new URL(path, Astro.site).href;
+const imageUrl = new URL(image, Astro.site).href;
+const fullTitle = path === "/" ? title : `${title} · Apertrust`;
+
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#F4EEE2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#171411" media="(prefers-color-scheme: dark)" />
+    <script is:inline set:html={themeScript} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={url} />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <meta property="og:site_name" content="Apertrust" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+    <slot name="head" />
+  </head>
+  <body style="display: flex; flex-direction: column; min-height: 100vh">
+    <a class="skip" href="#main">Skip to the content</a>
+    <SiteHeader current={current} />
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <SiteFooter photo={photo} />
+    <script is:inline>
+      // A copy button on every command, shown on hover or focus: the command's text, as the
+      // page shows it, copied in one click. Without scripts the commands stay plain text.
+      // Lucide's copy and check icons (ISC licence, lucide.dev), as the app draws them.
+      var icon = function (paths) {
+        return (
+          '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+          'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          paths +
+          "</svg>"
+        );
+      };
+      var copyIcon = icon(
+        '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>' +
+          '<path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+      );
+      var checkIcon = icon('<path d="M20 6 9 17l-5-5"/>');
+      document.querySelectorAll(".code, .notes pre").forEach(function (box) {
+        var text = box.textContent.trim();
+        var button = document.createElement("button");
+        button.type = "button";
+        button.className = "copy";
+        button.innerHTML = copyIcon;
+        button.setAttribute("aria-label", "Copy the command");
+        button.title = "Copy";
+        button.addEventListener("click", function () {
+          navigator.clipboard.writeText(text).then(function () {
+            button.innerHTML = checkIcon;
+            button.setAttribute("aria-label", "Copied");
+            setTimeout(function () {
+              button.innerHTML = copyIcon;
+              button.setAttribute("aria-label", "Copy the command");
+            }, 1500);
+          });
+        });
+        box.classList.add("has-copy");
+        box.appendChild(button);
+      });
+    </script>
+  </body>
+</html>

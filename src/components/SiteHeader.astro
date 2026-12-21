@@ -1,0 +1,282 @@
+---
+// The header every Apertrust site shows: the logo, the main links, the theme button and the
+// source code button, the links folding into a menu on narrow screens. The website draws it
+// from its layout; the Guide installs this repository and draws the same component at the
+// top of its pages.
+//
+// Its colours and type are the website's tokens, src/styles/tokens.css, which a site that
+// draws it loads too. The theme button switches every Apertrust site between light and
+// dark (src/theme.ts); it shows once the page's script has set the theme, so a page read
+// without scripts has none.
+import Logo from "./Logo.astro";
+import Icon from "./Icon.astro";
+import { themeCookie } from "../theme";
+
+export type Current = "features" | "download" | "shows" | "roots" | "community" | "changelog" | "blog" | "guide";
+
+interface Props {
+  /** Which link to mark as the current page, if any. */
+  current?: Current;
+  /** Where the website's pages are: "" on the website itself, "https://apertrust.org" elsewhere. */
+  origin?: string;
+}
+
+const { current, origin = "" } = Astro.props;
+
+const nav: { key: Current; href: string; label: string }[] = [
+  { key: "features", href: `${origin}/features/`, label: "features" },
+  { key: "download", href: `${origin}/download/`, label: "download" },
+  { key: "shows", href: `${origin}/shows-its-work/`, label: "shows its work" },
+  { key: "roots", href: `${origin}/roots/`, label: "our roots" },
+  { key: "community", href: `${origin}/community/`, label: "community" },
+  { key: "changelog", href: `${origin}/changelog/`, label: "changelog" },
+  { key: "blog", href: `${origin}/blog/`, label: "blog" },
+  { key: "guide", href: "https://guide.apertrust.org", label: "guide" },
+];
+const repo = "https://github.com/apertrust/apertrust";
+---
+
+<header class="site-header">
+  <a class="logo" href={`${origin}/`} aria-label="Apertrust, home"><Logo /></a>
+  <nav class="nav" aria-label="Main">
+    {
+      nav.map((n) => (
+        <a href={n.href} aria-current={n.key === current ? "page" : undefined}>
+          {n.label}
+        </a>
+      ))
+    }
+  </nav>
+  <div class="end">
+    <button class="theme" type="button" aria-pressed="false" aria-label="Dark theme" title="Dark theme">
+      <span class="to-dark"><Icon name="moon" size={18} /></span>
+      <span class="to-light"><Icon name="sun" size={18} /></span>
+    </button>
+    <a class="gh" href={repo}><Icon name="code" size={16} />source code</a>
+    <details class="menu">
+      <summary aria-label={`Menu: ${nav.map((n) => n.label).join(", ")}, source code`}>menu</summary>
+      <nav aria-label="Main, menu">
+        {
+          nav.map((n) => (
+            <a href={n.href} aria-current={n.key === current ? "page" : undefined}>
+              {n.label}
+            </a>
+          ))
+        }
+        <a href={repo}>source code</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<script is:inline define:vars={{ themeCookie }}>
+  // The theme button: the other theme, chosen for every Apertrust site, a cookie on
+  // apertrust.org when the page is there. Until one is chosen, the page follows the computer.
+  (function () {
+    var root = document.documentElement;
+    var host = location.hostname;
+    var domain = host === "apertrust.org" || host.endsWith(".apertrust.org") ? "; domain=apertrust.org" : "";
+    var sync = function () {
+      var dark = root.dataset.theme === "dark";
+      document.querySelectorAll(".site-header .theme").forEach(function (button) {
+        button.setAttribute("aria-pressed", String(dark));
+      });
+    };
+    document.querySelectorAll(".site-header .theme").forEach(function (button) {
+      button.addEventListener("click", function () {
+        var theme = root.dataset.theme === "dark" ? "light" : "dark";
+        root.dataset.theme = theme;
+        document.cookie = themeCookie + "=" + theme + "; path=/; max-age=31536000; samesite=lax" + domain;
+        sync();
+      });
+    });
+    matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function (event) {
+      if (new RegExp("(?:^|; )" + themeCookie + "=").test(document.cookie)) return;
+      root.dataset.theme = event.matches ? "dark" : "light";
+      sync();
+    });
+    sync();
+  })();
+</script>
+
+<style>
+  .site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 84px;
+    padding: 0 var(--pad);
+  }
+  a {
+    color: var(--ink);
+  }
+  a:hover {
+    color: var(--amber-deep);
+  }
+  a:focus-visible,
+  summary:focus-visible {
+    outline: 3px solid var(--amber);
+    outline-offset: 3px;
+  }
+  .logo {
+    display: flex;
+    text-decoration: none;
+  }
+  .logo:hover {
+    color: var(--ink);
+  }
+  .nav {
+    display: flex;
+    gap: 30px;
+    font-family: var(--mono);
+    font-size: 14px;
+  }
+  .nav a {
+    text-decoration: none;
+    padding: 10px 0;
+  }
+  .nav a[aria-current="page"] {
+    color: var(--amber-deep);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+    text-decoration-color: var(--amber);
+  }
+  .end {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .theme {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border: 0;
+    border-radius: 23px;
+    background: var(--paper-alt);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  :global(:root[data-theme]) .theme {
+    display: inline-flex;
+  }
+  .theme:hover {
+    color: var(--amber-deep);
+  }
+  .theme:focus-visible {
+    outline: 3px solid var(--amber);
+    outline-offset: 3px;
+  }
+  .theme span {
+    display: flex;
+  }
+  /* The theme it switches to: the moon on the light page, the sun on the dark. */
+  :global(:root[data-theme="dark"]) .to-dark,
+  :global(:root:not([data-theme="dark"])) .to-light {
+    display: none;
+  }
+  .gh {
+    display: inline-flex;
+    align-items: center;
+    height: 46px;
+    padding: 0 22px;
+    border-radius: 23px;
+    gap: 8px;
+    background: var(--ink);
+    color: var(--paper);
+    text-decoration: none;
+    font-family: var(--mono);
+    font-size: 14px;
+  }
+  .gh :global(svg) {
+    flex: none;
+  }
+  .gh:hover {
+    background: var(--amber-deep);
+    color: var(--paper);
+  }
+  .menu {
+    display: none;
+  }
+  .menu summary {
+    list-style: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    height: 44px;
+    padding: 0 16px;
+    border-radius: 22px;
+    border: 1.5px solid var(--ink);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 14px;
+  }
+  .menu summary::-webkit-details-marker {
+    display: none;
+  }
+  .menu nav {
+    position: absolute;
+    right: 16px;
+    top: 64px;
+    z-index: 5;
+    min-width: 220px;
+    padding: 8px 20px;
+    display: flex;
+    flex-direction: column;
+    background: var(--card);
+    box-shadow: 0 14px 30px rgba(60, 40, 20, 0.22);
+    font-family: var(--mono);
+    font-size: 15px;
+  }
+  .menu nav a {
+    min-height: 46px;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    border-top: 1px solid var(--line);
+  }
+  .menu nav a:first-child {
+    border-top: 0;
+  }
+  .menu nav a[aria-current="page"] {
+    color: var(--amber-deep);
+  }
+
+  @media (max-width: 1100px) {
+    .nav {
+      gap: 20px;
+    }
+  }
+
+  /* The links and the button need about 1,300px; narrower, they fold into the menu. */
+  @media (max-width: 1300px) {
+    .nav,
+    .gh {
+      display: none;
+    }
+    .menu summary,
+    .theme {
+      height: 44px;
+    }
+    .theme {
+      width: 44px;
+    }
+    .menu {
+      display: block;
+    }
+    .site-header {
+      position: relative;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .site-header {
+      min-height: 64px;
+      padding: 0 16px 0 24px;
+    }
+  }
+</style>

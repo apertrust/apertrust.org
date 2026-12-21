@@ -1,0 +1,40 @@
+---
+// The full logo, public/logo.svg, drawn inline so the page can colour it: dark on the paper,
+// light in the footer. The same file is what the 404 page shows.
+import svg from "../../public/logo.svg?raw";
+
+interface Props {
+  size?: "header" | "footer";
+  light?: boolean;
+}
+const { size = "header", light = false } = Astro.props;
+---
+
+<span class:list={["mark", size, { light }]} aria-hidden="true" set:html={svg} />
+
+<style>
+  .mark {
+    display: block;
+    line-height: 0;
+    color: var(--ink);
+    --square: var(--amber);
+  }
+  .mark.light {
+    color: #f4eee2;
+    --square: #dc7028;
+  }
+  .mark :global(svg) {
+    display: block;
+    width: auto;
+    height: 32px;
+  }
+  .mark.footer :global(svg) {
+    height: 45px;
+  }
+  .mark :global(path[fill="#1E1A16"]) {
+    fill: currentColor;
+  }
+  .mark :global(path[fill="#D66A20"]) {
+    fill: var(--square);
+  }
+</style>

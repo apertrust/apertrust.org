@@ -1,0 +1,121 @@
+---
+// One release's notes, rendered from its file as it is, beside the list of every release.
+// With `summary`, only the notes up to the end of their first section, Highlights, and a
+// link to the whole notes.
+import { render } from "astro:content";
+import ReleaseFiles from "./ReleaseFiles.astro";
+import { filesOf, type Release } from "../changelog";
+
+interface Props {
+  shown: Release;
+  all: Release[];
+  summary?: boolean;
+}
+const { shown, all, summary = false } = Astro.props;
+const { Content } = await render(shown.entry);
+const latest = all[0]?.version;
+// The rendered notes up to their second section's heading: the title, the intro and Highlights.
+const html = shown.entry.rendered?.html ?? "";
+const second = html.indexOf("<h2", html.indexOf("<h2") + 1);
+const short = summary && second > 0 ? html.slice(0, second) : undefined;
+const files = filesOf(shown);
+---
+
+<section class="sec top changelog">
+  <nav class="releases" aria-label="Releases">
+    <p class="eyebrow">changelog</p>
+    <ul>
+      {
+        all.map((r) => (
+          <li>
+            <a
+              href={`/changelog/${r.version}/`}
+              aria-current={r.version === shown.version ? "page" : undefined}
+            >
+              {r.version}
+              {r.version === latest && <span class="tag">latest</span>}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <a class="more" href="https://github.com/apertrust/apertrust/releases">every download →</a>
+  </nav>
+  <article class="notes">
+    {
+      short ? (
+        <>
+          <Fragment set:html={short} />
+          <a class="more" href={`/changelog/${shown.version}/`}>
+            the whole notes for {shown.version} →
+          </a>
+        </>
+      ) : (
+        <Content />
+      )
+    }
+    {files && <ReleaseFiles version={shown.version} files={files} />}
+  </article>
+</section>
+
+<style>
+  .changelog {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 760px);
+    gap: 72px;
+    align-items: start;
+  }
+  .releases {
+    position: sticky;
+    top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .releases ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-family: var(--mono);
+    font-size: 16px;
+  }
+  .releases li a {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 6px 0;
+    color: var(--ink-soft);
+    text-decoration: none;
+  }
+  .releases li a:hover {
+    color: var(--ink);
+  }
+  .releases li a[aria-current="page"] {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--amber);
+    text-underline-offset: 6px;
+  }
+  .tag {
+    font-size: 12px;
+    color: var(--amber-deep);
+  }
+
+  @media (max-width: 900px) {
+    .changelog {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+    .releases {
+      position: static;
+    }
+    .releases ul {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 4px 20px;
+    }
+  }
+</style>

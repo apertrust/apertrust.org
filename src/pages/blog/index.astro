@@ -1,0 +1,83 @@
+---
+// The blog's front page: every post, the newest first.
+import Layout from "../../layouts/Layout.astro";
+import { posts, formatDate } from "../../blog";
+
+const all = await posts();
+---
+
+<Layout
+  title="Blog"
+  description="News from Apertrust: what it is, why it is made, and what comes next."
+  path="/blog/"
+  current="blog"
+>
+  <section class="sec top">
+    <div class="stack" style="--gap: 14px">
+      <p class="eyebrow">blog</p>
+      <h1 class="h1">News from <i>the workbench</i></h1>
+    </div>
+    {
+      all.length ? (
+        <ol class="posts">
+          {all.map((post) => (
+            <li>
+              <article class="card flex">
+                <span class="tape" />
+                <p class="label">
+                  <time datetime={post.data.date.toISOString().slice(0, 10)}>
+                    {formatDate(post.data.date)}
+                  </time>
+                </p>
+                <h2 class="h3">
+                  <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+                </h2>
+                <p class="small">{post.data.description}</p>
+                <a class="more end" href={`/blog/${post.id}/`} aria-hidden="true" tabindex="-1">
+                  read it →
+                </a>
+              </article>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <p class="lead">No posts yet.</p>
+      )
+    }
+  </section>
+</Layout>
+
+<style>
+  .posts {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 36px;
+  }
+  .posts li {
+    display: flex;
+  }
+  .posts .card {
+    flex: 1;
+  }
+  .posts li:nth-child(odd) .card {
+    --rot: -0.4deg;
+  }
+  .posts li:nth-child(even) .card {
+    --rot: 0.4deg;
+  }
+  .posts h2 a {
+    text-decoration: none;
+  }
+  .posts h2 a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 900px) {
+    .posts {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

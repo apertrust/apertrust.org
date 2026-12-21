@@ -1,0 +1,308 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Icon from "../../components/Icon.astro";
+import DiscordButton from "../../components/DiscordButton.astro";
+
+const repo = "https://github.com/apertrust/apertrust";
+
+const index = [
+  ["why", "Why another editor?"],
+  ["ai", "Is this just more AI slop?"],
+  ["safe", "Is it safe for my photos?"],
+  ["gpu", "Why the GPU?"],
+  ["darktable-edits", "Does it read my darktable edits?"],
+  ["unsigned", "Why is it unsigned?"],
+  ["data", "Does it collect my data?"],
+  ["abandoned", "Will it be abandoned?"],
+  ["cameras", "Which cameras?"],
+];
+---
+
+<Layout
+  title="Community"
+  description="Help with Apertrust and the people around it: the guide, questions on Discord, bug reports, ideas, security problems, contributing, and the questions people ask first."
+  path="/community/"
+  current="community"
+>
+  <section id="top" class="sec top">
+    <div class="split" style="--cols: 1.4fr 1fr; --gap: 56px; --align: end">
+      <div class="stack" style="--gap: 20px">
+        <p class="eyebrow">help and community</p>
+        <h1 class="h1">Get help, <i>and help Apertrust grow</i></h1>
+      </div>
+      <p class="lead">Ask, report what goes wrong, say what you'd like it to do.</p>
+    </div>
+    <div class="ways">
+      <article class="card flex way main" style="--rot: -0.4deg">
+        <h2 class="h3"><Icon name="message-circle" size={28} />Talk to us</h2>
+        <p class="small">Questions, first impressions, photos you edited.</p>
+        <div class="btn-row even">
+          <DiscordButton />
+          <a class="btn2" href={`${repo}/discussions`}>GitHub Discussions</a>
+        </div>
+      </article>
+      <article class="card flex way" style="--rot: 0.4deg">
+        <h2 class="h3"><Icon name="book-open" size={28} />Learn it</h2>
+        <p class="small">The Apertrust Guide, with a first edit to follow.</p>
+        <a class="more end" href="https://guide.apertrust.org">open the guide →</a>
+      </article>
+      <article class="card flex way" style="--rot: -0.3deg">
+        <h2 class="h3"><Icon name="bug" size={28} />Report a bug</h2>
+        <p class="small">
+          Something doesn't work, or a photo doesn't look as it should. The form asks for the steps,
+          your camera and file format, your system and graphics card, and <code>apertrust
+          --version</code>.
+        </p>
+        <a class="more end" href={`${repo}/issues/new?template=bug.yml`}>report a bug on GitHub →</a>
+      </article>
+      <article class="card flex way" style="--rot: 0.5deg">
+        <h2 class="h3"><Icon name="lightbulb" size={28} />Propose an idea</h2>
+        <p class="small">Something you'd like Apertrust to do, in your own words.</p>
+        <a class="more end" href={`${repo}/issues/new?template=idea.yml`}>share an idea on GitHub →</a>
+      </article>
+      <article class="card flex way" style="--rot: -0.5deg">
+        <h2 class="h3"><Icon name="git-pull-request" size={28} />Contribute</h2>
+        <p class="small">Code, translations, or testing with your camera's raws.</p>
+        <a class="more end" href={`${repo}/blob/main/CONTRIBUTING.md`}>how to contribute →</a>
+      </article>
+      <article class="card flex way" style="--rot: 0.3deg">
+        <h2 class="h3"><Icon name="shield" size={28} />A security problem</h2>
+        <p class="small">Report it privately; you hear back within 7 days.</p>
+        <a class="more end" href={`${repo}/security/advisories/new`}>report it privately →</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="faq" class="sec dash faq-head">
+    <div class="split" style="--cols: 1.4fr 1fr; --gap: 56px; --align: end">
+      <h2 class="h2">Questions <i>people ask first</i></h2>
+      <p class="body">
+        What a release has and lacks changes, and its notes are in the{" "}
+        <a href="/changelog/">changelog</a>; these answers don't.
+      </p>
+    </div>
+    <nav aria-label="Questions" class="idx">
+      {index.map(([id, q]) => <a href={`#${id}`}>{q} →</a>)}
+    </nav>
+  </section>
+
+  <section id="answers" class="wrap answers">
+    <article id="why" class="qa">
+      <h2 class="h3">Why another editor?</h2>
+      <div class="a">
+        <p class="body">
+          To get to the look you want quickly and predictably. One editing view, a choice of tools
+          for different ways of working, each saying what it is for and when to use it, every
+          change written down in words beside the photo, and a design shaped by UX research to be
+          easy to learn. The colour science is darktable's, checked against its
+          renders. If darktable suits you, keep it: Apertrust leaves its files alone.
+        </p>
+        <a class="more" href="/roots/#choose">when darktable suits you better →</a>
+      </div>
+    </article>
+
+    <article id="ai" class="qa">
+      <h2 class="h3">Is this just more AI slop?</h2>
+      <div class="a">
+        <p class="body">
+          No. Apertrust relies a lot on AI agents, but engineers drive it: they decide what is built
+          and how, and review every change. The engineering process around it is built for a sound
+          result: the processing is measured against reference renders whenever it changes, every
+          control has tested rules, every decision is recorded with its reasons, and every commit is
+          signed off by a person.
+        </p>
+        <a class="more" href={`${repo}/blob/main/AI_POLICY.md`}>the AI policy →</a>
+      </div>
+    </article>
+
+    <article id="safe" class="qa">
+      <h2 class="h3">Is it safe for my photos?</h2>
+      <div class="a">
+        <p class="body">
+          The original file is never touched. Your edit, with its whole history, is a small readable
+          .apxmp file beside the photo, and nothing is written there until something about the photo
+          changes. Other editors' files are never touched either. Apertrust is young, so keep
+          backups as you always would, and keep your usual editor for work that matters until it
+          does what you need.
+        </p>
+        <a class="more" href="/changelog/">known issues, in the release notes →</a>
+      </div>
+    </article>
+
+    <article id="gpu" class="qa">
+      <h2 class="h3">Why the GPU?</h2>
+      <div class="a">
+        <p class="body">
+          So a slider answers as you drag it, on large raws too: an exposure change on a
+          61-megapixel raw reaches the screen in about 10 ms on an Apple M4. The photo is uploaded to
+          the graphics card once and every tool runs there, with no trip back between them. Without
+          a graphics card it still runs, on a software one (WARP on Windows, Mesa's lavapipe on
+          Linux), much more slowly, about 0.3 s for that change on lavapipe. A Mac needs its graphics card.
+        </p>
+        <a class="more" href="/download/#requirements">what it needs →</a>
+      </div>
+    </article>
+
+    <article id="darktable-edits" class="qa">
+      <h2 class="h3">Does it read my darktable edits?</h2>
+      <div class="a">
+        <p class="body">
+          It reads the ratings, rejects and colour labels in darktable's .xmp files. Reading
+          darktable's edits themselves is the goal, once every tool they use is in Apertrust; each
+          release's notes say how far it goes. Apertrust keeps its edits in its own file beside
+          darktable's, so you can use both on the same folder.
+        </p>
+        <a class="more" href="/changelog/">what this release reads →</a>
+      </div>
+    </article>
+
+    <article id="unsigned" class="qa">
+      <h2 class="h3">Why is it unsigned?</h2>
+      <div class="a">
+        <p class="body">
+          Signing needs paid certificates from Apple and Microsoft, and is planned, with no date.
+          Until then each package's checksum is in SHA256SUMS beside it.
+        </p>
+        <a class="more" href="/download/#first-open">the first-open steps →</a>
+      </div>
+    </article>
+
+    <article id="data" class="qa">
+      <h2 class="h3">Does it collect my data?</h2>
+      <div class="a">
+        <p class="body">
+          No: no account, no cloud, no telemetry. It goes online only when you ask it to download
+          something, such as the sample photos.
+        </p>
+      </div>
+    </article>
+
+    <article id="abandoned" class="qa">
+      <h2 class="h3">Will it be abandoned?</h2>
+      <div class="a">
+        <p class="body">
+          Two developers worked on Apertrust before it went public, and we hope more join us.
+          Waiting before you rely on a young editor is fair. What protects your work either way: the
+          original is never touched, your edits are readable files beside your photos, the code is
+          GPL-3.0-or-later, and each tool's design is written down in the public repository.
+        </p>
+        <a class="more" href={`${repo}/blob/main/GOVERNANCE.md`}>how the project is run →</a>
+      </div>
+    </article>
+
+    <article id="cameras" class="qa">
+      <h2 class="h3">Which cameras?</h2>
+      <div class="a">
+        <p class="body">
+          Raws from Canon, Fujifilm, Nikon, Sony, Panasonic, OM System and Olympus, Pentax, Leica,
+          Phase One and Samsung, and DNG files, phones' included. If yours fail, open an issue with
+          the camera's model and a sample raw.
+        </p>
+        <div class="links">
+          <a class="more" href="/changelog/">what this release reads →</a>
+          <a class="more" href={`${repo}/issues`}>report a camera →</a>
+        </div>
+      </div>
+    </article>
+
+  </section>
+
+</Layout>
+
+<style>
+  .ways {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+  }
+  .way {
+    padding: 26px 26px 22px;
+  }
+  .way .h3 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    font-size: 26px;
+  }
+  .way .h3 :global(svg) {
+    flex: none;
+    color: var(--amber-deep);
+  }
+  .way code {
+    font-family: var(--mono);
+    font-size: 0.9em;
+  }
+  .faq-head {
+    padding-bottom: 8px;
+  }
+  .idx {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 36px;
+    font-family: var(--mono);
+    font-size: 14px;
+  }
+  .idx a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    color: var(--amber-deep);
+    text-decoration: none;
+    border-bottom: 1px solid var(--line);
+  }
+  .answers {
+    padding-bottom: 72px;
+  }
+  .qa {
+    display: grid;
+    grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+    gap: 72px;
+    padding: 40px 0;
+    border-top: 1.5px dashed var(--line);
+    align-items: start;
+    scroll-margin-top: 16px;
+  }
+  .qa .h3 {
+    font-size: 30px;
+    line-height: 1.15;
+  }
+  .qa .a {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 780px;
+  }
+  .links {
+    display: flex;
+    gap: 8px 36px;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 1100px) {
+    .ways {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .idx {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .qa {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+  }
+  @media (max-width: 700px) {
+    .ways {
+      grid-template-columns: 1fr;
+    }
+    .idx {
+      grid-template-columns: 1fr;
+    }
+    .qa {
+      padding: 28px 0;
+    }
+    .qa .h3 {
+      font-size: 24px;
+    }
+  }
+</style>
