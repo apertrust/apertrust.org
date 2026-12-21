@@ -212,10 +212,9 @@ const platforms = [
         </div>
         <div>
           <p class="note">checking a download yourself, in its folder beside SHA256SUMS</p>
-          <span class="code big-code"
-            >shasum -a 256 -c --ignore-missing SHA256SUMS      # macOS
-sha256sum -c --ignore-missing SHA256SUMS          # Linux</span
-          >
+          {/* A <pre>, whose lines and spaces Astro keeps where it compresses the rest. */}
+          <pre class="code big-code">shasum -a 256 -c --ignore-missing SHA256SUMS      # macOS
+sha256sum -c --ignore-missing SHA256SUMS          # Linux</pre>
         </div>
         <a
           class="more"
