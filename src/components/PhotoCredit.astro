@@ -1,0 +1,35 @@
+---
+// A screenshot's credit, as its photos' licence asks: the Viewer's photo with its author, post
+// and licence, then the authors of the Browser's thumbnails.
+import { authors, photos } from "../photos";
+
+interface Props {
+  /** The photos the screenshot shows: the Viewer's first, then the Browser's. */
+  files: string[];
+}
+const { files } = Astro.props;
+const [viewer, ...browser] = files;
+const photo = photos[viewer];
+if (!photo) throw new Error(`no credit for the sample photo ${viewer}`);
+const others = authors(browser.filter((f) => f !== viewer)).filter((p) => p.author !== photo.author);
+---
+
+<p class="credit">
+  Photo: {photo.author}, “<a href={photo.url}>{photo.title}</a>”, Play Raw on discuss.pixls.us · <a
+    href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a
+  > · rendered with Apertrust{
+    others.length > 0 && (
+      <>
+        <br />
+        In the Browser, also from Play Raw under CC BY-SA 4.0:{" "}
+        {others.map((p, i) => (
+          <>
+            {i > 0 && (i === others.length - 1 ? " and " : ", ")}
+            <a href={p.url}>{p.author}</a>
+          </>
+        ))}
+        .
+      </>
+    )
+  }
+</p>

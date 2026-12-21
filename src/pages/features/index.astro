@@ -1,6 +1,7 @@
 ---
 // What Apertrust does: each group of tools with a screenshot of it at work.
 import Layout from "../../layouts/Layout.astro";
+import PhotoCredit from "../../components/PhotoCredit.astro";
 import Shot from "../../components/Shot.astro";
 import { features } from "../../features";
 
@@ -39,7 +40,10 @@ const toolsGuide = "https://guide.apertrust.org/development/en/tools/processing/
               ))}
             </ul>
           </div>
-          <Shot label={f.shot} src={f.src} />
+          <figure class="stack" style="--gap: 12px">
+            <Shot label={f.shot} src={f.src} />
+            {f.photos && <PhotoCredit files={f.photos} />}
+          </figure>
         </div>
       </section>
     ))
@@ -51,6 +55,9 @@ const toolsGuide = "https://guide.apertrust.org/development/en/tools/processing/
 </Layout>
 
 <style>
+  figure {
+    margin: 0;
+  }
   .block {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);

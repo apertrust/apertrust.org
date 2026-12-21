@@ -2,6 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import Shot from "../components/Shot.astro";
 import { features } from "../features";
+import { authors } from "../photos";
 import Credit from "../components/Credit.astro";
 import { latest } from "../changelog";
 
@@ -9,6 +10,8 @@ const release = await latest();
 
 // The groups of tools but the last, folders and history, which the section's text says.
 const groups = features.filter((f) => f.id !== "folders");
+// Everyone whose photo the cards' screenshots show, for the line that credits them.
+const shown = authors(groups.flatMap((f) => f.photos ?? []));
 ---
 
 <Layout
@@ -170,6 +173,22 @@ const groups = features.filter((f) => f.id !== "folders");
         ))
       }
     </div>
+    {
+      shown.length > 0 && (
+        <p class="credit">
+          Photos from Play Raw on discuss.pixls.us under{" "}
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, rendered with
+          Apertrust:{" "}
+          {shown.map((p, i) => (
+            <>
+              {i > 0 && (i === shown.length - 1 ? " and " : ", ")}
+              <a href={p.url}>{p.author}</a>
+            </>
+          ))}
+          .
+        </p>
+      )
+    }
     <a class="more" href="/features/">everything it does →</a>
   </section>
 
