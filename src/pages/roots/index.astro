@@ -75,7 +75,7 @@ const visit = [
     <div class="split hero" style="--cols: 1.35fr 1fr; --gap: 64px">
       <div class="stack" style="--gap: 24px">
         <p class="eyebrow">our roots and how it's made</p>
-        <h1 class="h1" style="font-size: 80px; line-height: 0.98">
+        <h1 class="h1 big">
           Built on darktable, <i>growing its own way</i>
         </h1>
         <p class="lead">
@@ -571,6 +571,12 @@ const visit = [
     color: var(--ink-soft);
   }
 
+  /* The hero's heading, larger than the shared one; the phone's size is the shared one's. */
+  .big {
+    font-size: 80px;
+    line-height: 0.98;
+  }
+
   @media (max-width: 1100px) {
     .cards2 {
       height: 460px;
@@ -582,6 +588,9 @@ const visit = [
     }
   }
   @media (max-width: 700px) {
+    .big {
+      font-size: 42px;
+    }
     .cards2 {
       height: auto;
       display: flex;
