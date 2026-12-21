@@ -109,6 +109,10 @@ p {
 .h2 i {
   color: var(--amber);
 }
+/* On the light theme's alternate paper the amber is too faint for a heading: its deeper one. */
+:root:not([data-theme="dark"]) .alt :is(.h1, .h2) i {
+  color: var(--amber-deep);
+}
 .h3 {
   margin: 0;
   font-size: 26px;
